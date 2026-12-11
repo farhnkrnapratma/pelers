@@ -20,6 +20,7 @@ graphify-out/
 .cursor/
 .codex/
 .claude/skills/
+.agents/skills/
 
 # Added by cargo
 
