@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo/pelers.svg" alt="Pelers" width="200">
+</p>
+
 # pelers
 
 [![CircleCI](https://dl.circleci.com/status-badge/img/circleci/stZqvYiNAK17m5zy7ERCb/3MyzjfBswYtP68e4e1e9hk/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/stZqvYiNAK17m5zy7ERCb/3MyzjfBswYtP68e4e1e9hk/tree/main) [![codecov](https://codecov.io/gh/farhnkrnapratma/pelers/graph/badge.svg)](https://codecov.io/gh/farhnkrnapratma/pelers) [![npm](https://img.shields.io/npm/v/@farhnkrnapratma/pelers?label=npm)](https://www.npmjs.com/package/@farhnkrnapratma/pelers) [![crates.io](https://img.shields.io/crates/v/pelers?label=crates.io)](https://crates.io/crates/pelers) [![docs.rs](https://img.shields.io/docsrs/pelers)](https://docs.rs/pelers) ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
