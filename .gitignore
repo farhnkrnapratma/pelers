@@ -19,6 +19,7 @@ wasm/
 graphify-out/
 .cursor/
 .codex/
+.claude/skills/
 
 # Added by cargo
 

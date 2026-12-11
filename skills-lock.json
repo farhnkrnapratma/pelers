@@ -1,155 +1,237 @@
 {
-  "version": 1,
   "skills": {
     "cavecrew": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "55bbb33aeafb1281bb668a9f1372823ab04713b57de4a1f27e39cb84c8cfac63",
+      "installMode": "copy",
+      "skillPath": "skills/cavecrew/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "a6267b1713b9c5b25cc556273095ccf0eb182151c552a4c4c743e2fc14622c6a",
-      "skillPath": "skills/cavecrew/SKILL.md"
+      "sourceType": "github"
     },
     "caveman": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "b51af74aacdadbc3c2d6bb79f05db58dc521854b87f7ffabd48faf286a81ed31",
+      "installMode": "copy",
+      "skillPath": "skills/caveman/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "71b600c88c8d1d36f18c4875db23b53c5d6cb9ba3195e19451d6b1bb67db07c4",
-      "skillPath": "skills/caveman/SKILL.md"
+      "sourceType": "github"
     },
     "caveman-commit": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "2c1472fb59eedd3cfba0b6512dc470a00287343ade421db55c21a6fb52afbe86",
+      "installMode": "copy",
+      "skillPath": "skills/caveman-commit/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "b416cf134b0f33ddadeca7977aebdbb2d3db79a166d0fce2e1aabeec98132766",
-      "skillPath": "skills/caveman-commit/SKILL.md"
+      "sourceType": "github"
     },
     "caveman-compress": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "fe66a5fe14b80da85b027dcefccf5618aa5cf84ec2c21b7b1e454c489618c259",
+      "installMode": "copy",
+      "skillPath": "skills/caveman-compress/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "6b1d0d5c658999ba47e17442ce9f92eb7236976d4536937e31cde49e38fa7dbe",
-      "skillPath": "skills/caveman-compress/SKILL.md"
-    },
-    "caveman-discover": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "6850e0ca7bd7a35a1f447cbd342f91b76ece1fb2e3473ad894e51e69746df8a2",
-      "skillPath": "skills/caveman-discover/SKILL.md"
-    },
-    "caveman-evidence-review": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "6a2db0191082500739416c87ff896a7894f98aa867f15c70fe932e4d72edd327",
-      "skillPath": "skills/caveman-evidence-review/SKILL.md"
+      "sourceType": "github"
     },
     "caveman-explore": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "c92c60cb115fbb81d7ffae57d6568681e21fc4076bfa32ab913cb42acee8debd",
+      "installMode": "copy",
+      "skillPath": "skills/caveman-explore/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "6e89d5fef24957b921cf021d5bb392c47185ed65233db783acef64a9228dbb1b",
-      "skillPath": "skills/caveman-explore/SKILL.md"
+      "sourceType": "github"
     },
     "caveman-help": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "6a3e3d37fa03b4aa0622a6aec14446a243619c1539ad419e065dc8b1cd70aacd",
+      "installMode": "copy",
+      "skillPath": "skills/caveman-help/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "c7a73a8c6afb6f871690666449209106aba847b4a9b0698686648960ece80012",
-      "skillPath": "skills/caveman-help/SKILL.md"
-    },
-    "caveman-learn": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "df046a04f93e61061082652f0e1b44a3dd81709b35f384b0e243a4fb630a03fb",
-      "skillPath": "skills/caveman-learn/SKILL.md"
-    },
-    "caveman-manage": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "fdd3834941a8a576cae0ac96a38dfec6ac4bd26ef209ba9997468ca11aaf19f4",
-      "skillPath": "skills/caveman-manage/SKILL.md"
-    },
-    "caveman-optimize": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "5e859a3a8305b5559b2f528616f634324449a426054704d43ef0b6ec8c1d9807",
-      "skillPath": "skills/caveman-optimize/SKILL.md"
+      "sourceType": "github"
     },
     "caveman-review": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "c55908f8ee0dca0e59690e939dfd4a877bd9361897ae5fced096274a77509154",
+      "installMode": "copy",
+      "skillPath": "skills/caveman-review/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "36a4007c5c0c6b90b5accfee1cd769a86e4963b651dece2ce5f17a223a0abb4b",
-      "skillPath": "skills/caveman-review/SKILL.md"
-    },
-    "caveman-setup": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "b12b9f8f3fe6b499334a4b319ae1a16aa2da5c2d11e5bc85efd3236eac5213aa",
-      "skillPath": "skills/caveman-setup/SKILL.md"
+      "sourceType": "github"
     },
     "caveman-stats": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "d251db3bb634d4359fd378ff0e09df17681cf304929bcc3b88d3a25553c32ba2",
+      "installMode": "copy",
+      "skillPath": "skills/caveman-stats/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "cc9fcd21f2a30cff5596b3cbb197fe0f4b1b30b58084a864350853c217ad301a",
-      "skillPath": "skills/caveman-stats/SKILL.md"
+      "sourceType": "github"
+    },
+    "change-type": {
+      "commit": "fe1a40cb6465dfaaf091c0b329c1138f30906987",
+      "computedHash": "d20b4617d8868c5df61a353ed374fee6304321dd423f7d6616521bc92846b8ae",
+      "installMode": "copy",
+      "skillPath": "skills/change-type/SKILL.md",
+      "source": "farhnkrnapratma/change-type",
+      "sourceType": "github"
+    },
+    "fallow": {
+      "commit": "13f6b58f830fe683009cc576d7f79bd71d4b4f61",
+      "computedHash": "124cad6d4b9613255120f5ba14d8f28c9fb3306e6ede2f38262e2da19a36fd09",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/fallow/SKILL.md",
+      "source": "fallow-rs/fallow",
+      "sourceType": "github"
+    },
+    "fallow-setup": {
+      "commit": "13f6b58f830fe683009cc576d7f79bd71d4b4f61",
+      "computedHash": "e073cd80d5d2e6fca6e1a5de043a38855307828eeb778af931d95fdaa68eec51",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/fallow-setup/SKILL.md",
+      "source": "fallow-rs/fallow",
+      "sourceType": "github"
+    },
+    "find-crate-source": {
+      "commit": "68926941ea45fdec686839d66359a0ba5b04a504",
+      "computedHash": "87e41f60439e73dfd821927b57c94261a773ed29c24032787f75913ed04a0900",
+      "installMode": "copy",
+      "skillPath": "rust/find-crate-source/SKILL.md",
+      "source": "symposium-dev/recommendations",
+      "sourceType": "github"
+    },
+    "find-docs": {
+      "commit": "02e1bc114027159b90cdc106daf17b17babe87fc",
+      "computedHash": "80e435f2020187d04db0458a72f1c3cc0d5a16ab2d252bd06719a746136b89c1",
+      "installMode": "copy",
+      "skillPath": "skills/find-docs/SKILL.md",
+      "source": "upstash/context7",
+      "sourceType": "github"
     },
     "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
+      "commit": "ebec9a7ada4686f13e322e5874f8754070adb0e6",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "installMode": "copy",
       "skillPath": "skills/find-skills/SKILL.md",
-      "computedHash": "913b9d37d0d54047dd65222bb8c67b2bf04e3cb87dcad1729068d7a8b2c8c396"
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
     },
     "investigate-first": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "129b1eba6d106c1d095baefd30578c6303b93119fcd21bd5583ebd34592f3acc",
+      "installMode": "copy",
+      "skillPath": "skills/investigate-first/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "59b581b5abfc0e19b7dd5a7c3bb2b16621ab5e94e085065c7b724a9c86cc3d4d",
-      "skillPath": "skills/investigate-first/SKILL.md"
+      "sourceType": "github"
     },
     "karpathy-guidelines": {
-      "source": "multica-ai/andrej-karpathy-skills",
-      "sourceType": "github",
+      "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "computedHash": "e64131803b0a34b8c39afc11338a74f8305cf8f69f750620bdf6cb38f6865c52",
+      "installMode": "copy",
       "skillPath": "skills/karpathy-guidelines/SKILL.md",
-      "computedHash": "41e8ca055bbde13d240776a14a076a59614057200340c243130a76ba4e64cac8"
+      "source": "multica-ai/andrej-karpathy-skills",
+      "sourceType": "github"
     },
     "lean-build": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "aee8fbb86c5e1e5066089293423f71dd6a87ab37486c360cd4488ef2fe96c7a7",
+      "installMode": "copy",
+      "skillPath": "skills/lean-build/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "6074721f1653e6e9d6381595b094284807b8d5d001d7d3977ec534679b16a63c",
-      "skillPath": "skills/lean-build/SKILL.md"
+      "sourceType": "github"
     },
     "megacave": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "d38301dd11ffdbf9c876cb5a15ff245a31fe7806a29f7800e7fbe44fc306fd62",
+      "installMode": "copy",
+      "skillPath": "skills/megacave/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "60da384ce09cedf553e2b6dfe4669ffb4e53f34c3df8ce2c8012a32e06f8e187",
-      "skillPath": "skills/megacave/SKILL.md"
+      "sourceType": "github"
     },
     "migration": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "e7c6efc84ff8f85d0242e7f29f51c09fd333c294cc3123ef8ee4b2aca2a93192",
+      "installMode": "copy",
+      "skillPath": "skills/migration/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "7348b2d21ca05bdecc1e4ec2c8b63515ccb1700c8a261fdbd458b04b7383945b",
-      "skillPath": "skills/migration/SKILL.md"
+      "sourceType": "github"
+    },
+    "rust-best-practice": {
+      "commit": "68926941ea45fdec686839d66359a0ba5b04a504",
+      "computedHash": "b3619694806ecea38b683d8ca6f3917b9dd436ce8cb9d10cb31c285435310ca3",
+      "installMode": "copy",
+      "skillPath": "rust/rust-best-practice/SKILL.md",
+      "source": "symposium-dev/recommendations",
+      "sourceType": "github"
     },
     "safe-refactor": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "709db1dfde3fe3baa362ecdb3f1f3c0be27587358242737dfa4ca82a23744269",
+      "installMode": "copy",
+      "skillPath": "skills/safe-refactor/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "9df34a21a7a2c18ce13dbbe4a3f66b4e91df9e4bc33c1c9da8a80261583367ec",
-      "skillPath": "skills/safe-refactor/SKILL.md"
+      "sourceType": "github"
     },
     "security-audit": {
-      "source": "cloudflare/security-audit-skill",
-      "sourceType": "github",
+      "commit": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+      "computedHash": "8a2e0659c09343699f95adc83ce94ea6aa591031b1c05a4e7e858aabca4791a7",
+      "installMode": "copy",
       "skillPath": "skills/security-audit/SKILL.md",
-      "computedHash": "98b97aad2873b3b9a8e064007c25e7827b493ba27fda8bfbdb41dab586767973"
+      "source": "cloudflare/security-audit-skill",
+      "sourceType": "github"
     },
     "surgical-patch": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "5fa48d8d44e476bd633b0dc856b8342a715b5d5416b01778df5d6245b360c9df",
+      "installMode": "copy",
+      "skillPath": "skills/surgical-patch/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "028b9c3574142d19639d9f8eb11fbb01c58479f8f441e957d598a7215e79f95d",
-      "skillPath": "skills/surgical-patch/SKILL.md"
+      "sourceType": "github"
+    },
+    "svelte-code-writer": {
+      "commit": "5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
+      "computedHash": "8eccb2e23091d482aeaca1c95db6c5aa34d055ac2d0c9797efbbecbe5a8e4fd0",
+      "installMode": "copy",
+      "skillPath": "tools/skills/svelte-code-writer/SKILL.md",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "github"
+    },
+    "svelte-core-bestpractices": {
+      "commit": "5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
+      "computedHash": "32070b91f54f92dba3f6e1739d82bf944c14e7a4a75cfe609a59bf1117c34338",
+      "installMode": "copy",
+      "skillPath": "tools/skills/svelte-core-bestpractices/SKILL.md",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "github"
+    },
+    "task-observer": {
+      "commit": "407f62489d7553c67e7579c4f16ecd20f05371c2",
+      "computedHash": "ee10882c850ccd8d61877eebd428736b4f94c93e94a23a2de51e505b15573fcb",
+      "installMode": "copy",
+      "skillPath": "skills/task-observer/SKILL.md",
+      "source": "rebelytics/one-skill-to-rule-them-all",
+      "sourceType": "github"
     },
     "ultracave": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "b9814ef35fbc9f4359f682c7f2e4944b30428f8c8d79463efa070f99fffaa453",
+      "installMode": "copy",
+      "skillPath": "skills/ultracave/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "d2e5de7e5e664e95c0c93ea0fb84c6b78a4bb2351c71964c453a8a35c63869eb",
-      "skillPath": "skills/ultracave/SKILL.md"
+      "sourceType": "github"
     },
     "verify-and-stop": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "130048a85c3d028f9e8bb9fa923143b11b55511c9c43ab3f155b6c8022e48f56",
+      "installMode": "copy",
+      "skillPath": "skills/verify-and-stop/SKILL.md",
       "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "computedHash": "3d67de16a2b3c48b643bc511ebc4cb86e6c7105215d8428b6140cbcb73aba4e6",
-      "skillPath": "skills/verify-and-stop/SKILL.md"
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "installMode": "copy",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
