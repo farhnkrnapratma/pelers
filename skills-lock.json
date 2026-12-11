@@ -65,7 +65,7 @@
       "sourceType": "github"
     },
     "change-type": {
-      "commit": "fe1a40cb6465dfaaf091c0b329c1138f30906987",
+      "commit": "adba9960dc4a86bda281e355ddade1c939f4c50b",
       "computedHash": "d20b4617d8868c5df61a353ed374fee6304321dd423f7d6616521bc92846b8ae",
       "installMode": "copy",
       "skillPath": "skills/change-type/SKILL.md",
@@ -73,15 +73,15 @@
       "sourceType": "github"
     },
     "fallow": {
-      "commit": "13f6b58f830fe683009cc576d7f79bd71d4b4f61",
-      "computedHash": "124cad6d4b9613255120f5ba14d8f28c9fb3306e6ede2f38262e2da19a36fd09",
+      "commit": "fa675f9e328617c008270ba42dee4be137e8a6e6",
+      "computedHash": "72cf23bde9124f732fe57a83c0f7be25cc90b6daeb7e60b04f9da46a498e1a0b",
       "installMode": "copy",
       "skillPath": ".agents/skills/fallow/SKILL.md",
       "source": "fallow-rs/fallow",
       "sourceType": "github"
     },
     "fallow-setup": {
-      "commit": "13f6b58f830fe683009cc576d7f79bd71d4b4f61",
+      "commit": "fa675f9e328617c008270ba42dee4be137e8a6e6",
       "computedHash": "e073cd80d5d2e6fca6e1a5de043a38855307828eeb778af931d95fdaa68eec51",
       "installMode": "copy",
       "skillPath": ".agents/skills/fallow-setup/SKILL.md",
@@ -97,7 +97,7 @@
       "sourceType": "github"
     },
     "find-docs": {
-      "commit": "02e1bc114027159b90cdc106daf17b17babe87fc",
+      "commit": "bd79dd99ee929d0dacd0265d69255c8955529b11",
       "computedHash": "80e435f2020187d04db0458a72f1c3cc0d5a16ab2d252bd06719a746136b89c1",
       "installMode": "copy",
       "skillPath": "skills/find-docs/SKILL.md",
@@ -105,7 +105,7 @@
       "sourceType": "github"
     },
     "find-skills": {
-      "commit": "ebec9a7ada4686f13e322e5874f8754070adb0e6",
+      "commit": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
       "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
       "installMode": "copy",
       "skillPath": "skills/find-skills/SKILL.md",
@@ -225,7 +225,7 @@
       "sourceType": "github"
     },
     "web-design-guidelines": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
       "installMode": "copy",
       "skillPath": "skills/web-design-guidelines/SKILL.md",

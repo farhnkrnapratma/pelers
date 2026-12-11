@@ -103,11 +103,11 @@
     "access": "public"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
-    "@napi-rs/cli": "^3.10.12",
-    "fallow": "^3.46.0"
+    "@biomejs/biome": "2.6.10",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@napi-rs/cli": "^3.12.0",
+    "fallow": "^3.56.0"
   },
   "browser": {
     "./index.js": "./browser.js"
