@@ -1,0 +1,33 @@
+[build]
+default = "bun run build"
+release = "bun run build:release"
+wasm = "bun run build:wasm"
+
+[check]
+default = "cargo fmt --check && cargo clippy --all-targets --all-features --locked -- -D warnings && cargo deny check && bun run check"
+clippy = "cargo clippy --all-targets --all-features --locked -- -D warnings"
+wasm = "cargo clippy --lib --target wasm32-unknown-unknown --features wasm --locked -- -D warnings"
+deny = "cargo deny check"
+biome = "bun run check"
+
+[fmt]
+default = "cargo fmt && bun run format"
+check = "cargo fmt --check && bunx biome format"
+
+[lint]
+default = "bun run lint"
+
+[test]
+default = "cargo test --locked"
+native = "bun run test:native"
+dom = "bun run test:dom"
+coverage = "cargo llvm-cov --locked --summary-only"
+
+[verify]
+default = ["check", "test"]
+
+[install]
+default = "bun install"
+
+[graph]
+default = "graphify update ."
