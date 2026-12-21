@@ -280,10 +280,12 @@ pub fn push_label_with(
                         num(markup.height())
                     );
                     let look = math.get_or_insert_with(|| math_look(given));
-                    extra.push_str(&match &look.halo {
-                        None => math_svg(markup, &box_, label.size, &look.attrs),
-                        Some(halo) => format!("<rect {box_} rx=\"2\" fill=\"{halo}\"/>"),
-                    });
+                    match &look.halo {
+                        None => extra.push_str(&math_svg(markup, &box_, label.size, &look.attrs)),
+                        Some(halo) => {
+                            write!(extra, "<rect {box_} rx=\"2\" fill=\"{halo}\"/>").unwrap()
+                        }
+                    }
                 } else if let Some(icon) = &span.icon {
                     let side = label.size * 1.1;
                     let inner = if icons {
