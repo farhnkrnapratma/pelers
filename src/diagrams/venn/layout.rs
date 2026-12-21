@@ -1,4 +1,5 @@
 use std::f64::consts::PI;
+use std::fmt::Write;
 
 use super::db::Subset;
 use crate::util::fxhash::{FastMap, FastSet};
@@ -513,14 +514,16 @@ pub fn region_path(circles: &[Circle], format: &dyn Fn(f64) -> String) -> String
             }
         }
         match arc {
-            None => d.push_str(&format!("L{},{}", format(to.x), format(to.y))),
-            Some(c) => d.push_str(&format!(
+            None => write!(d, "L{},{}", format(to.x), format(to.y)).unwrap(),
+            Some(c) => write!(
+                d,
                 "A{},{} 0 {large} 1 {},{}",
                 format(circles[c].r),
                 format(circles[c].r),
                 format(to.x),
                 format(to.y)
-            )),
+            )
+            .unwrap(),
         }
     }
     d.push('Z');

@@ -76,7 +76,7 @@ fn literal(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for c in text.chars() {
         match c {
-            '&' | '<' | '>' | '\\' => out.push_str(&format!("&#{};", c as u32)),
+            '&' | '<' | '>' | '\\' => write!(out, "&#{};", c as u32).unwrap(),
             other => out.push(other),
         }
     }
