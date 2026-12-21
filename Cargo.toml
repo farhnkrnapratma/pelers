@@ -58,3 +58,6 @@ regex = { version = "1.13.1", default-features = false, features = ["std", "unic
 [profile.release]
 lto = "fat"
 codegen-units = 1
+
+[lints.clippy]
+format_push_string = "warn"
