@@ -1,13 +1,17 @@
+use std::fmt::Write;
+
 fn main() {
     let mut source = String::from("flowchart TD\n");
     for i in 1..100 {
-        source.push_str(&format!(
-            "  n{}[Node {}] --> n{}[Node {}]\n",
+        writeln!(
+            source,
+            "  n{}[Node {}] --> n{}[Node {}]",
             (i - 1) / 3,
             (i - 1) / 3,
             i,
             i
-        ));
+        )
+        .unwrap();
     }
     let seconds: u64 = std::env::args()
         .nth(1)

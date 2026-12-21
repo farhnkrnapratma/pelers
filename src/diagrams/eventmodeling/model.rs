@@ -142,9 +142,11 @@ fn block_text(raw: &str) -> String {
         .split('\n')
         .map(str::to_owned)
         .collect();
-    while lines.first().is_some_and(|line| trim(line).is_empty()) {
-        lines.remove(0);
-    }
+    let leading = lines
+        .iter()
+        .take_while(|line| trim(line).is_empty())
+        .count();
+    lines.drain(..leading);
     while lines.last().is_some_and(|line| trim(line).is_empty()) {
         lines.pop();
     }

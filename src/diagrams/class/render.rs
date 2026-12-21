@@ -1153,21 +1153,23 @@ fn draw(
 
     let mut cards_out = String::new();
     for item in &cards {
-        cards_out.push_str(&match &item.math {
-            Some(label) => label_svg_with(
+        match &item.math {
+            Some(label) => cards_out.push_str(&label_svg_with(
                 label,
                 item.x + ox,
                 item.y + oy,
                 " class=\"pelers-cardinality\"",
                 icons,
-            ),
-            None => format!(
+            )),
+            None => write!(
+                cards_out,
                 "<text class=\"pelers-cardinality\" x=\"{}\" y=\"{}\" text-anchor=\"middle\">{}</text>",
                 num(item.x + ox),
                 num(item.y + oy + tiny * 0.35),
                 esc(&item.text)
-            ),
-        });
+            )
+            .unwrap(),
+        }
     }
 
     let titled = with_title(
