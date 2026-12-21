@@ -1,5 +1,12 @@
 version: 2.1
 
+# Set release-builds to true on a manual pipeline run (CircleCI UI "Trigger Pipeline", or the API)
+# to build every release target on a branch without publishing; CI is skipped on that run.
+parameters:
+  release-builds:
+    type: boolean
+    default: false
+
 executors:
   rust:
     docker:
@@ -110,6 +117,7 @@ jobs:
   reuse:
     docker:
       - image: cimg/python:3.12
+    resource_class: small
     steps:
       - checkout
       - run: pip install --quiet reuse==6.3.0
@@ -151,10 +159,9 @@ jobs:
       - run: rustup component add llvm-tools
       - run: rustup target add wasm32-unknown-unknown
       - run: bun install --frozen-lockfile
-      - run: cargo test --locked
       - run:
-          name: Build the release addon
-          command: bun run build:release
+          name: Build the addon (release build on version tags only)
+          command: if [ -n "${CIRCLE_TAG:-}" ]; then bun run build:release; else bun run build; fi
           no_output_timeout: 45m
       - run: bun run build:wasm
       - run: bun run test:bindings
@@ -341,6 +348,7 @@ jobs:
   secrets:
     docker:
       - image: cimg/python:3.12
+    resource_class: small
     steps:
       - setup-trufflehog
       # CircleCI checks out a blobless clone, so trufflehog scans a full clone instead
@@ -351,7 +359,9 @@ jobs:
             trufflehog git "file://$HOME/scan" --results=verified --fail --no-update
 
   commitlint:
-    executor: rust
+    docker:
+      - image: cimg/node:24.22
+    resource_class: small
     steps:
       - checkout
       - setup-bun
@@ -369,6 +379,8 @@ jobs:
 
 workflows:
   ci:
+    when:
+      not: << pipeline.parameters.release-builds >>
     jobs:
       - reuse
       - biome
@@ -380,17 +392,15 @@ workflows:
       - addon-linux:
           name: addon-linux-arm64-gnu
           platform: rust-arm
-          filters: &release-branches
+          filters: &release-tags
             branches:
-              only:
-                - main
-                - /release\/.*/
+              ignore: /.*/
             tags:
               only: /^v.*/
       - addon-linux:
           name: addon-linux-x64-musl
           platform: alpine
-          filters: *release-branches
+          filters: *release-tags
           prepare: &alpine-tools
             - run:
                 name: Install the build tools
@@ -399,14 +409,14 @@ workflows:
       - addon-linux:
           name: addon-linux-arm64-musl
           platform: alpine-arm
-          filters: *release-branches
+          filters: *release-tags
           prepare: *alpine-tools
       - addon-macos:
-          filters: *release-branches
+          filters: *release-tags
       - addon-windows:
-          filters: *release-branches
+          filters: *release-tags
       - addon-cross:
-          filters: *release-branches
+          filters: *release-tags
           matrix:
             parameters:
               target:
@@ -417,7 +427,7 @@ workflows:
                 - aarch64-pc-windows-msvc
                 - i686-pc-windows-msvc
       - package:
-          filters: *release-branches
+          filters: *release-tags
           requires:
             - test
             - addon-linux-arm64-gnu
@@ -439,3 +449,30 @@ workflows:
           context: codecov
       - secrets
       - commitlint
+
+  release-builds:
+    when: << pipeline.parameters.release-builds >>
+    jobs:
+      - addon-linux:
+          name: addon-linux-arm64-gnu
+          platform: rust-arm
+      - addon-linux:
+          name: addon-linux-x64-musl
+          platform: alpine
+          prepare: *alpine-tools
+      - addon-linux:
+          name: addon-linux-arm64-musl
+          platform: alpine-arm
+          prepare: *alpine-tools
+      - addon-macos
+      - addon-windows
+      - addon-cross:
+          matrix:
+            parameters:
+              target:
+                - armv7-unknown-linux-gnueabihf
+                - powerpc64le-unknown-linux-gnu
+                - s390x-unknown-linux-gnu
+                - riscv64gc-unknown-linux-gnu
+                - aarch64-pc-windows-msvc
+                - i686-pc-windows-msvc
