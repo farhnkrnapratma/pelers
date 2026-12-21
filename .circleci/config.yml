@@ -1,5 +1,12 @@
 version: 2.1
 
+# Set release-builds to true on a manual pipeline run (CircleCI UI "Trigger Pipeline", or the API)
+# to build every release target on a branch without publishing; CI is skipped on that run.
+parameters:
+  release-builds:
+    type: boolean
+    default: false
+
 executors:
   rust:
     docker:
@@ -372,6 +379,8 @@ jobs:
 
 workflows:
   ci:
+    when:
+      not: << pipeline.parameters.release-builds >>
     jobs:
       - reuse
       - biome
@@ -440,3 +449,30 @@ workflows:
           context: codecov
       - secrets
       - commitlint
+
+  release-builds:
+    when: << pipeline.parameters.release-builds >>
+    jobs:
+      - addon-linux:
+          name: addon-linux-arm64-gnu
+          platform: rust-arm
+      - addon-linux:
+          name: addon-linux-x64-musl
+          platform: alpine
+          prepare: *alpine-tools
+      - addon-linux:
+          name: addon-linux-arm64-musl
+          platform: alpine-arm
+          prepare: *alpine-tools
+      - addon-macos
+      - addon-windows
+      - addon-cross:
+          matrix:
+            parameters:
+              target:
+                - armv7-unknown-linux-gnueabihf
+                - powerpc64le-unknown-linux-gnu
+                - s390x-unknown-linux-gnu
+                - riscv64gc-unknown-linux-gnu
+                - aarch64-pc-windows-msvc
+                - i686-pc-windows-msvc
