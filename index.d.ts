@@ -72,10 +72,7 @@ export type MermaidType =
   | "xychart";
 
 export type PelersErrorCode =
-  | "unsupported-diagram"
-  | "syntax"
-  | "semantic"
-  | "limit";
+  "unsupported-diagram" | "syntax" | "semantic" | "limit";
 
 export declare class PelersError extends Error {
   code: PelersErrorCode;
@@ -98,12 +95,7 @@ export declare class PelersError extends Error {
 }
 
 export type YamlValue =
-  | string
-  | number
-  | boolean
-  | null
-  | YamlValue[]
-  | { [key: string]: YamlValue };
+  string | number | boolean | null | YamlValue[] | { [key: string]: YamlValue };
 
 export type Config = { [key: string]: YamlValue };
 

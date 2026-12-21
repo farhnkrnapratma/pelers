@@ -25,3 +25,18 @@ graphify-out/
 # Added by cargo
 
 /target
+
+# Claude Code only: other coding agents' configuration is never kept.
+AGENTS.md
+GEMINI.md
+.codex/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.gemini/
+.opencode/
+.roo/
+.clinerules
+.kiro/
+.github/copilot-instructions.md

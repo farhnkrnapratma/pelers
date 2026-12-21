@@ -28,7 +28,7 @@ commands:
       - run:
           name: Install bun
           command: |
-            curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.5"
+            curl -fsSL https://bun.sh/install | bash -s "bun-v1.5.0"
             ln -sf "$HOME/.bun/bin/bun" "$HOME/.bun/bin/bunx"
             echo 'export PATH="$HOME/.bun/bin:$PATH"' >> "$BASH_ENV"
   setup-deny:
@@ -230,7 +230,7 @@ jobs:
             curl -fsSL -o rustup-init.exe https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe
             ./rustup-init.exe -y --profile minimal --default-toolchain 1.99.1 --component llvm-tools
             rm rustup-init.exe
-            powershell.exe -NoProfile -Command "\$env:BUN_VERSION='bun-v1.4.5'; irm bun.sh/install.ps1 | iex"
+            powershell.exe -NoProfile -Command "\$env:BUN_VERSION='bun-v1.5.0'; irm bun.sh/install.ps1 | iex"
             echo 'export PATH="$HOME/.cargo/bin:$HOME/.bun/bin:$PATH"' >> "$BASH_ENV"
       - run: bun install --frozen-lockfile
       - run:
