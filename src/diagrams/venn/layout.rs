@@ -1,5 +1,4 @@
 use std::f64::consts::PI;
-use std::fmt::Write;
 
 use super::db::Subset;
 use crate::util::fxhash::{FastMap, FastSet};
@@ -491,8 +490,7 @@ pub fn region_path(circles: &[Circle], format: &dyn Fn(f64) -> String) -> String
         if i == 0 {
             d = format!("M{},{}", format(from.x), format(from.y));
         }
-        let mut arc: Option<usize> = None;
-        let mut large = 0;
+        let mut segment = format!("L{},{}", format(to.x), format(to.y));
         let mut narrowest = f64::INFINITY;
         for c in [from.a, from.b] {
             if c != to.a && c != to.b {
@@ -509,22 +507,17 @@ pub fn region_path(circles: &[Circle], format: &dyn Fn(f64) -> String) -> String
             let width = js_hypot(mx - (from.x + to.x) / 2.0, my - (from.y + to.y) / 2.0);
             if width < narrowest {
                 narrowest = width;
-                arc = Some(c);
-                large = if sweep > PI { 1 } else { 0 };
+                let large = if sweep > PI { 1 } else { 0 };
+                segment = format!(
+                    "A{},{} 0 {large} 1 {},{}",
+                    format(circle.r),
+                    format(circle.r),
+                    format(to.x),
+                    format(to.y)
+                );
             }
         }
-        match arc {
-            None => write!(d, "L{},{}", format(to.x), format(to.y)).unwrap(),
-            Some(c) => write!(
-                d,
-                "A{},{} 0 {large} 1 {},{}",
-                format(circles[c].r),
-                format(circles[c].r),
-                format(to.x),
-                format(to.y)
-            )
-            .unwrap(),
-        }
+        d.push_str(&segment);
     }
     d.push('Z');
     d
