@@ -29,6 +29,14 @@ const variants = [
     features: "wasm",
     global: "pelers.small.global.js",
   },
+  {
+    name: "classic",
+    level: '"z"',
+    flag: "-Oz",
+    features: "wasm,classic",
+    defaults: false,
+    global: "pelers.classic.global.js",
+  },
 ];
 
 function wasmOpt() {
@@ -45,7 +53,14 @@ function wasmOpt() {
 
 rmSync(join(root, "wasm"), { recursive: true, force: true });
 mkdirSync(join(root, "dist"), { recursive: true });
-for (const { name, level, flag, features, global } of variants) {
+for (const {
+  name,
+  level,
+  flag,
+  features,
+  defaults = true,
+  global,
+} of variants) {
   const target = `target/wasm-${name}`;
   run("cargo", [
     "build",
@@ -54,6 +69,7 @@ for (const { name, level, flag, features, global } of variants) {
     "--release",
     "--target",
     "wasm32-unknown-unknown",
+    ...(defaults ? [] : ["--no-default-features"]),
     "--features",
     features,
     "--config",

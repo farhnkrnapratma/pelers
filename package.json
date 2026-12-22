@@ -41,8 +41,17 @@
       "types": "./lazy.d.ts",
       "default": "./small-lazy.js"
     },
+    "./classic": {
+      "types": "./index.d.ts",
+      "default": "./classic.js"
+    },
+    "./classic/lazy": {
+      "types": "./lazy.d.ts",
+      "default": "./classic-lazy.js"
+    },
     "./global": "./dist/pelers.global.js",
     "./small/global": "./dist/pelers.small.global.js",
+    "./classic/global": "./dist/pelers.classic.global.js",
     "./package.json": "./package.json"
   },
   "files": [
@@ -55,10 +64,13 @@
     "lazy.d.ts",
     "small.js",
     "small-lazy.js",
+    "classic.js",
+    "classic-lazy.js",
     "js/",
     "wasm/",
     "dist/pelers.global.js",
     "dist/pelers.small.global.js",
+    "dist/pelers.classic.global.js",
     "README.md",
     "NOTICE",
     "LICENSE-MIT",
