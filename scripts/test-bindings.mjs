@@ -119,6 +119,39 @@ for (const [name, run] of engines) {
   assert.match(run("flowchart LR\n  A --> B").svg, /^<svg/, name);
 }
 
+const classicModule = new URL("wasm/classic/pelers_bg.wasm", root);
+if (existsSync(classicModule)) {
+  const classic = await import(new URL("wasm/classic/pelers.js", root));
+  classic.initSync({ module: readFileSync(classicModule) });
+  bind(classic);
+  try {
+    const fast = engines.find(([name]) => name === "fast")?.[1];
+    for (const source of [
+      "flowchart LR\n  A --> B",
+      "sequenceDiagram\n  A->>B: hi",
+      "classDiagram\n  A <|-- B",
+      "stateDiagram-v2\n  [*] --> A",
+      "erDiagram\n  A ||--o{ B : has",
+      "gantt\n  dateFormat YYYY-MM-DD\n  task :a, 2024-01-01, 3d",
+      'pie\n  "a" : 1',
+      "mindmap\n  root\n    child",
+    ]) {
+      bind(classic);
+      const drawn = render(source);
+      if (fast) assert.equal(drawn.svg, fast(source).svg, source);
+    }
+    bind(classic);
+    assert.throws(
+      () => render("venn-beta\n  set A"),
+      (error) =>
+        error.code === "unsupported-diagram" &&
+        /not included in this build/.test(error.message),
+    );
+  } finally {
+    bind(napi);
+  }
+}
+
 const pele = existsSync(join(peleDir, "src/index.ts"))
   ? await peleCore()
   : undefined;
