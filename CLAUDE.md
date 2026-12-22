@@ -9,7 +9,7 @@ This repo uses **git-flow-next** (classic preset — https://git-flow.sh/). The 
 
 **Always sign off commits** (`git commit -s ...`, including on `git-flow` `feature`/`release`/`hotfix` finish operations).
 
-Commit messages must follow [Conventional Commits](https://www.conventionalcommits.org), enforced by commitlint (`commitlint.config.js`) in the `commit-msg` hook and in CI; validate a candidate message with `printf '%s' "<message>" | bunx commitlint`.
+Commit messages must follow [Conventional Commits](https://www.conventionalcommits.org), enforced by commitlint (`commitlint.config.ts`) in the `commit-msg` hook and in CI; validate a candidate message with `printf '%s' "<message>" | bunx commitlint`.
 
 CI runs on CircleCI (`.circleci/config.yml`): `reuse lint`, format/lint (`cargo fmt`, `clippy`, `biome ci`), tests, `cargo deny`, secret scan (trufflehog) and commitlint on every push.
 
