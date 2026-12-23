@@ -596,7 +596,7 @@ flowchart TB
                 .svg
                 .contains(&format!(">Pelers v{}</text>", env!("CARGO_PKG_VERSION")))
         );
-        assert_eq!((rendered.width, rendered.height), (163.0, 40.0));
+        assert_eq!((rendered.width, rendered.height), (168.0, 40.0));
     }
 
     #[test]
