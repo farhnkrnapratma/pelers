@@ -44,12 +44,13 @@ mount(document.querySelector("#diagram"), source, { zoom: "auto" });
 
 To keep the WebAssembly module out of the initial bundle, import from `@farhnkrnapratma/pelers/lazy` and use `renderAsync` or `mountAsync`, which load the module on first use. Without a bundler, load `@farhnkrnapratma/pelers/global` with a `<script>` tag and call `globalThis.pelers.render`.
 
-| Import (from `@farhnkrnapratma/pelers`) | Build | Size (gzip) |
-| ---------------------------------------- | ----- | ----------- |
-| `.`, `/lazy`, `/global`                  | fast  | 1.5 MB      |
-| `/small`, `/small/lazy`, `/small/global` | small | 0.96 MB     |
+| Import (from `@farhnkrnapratma/pelers`)        | Build   | Size (gzip) |
+| ---------------------------------------------- | ------- | ----------- |
+| `.`, `/lazy`, `/global`                        | fast    | 1.5 MB      |
+| `/small`, `/small/lazy`, `/small/global`       | small   | 0.96 MB     |
+| `/classic`, `/classic/lazy`, `/classic/global` | classic | 0.60 MB     |
 
-Both builds render the same SVG. The fast build renders faster; the small build downloads less.
+All builds render the same SVG. The fast build renders faster; the small build downloads less. The classic build is the small build cut down to the classic Mermaid diagrams (flowchart, sequence, class, state, ER, gantt, pie and mindmap); any other type throws a `PelersError` with code `unsupported-diagram`.
 
 ## Rust
 
@@ -60,6 +61,14 @@ let model = parse_with("flowchart LR\n  A --> B", &ParseOptions::default())?;
 let rendered = render_with(&model, &RenderOptions::default())?;
 println!("{}", rendered.svg);
 ```
+
+Each diagram type is a Cargo feature named after its module in `src/diagrams` (`flowchart`, `sequence`, `venn`, …). The `all-diagrams` default feature turns them all on, and `classic` turns on the classic Mermaid set. To build only some types, turn off the defaults:
+
+```toml
+pelers = { version = "1", default-features = false, features = ["flowchart", "sequence"] }
+```
+
+A type that is detected but not compiled in fails with `PelersErrorCode::UnsupportedDiagram`. The command-line tool always includes every type.
 
 ## Command line
 
