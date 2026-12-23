@@ -67,6 +67,16 @@
           }
         ],
         "matcher": "*"
+      },
+      {
+        "hooks": [
+          {
+            "command": "graphify hook-guard compact",
+            "timeout": 10,
+            "type": "command"
+          }
+        ],
+        "matcher": "compact"
       }
     ],
     "Stop": [
