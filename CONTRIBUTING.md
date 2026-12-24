@@ -53,6 +53,7 @@ index.js, browser.js  package entries for Node.js and browsers
 scripts/              build scripts, fixture generators and binding tests
 tests/                golden SVGs, fixtures and DOM tests
 bench/                benchmarks and differential fuzzing against pele and mermaid
+website/              pelers.fkp.my.id, its own Bun project (see website/README.md)
 ```
 
 ## Submitting changes

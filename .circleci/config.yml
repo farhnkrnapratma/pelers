@@ -30,6 +30,16 @@ executors:
       CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: cc
 
 commands:
+  skip-unless-website-changed:
+    steps:
+      - run:
+          name: Skip unless the website changed
+          command: |
+            base=$(git merge-base HEAD origin/develop)
+            if [ "$base" = "$(git rev-parse HEAD)" ]; then base=HEAD~1; fi
+            if git diff --quiet "$base" HEAD -- :/website; then
+              circleci-agent step halt
+            fi
   setup-bun:
     steps:
       - run:
@@ -345,6 +355,68 @@ jobs:
       - save-cargo:
           scope: coverage
 
+  website-check:
+    docker:
+      - image: cimg/node:24.22
+    resource_class: medium
+    working_directory: ~/project/website
+    steps:
+      - checkout:
+          path: ~/project
+      - skip-unless-website-changed
+      - setup-bun
+      - restore_cache:
+          keys:
+            - website-bun-v1-{{ checksum "bun.lock" }}
+            - website-bun-v1-
+      - run: bun install --frozen-lockfile
+      - save_cache:
+          key: website-bun-v1-{{ checksum "bun.lock" }}
+          paths:
+            - ~/.bun/install/cache
+      - run: bunx biome ci
+      - run: bun run typecheck
+      - run: bun run coverage
+      - run: bun audit --audit-level=high
+
+  website-deploy:
+    docker:
+      - image: cimg/node:24.22
+    resource_class: small
+    working_directory: ~/project/website
+    steps:
+      - checkout:
+          path: ~/project
+      - run:
+          name: Skip unless the website changed in this commit
+          command: |
+            if git diff --quiet HEAD~1 HEAD -- :/website; then
+              circleci-agent step halt
+            fi
+      - setup-bun
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run:
+          name: Deploy to Cloudflare Workers
+          command: npx -y cf@1.3.0 deploy dist
+
+  website-e2e:
+    docker:
+      - image: mcr.microsoft.com/playwright:v1.66.1-noble
+    resource_class: large
+    working_directory: ~/project/website
+    steps:
+      - checkout:
+          path: ~/project
+      - skip-unless-website-changed
+      - run: apt-get update -qq && apt-get install -y -qq unzip
+      - setup-bun
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bun run test:e2e
+      - store_test_results:
+          path: test-results
+
   secrets:
     docker:
       - image: cimg/python:3.12
@@ -449,6 +521,14 @@ workflows:
           context: codecov
       - secrets
       - commitlint
+      - website-check
+      - website-e2e
+      - website-deploy:
+          context: website-deploy
+          requires: [website-check, website-e2e]
+          filters:
+            branches:
+              only: main
 
   release-builds:
     when: << pipeline.parameters.release-builds >>
