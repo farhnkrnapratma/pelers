@@ -30,7 +30,12 @@ Going over a limit throws a `PelersError` with the code `limit`. Lower the limit
 
 ## Styles
 
-Palette colours set in `themeVariables` are checked, and a value that is not a plain colour is dropped. Declarations in flowchart `style` and `classDef` lines are copied into the elements' `style` attributes as written, as Mermaid does. Inside an SVG they cannot run script, but they can change how the diagram looks, for example by hiding or moving parts of it. If authors must not restyle diagrams, strip `style` lines from the source before rendering, or filter the `style` attributes in the SVG.
+Declarations in `style` and `classDef` lines (and the equivalent in other diagram types) are filtered before they reach the SVG:
+
+- only presentation properties are kept: `fill`, `fill-opacity`, `stroke`, `stroke-width`, `stroke-dasharray`, `stroke-dashoffset`, `stroke-linecap`, `stroke-linejoin`, `stroke-opacity`, `opacity`, `rx` and `ry` for shapes, and `color`, `font-size`, `font-family`, `font-weight`, `font-style`, `text-decoration`, `letter-spacing` and `word-spacing` for text; any other property, such as `position` or `display`, is dropped;
+- a value containing `url(`, `expression(`, `javascript:`, `@import`, `image-set`, a comment, or any of `<`, `>`, `{`, `}`, `;` and `\` is dropped, and `!important` is removed.
+
+Authors can still recolour or resize the parts of their own diagram with these properties. Palette colours set in `themeVariables` are checked too, and a value that is not a plain colour is dropped.
 
 ## Inserting the SVG
 

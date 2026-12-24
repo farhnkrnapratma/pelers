@@ -46,4 +46,4 @@ The variables change the font the SVG is drawn with, but the layout was measured
 
 A diagram's own styles (`style`, `classDef`, Mermaid `themeVariables` in its configuration) take precedence over the variables for the elements they name. A palette set in `themeVariables` becomes that diagram's `--pelers-series-*` values.
 
-Palette colours from `themeVariables` are checked before they reach the SVG. Declarations in `style` and `classDef` lines are copied into the elements' styles, as in Mermaid ([Untrusted input](05-untrusted-input.md#styles)).
+Both are checked before they reach the SVG: only presentation properties such as `fill`, `stroke` and `color` are kept, and values that could load or inject anything are dropped ([Untrusted input](05-untrusted-input.md#styles)).
