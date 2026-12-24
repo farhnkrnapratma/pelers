@@ -24,4 +24,11 @@ run("charon", [
   "--",
   "--lib",
 ]);
-run("aeneas", ["-backend", "lean", "-split-files", "-dest", "proofs/Pelers", llbc]);
+run("aeneas", [
+  "-backend",
+  "lean",
+  "-split-files",
+  "-dest",
+  "proofs/Pelers",
+  llbc,
+]);
