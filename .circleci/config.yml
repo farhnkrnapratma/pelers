@@ -40,6 +40,16 @@ commands:
             if git diff --quiet "$base" HEAD -- :/website; then
               circleci-agent step halt
             fi
+  skip-unless-proofs-changed:
+    steps:
+      - run:
+          name: Skip unless the kernel or the proofs changed
+          command: |
+            base=$(git merge-base HEAD origin/develop)
+            if [ "$base" = "$(git rev-parse HEAD)" ]; then base=HEAD~1; fi
+            if git diff --quiet "$base" HEAD -- src/kernel proofs scripts/extract-proofs.ts; then
+              circleci-agent step halt
+            fi
   setup-bun:
     steps:
       - run:
@@ -330,6 +340,86 @@ jobs:
             name=$(node -p "require('./package.json').name")
             published "$name" || npm publish --ignore-scripts --access public --tag latest
 
+  proofs:
+    executor: rust
+    # Building the Aeneas Lean library runs out of memory on medium.
+    resource_class: large
+    steps:
+      - checkout
+      - skip-unless-proofs-changed
+      - restore_cache:
+          keys:
+            - lean-v1-{{ checksum "proofs/lean-toolchain" }}-{{ checksum "proofs/lake-manifest.json" }}
+      - run:
+          name: Install elan
+          command: |
+            if [ ! -x "$HOME/.elan/bin/elan" ]; then
+              curl -fsSL -o /tmp/elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+              tar -xzf /tmp/elan.tar.gz -C /tmp
+              /tmp/elan-init -y --default-toolchain none
+            fi
+            echo 'export PATH="$HOME/.elan/bin:$PATH"' >> "$BASH_ENV"
+      - run:
+          name: Download Mathlib
+          working_directory: proofs
+          command: lake exe cache get
+      # Restored after `lake exe cache get` has cloned the packages, so lake finds the built
+      # library inside the checked-out Aeneas package and skips rebuilding it.
+      - restore_cache:
+          keys:
+            - lean-aeneas-v1-{{ checksum "proofs/lake-manifest.json" }}
+      - run:
+          name: Build the proofs
+          working_directory: proofs
+          command: lake build
+      - save_cache:
+          key: lean-aeneas-v1-{{ checksum "proofs/lake-manifest.json" }}
+          paths:
+            - proofs/.lake/packages/aeneas/backends/lean/.lake
+      - run:
+          name: Check for sorry and unexpected axioms
+          working_directory: proofs
+          command: |
+            if git grep -nwE 'sorry|admit' -- Pelers Pelers.lean; then exit 1; fi
+            lake env lean Axioms.lean | diff - axioms.expected
+      - save_cache:
+          key: lean-v1-{{ checksum "proofs/lean-toolchain" }}-{{ checksum "proofs/lake-manifest.json" }}
+          paths:
+            - ~/.elan
+            - ~/.cache/mathlib
+
+  # Regenerates the Lean translation of src/kernel with the pinned Charon and Aeneas and fails if it
+  # differs from the committed files. Skipped unless the kernel or the proofs changed. The tools
+  # have no binary cache and their closure is about 12 GB, so each run builds them (about 20
+  # minutes) instead of caching them.
+  proofs-extract:
+    machine:
+      image: ubuntu-2404:current
+    resource_class: large
+    environment:
+      AENEAS: github:aeneasverif/aeneas/e70d34ee2348bcac07f69e6ae5b0c874781d2965
+    steps:
+      - checkout
+      - skip-unless-proofs-changed
+      - run:
+          name: Install Nix
+          command: |
+            printf 'experimental-features = nix-command flakes\n' > /tmp/nix.conf
+            curl -fsSL https://releases.nixos.org/nix/nix-2.36.1/install | sh -s -- --daemon --yes --nix-extra-conf-file /tmp/nix.conf
+            echo '. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' >> "$BASH_ENV"
+      - run:
+          name: Build Charon and Aeneas
+          no_output_timeout: 60m
+          command: |
+            nix build -o "$HOME/tools/charon" "$AENEAS#charon"
+            nix build -o "$HOME/tools/aeneas" "$AENEAS#aeneas"
+      - run:
+          name: Regenerate and compare
+          command: |
+            export PATH="$HOME/tools/charon/bin:$HOME/tools/aeneas/bin:$PATH"
+            nix shell nixpkgs#nodejs_24 --command node scripts/extract-proofs.ts
+            git diff --exit-code -- proofs/Pelers
+
   coverage:
     executor: rust
     steps:
@@ -529,6 +619,8 @@ workflows:
           filters:
             branches:
               only: main
+      - proofs
+      - proofs-extract
 
   release-builds:
     when: << pipeline.parameters.release-builds >>

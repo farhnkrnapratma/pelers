@@ -13,7 +13,7 @@ pub fn invalid_xml(c: char) -> bool {
 }
 
 pub fn has_invalid_xml(text: &str) -> bool {
-    text.chars().any(invalid_xml)
+    crate::kernel::style::has_invalid_xml(text.as_bytes())
 }
 
 fn suspect(byte: u8) -> bool {
@@ -46,18 +46,10 @@ pub fn esc(text: &str) -> Cow<'_, str> {
     if !needs_escape(text) {
         return Cow::Borrowed(text);
     }
-    let mut out = String::with_capacity(text.len() + 8);
-    for c in text.chars() {
-        match c {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '"' => out.push_str("&quot;"),
-            c if invalid_xml(c) => {}
-            c => out.push(c),
-        }
-    }
-    Cow::Owned(out)
+    Cow::Owned(
+        String::from_utf8(crate::kernel::style::escape_attribute(text.as_bytes()))
+            .expect("the escape drops whole characters only"),
+    )
 }
 
 pub fn esc_text(text: &str) -> String {

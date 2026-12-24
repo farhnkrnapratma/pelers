@@ -15,7 +15,8 @@
       "!tests/golden",
       "!tests/fixtures",
       "!bench/*.json",
-      "!website"
+      "!website",
+      "!proofs/lake-manifest.json"
     ]
   },
   "formatter": { "indentStyle": "space", "indentWidth": 2 },
