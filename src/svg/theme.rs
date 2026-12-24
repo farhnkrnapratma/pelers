@@ -1,5 +1,5 @@
+use crate::kernel::style;
 use crate::util::chars::find;
-use std::fmt::Write as _;
 pub const ROOT_STYLE: &str = "--_bg:var(--pelers-bg,#fff);--_fg:var(--pelers-fg,#1f1f1f);--_m:var(--pelers-muted,#6e6e6e);\
 --_l:var(--pelers-line,#1f1f1f);--_s:var(--pelers-surface,#f3f3f3);--_a:var(--pelers-surface-alt,#e6e6e6);\
 --_b:var(--pelers-border,#8a8a8a);--_c:var(--pelers-accent,#5b7bd5);color:var(--_fg)";
@@ -133,33 +133,6 @@ pub struct ResolvedStyle {
     pub font_size: Option<f64>,
 }
 
-const SHAPE_PROPS: &[&str] = &[
-    "fill",
-    "fill-opacity",
-    "stroke",
-    "stroke-width",
-    "stroke-dasharray",
-    "stroke-dashoffset",
-    "stroke-linecap",
-    "stroke-linejoin",
-    "stroke-opacity",
-    "opacity",
-    "rx",
-    "ry",
-];
-
-const TEXT_PROPS: &[&str] = &[
-    "color",
-    "font-size",
-    "font-family",
-    "font-weight",
-    "font-style",
-    "text-decoration",
-    "letter-spacing",
-    "word-spacing",
-    "opacity",
-];
-
 fn set_entry(map: &mut Vec<(String, String)>, key: &str, value: String) {
     match map.iter_mut().find(|(k, _)| k == key) {
         Some(slot) => slot.1 = value,
@@ -169,17 +142,6 @@ fn set_entry(map: &mut Vec<(String, String)>, key: &str, value: String) {
 
 fn get_entry<'a>(map: &'a [(String, String)], key: &str) -> Option<&'a str> {
     map.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str())
-}
-
-fn unsafe_value(value: &str) -> bool {
-    static RE: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
-    RE.get_or_init(|| {
-        regex::Regex::new(
-            r"(?i)url\s*\(|expression\s*\(|javascript:|[<>{};\\]|@import|image-set|/\*",
-        )
-        .expect("unsafe style pattern")
-    })
-    .is_match(value)
 }
 
 fn important_pattern() -> &'static regex::Regex {
@@ -211,14 +173,13 @@ pub fn resolve_style(declarations: &[String]) -> ResolvedStyle {
             .replace_all(&decl[at + 1..], "")
             .trim()
             .to_owned();
-        if value.is_empty() || unsafe_value(&value) || crate::svg::builder::has_invalid_xml(&value)
-        {
+        if style::reject_value(value.as_bytes()) {
             continue;
         }
-        if SHAPE_PROPS.contains(&prop.as_str()) {
+        if style::is_shape_property(prop.as_bytes()) {
             set_entry(&mut shape, &prop, value.clone());
         }
-        if TEXT_PROPS.contains(&prop.as_str()) {
+        if style::is_text_property(prop.as_bytes()) {
             let key = if prop == "color" {
                 "fill".to_owned()
             } else {
@@ -230,18 +191,26 @@ pub fn resolve_style(declarations: &[String]) -> ResolvedStyle {
     if shape.is_empty() && text.is_empty() {
         return ResolvedStyle::default();
     }
-    let mut shape_css = String::new();
-    let mut line_css = String::new();
+    let mut shape_css = Vec::new();
+    let mut line_css = Vec::new();
     for (prop, value) in &shape {
-        let _ = write!(shape_css, "{prop}:{value};");
+        shape_css = style::push_declaration(shape_css, prop.as_bytes(), value.as_bytes());
         if prop != "fill" && prop != "fill-opacity" {
-            let _ = write!(line_css, "{prop}:{value};");
+            line_css = style::push_declaration(line_css, prop.as_bytes(), value.as_bytes());
         }
     }
-    let mut text_css = String::new();
+    let mut text_css = Vec::new();
     for (prop, value) in &text {
-        let _ = write!(text_css, "{prop}:{value};");
+        text_css = style::push_declaration(text_css, prop.as_bytes(), value.as_bytes());
     }
+    let style_attribute = |css: Vec<u8>| {
+        if css.is_empty() {
+            String::new()
+        } else {
+            let css = String::from_utf8(css).expect("declarations join UTF-8 strings");
+            format!(" style=\"{}\"", crate::svg::builder::esc(&css))
+        }
+    };
     let weight = get_entry(&text, "font-weight");
     let size = get_entry(&text, "font-size");
     let px = size.and_then(|s| {
@@ -256,21 +225,9 @@ pub fn resolve_style(declarations: &[String]) -> ResolvedStyle {
     let bold = matches!(weight, Some("bold") | Some("bolder"))
         || weight.is_some_and(|w| js_number(w) >= 600.0);
     ResolvedStyle {
-        shape: if shape_css.is_empty() {
-            String::new()
-        } else {
-            format!(" style=\"{}\"", crate::svg::builder::esc(&shape_css))
-        },
-        line: if line_css.is_empty() {
-            String::new()
-        } else {
-            format!(" style=\"{}\"", crate::svg::builder::esc(&line_css))
-        },
-        text: if text_css.is_empty() {
-            String::new()
-        } else {
-            format!(" style=\"{}\"", crate::svg::builder::esc(&text_css))
-        },
+        shape: style_attribute(shape_css),
+        line: style_attribute(line_css),
+        text: style_attribute(text_css),
         stroke: get_entry(&shape, "stroke").map(str::to_owned),
         bold,
         italic: get_entry(&text, "font-style") == Some("italic"),
@@ -279,15 +236,7 @@ pub fn resolve_style(declarations: &[String]) -> ResolvedStyle {
 }
 
 pub fn class_names(raw: &str) -> String {
-    static RE: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
-    let re = RE.get_or_init(|| regex::Regex::new(r"[^A-Za-z0-9_-]+").expect("class pattern"));
-    let cleaned = re.replace_all(raw, " ");
-    let cleaned = cleaned.trim();
-    if cleaned.is_empty() {
-        String::new()
-    } else {
-        format!(" {cleaned}")
-    }
+    String::from_utf8(style::class_list(raw.as_bytes())).expect("class bytes are ASCII")
 }
 
 pub fn sets_fill(shape: &str) -> bool {

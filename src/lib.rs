@@ -5,6 +5,7 @@ pub mod detect;
 pub mod diagrams;
 pub mod errors;
 pub mod flowchart;
+mod kernel;
 pub mod layout;
 pub mod preprocess;
 pub mod render;
