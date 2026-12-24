@@ -26,8 +26,10 @@ The documentation and a browser playground live at [pelers.fkp.my.id](https://pe
 ```sh
 npm install @farhnkrnapratma/pelers   # or: bun add, pnpm add
 cargo add pelers                      # Rust library
-cargo install pelers                  # command-line renderer
+cargo install pelers --version <version>  # command-line renderer
 ```
+
+While pelers is a pre-release, Cargo only installs it with an explicit version: replace `<version>` with the latest one on [crates.io](https://crates.io/crates/pelers).
 
 The npm package ships prebuilt native addons for Linux, macOS and Windows, and WebAssembly for browsers.
 
