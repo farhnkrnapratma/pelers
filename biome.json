@@ -14,7 +14,8 @@
       "!index.native.d.ts",
       "!tests/golden",
       "!tests/fixtures",
-      "!bench/*.json"
+      "!bench/*.json",
+      "!website"
     ]
   },
   "formatter": { "indentStyle": "space", "indentWidth": 2 },

@@ -1,0 +1,12 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Farhan Kurnia Pratama
+ *
+ * SPDX-License-Identifier: MIT OR Apache-2.0
+ */
+
+@import '@farhnkrnapratma/docs-ui/styles/global.css';
+@import '@mdrs/dom/mdrs.css';
+@import '@mdrs/editor/editor.css';
+@source '../node_modules/@farhnkrnapratma/docs-ui/src';
+@source '../node_modules/@mdrs/dom/src';
+@source '../node_modules/@mdrs/editor/src';
