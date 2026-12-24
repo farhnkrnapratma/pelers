@@ -1,4 +1,11 @@
-# Browsers
+# Use pelers in a browser
+
+This guide renders diagrams in the browser: choosing a WebAssembly build, loading it only when needed, using it without a bundler, and mounting diagrams that re-render on resize and zoom.
+
+## Prerequisites
+
+- pelers installed in a web project built with Vite, webpack, esbuild or another bundler that honours the `browser` export condition, or a plain HTML page for the script-tag build.
+- A content security policy, if you have one, that allows WebAssembly: `'wasm-unsafe-eval'` in `script-src`.
 
 In a browser, pelers runs as WebAssembly. With a bundler that honours the `browser` export condition, `import … from "@farhnkrnapratma/pelers"` picks it and loads the module before your code runs.
 
@@ -73,3 +80,21 @@ By default `mount` inserts the SVG with `innerHTML`. Pass `sanitize: (svg) => No
 | `{ always, maxScale, controls, labels }` | `maxScale` defaults to 3; `controls: false` hides the buttons; `labels` sets their accessible names |
 
 `enableZoom(element, options?)` adds the same behaviour to an SVG you inserted yourself. The controls take their position from `--pelers-zoom-top`, `--pelers-zoom-right`, `--pelers-zoom-bottom` and `--pelers-zoom-left`.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| `Refused to compile or instantiate WebAssembly module` in the console | Add `'wasm-unsafe-eval'` to `script-src` in your content security policy |
+| `unsupported-diagram` with the classic build | The classic build only has the classic Mermaid types. Import the main or `/small` entry point |
+| `fetch failed` when importing `/small`, `/classic` or `/lazy` in Node.js | Those builds are for browsers. In Node.js and Bun, import `@farhnkrnapratma/pelers` itself |
+| Labels are cut off after a web font loads | Use `mount`, which waits for fonts, or call `forgetTextWidths()` and render again |
+
+## Next steps
+
+- [Theme the SVG](03-theming.md) for light and dark mode.
+- [Render untrusted input](05-untrusted-input.md) before mounting user diagrams.
+
+---
+
+[Index](../README.md) · Previous: [Render diagrams](01-rendering.md) · Next: [Theme the SVG](03-theming.md)

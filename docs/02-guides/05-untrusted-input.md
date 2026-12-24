@@ -1,4 +1,10 @@
-# Untrusted input
+# Render untrusted input
+
+pelers is built to draw diagrams that readers or authors you do not control have written. This guide lists what it guarantees and what to set up yourself.
+
+## Prerequisites
+
+- pelers rendering in your app, on a server or in the browser ([Render diagrams](01-rendering.md)).
 
 pelers is built to draw diagrams that readers or authors you do not control have written. This page lists what it guarantees and what to set up yourself.
 
@@ -46,3 +52,20 @@ The MDRS renderer, which uses pelers for Mermaid blocks, keeps pelers output int
 ## Time and memory
 
 Every layout is bounded by the limits above. Rendering runs synchronously, so on a server that renders user diagrams, render in a worker or with a timeout if a slow diagram must not hold up other requests.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| A link or image is missing | Its URL scheme is not allowed, or `links`/`images` is `false`. Check the result's `links` |
+| The diagram loses its colours or layout after your sanitizer | The sanitizer removed SVG elements, `style` attributes or `class` names. Allow them for pelers output |
+| `limit` errors | The diagram is over a limit. Raise it only for trusted input ([Limits](../03-reference/04-limits.md)) |
+
+## Next steps
+
+- [Render options](../03-reference/02-render-options.md#links-and-images): every link, image and limit option.
+- [Limits](../03-reference/04-limits.md).
+
+---
+
+[Index](../README.md) · Previous: [Use the Rust crate](04-rust.md) · Next: [Reference](../03-reference/README.md)
