@@ -1,4 +1,5 @@
 mod api_integration;
+mod class_cardinality_math;
 mod date_parse_oracle;
 mod flow_golden;
 mod flow_lexer_oracle;
@@ -17,8 +18,10 @@ mod palette_oracle;
 mod pelers_corpus;
 mod preprocess_oracle;
 mod render_oracle;
+mod security;
 mod semantic_oracle;
 mod svg_edges_oracle;
+mod svg_math_halo;
 mod svg_shapes_oracle;
 mod swimlane_golden;
 mod text_oracle;

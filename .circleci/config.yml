@@ -1,5 +1,12 @@
 version: 2.1
 
+# Set release-builds to true on a manual pipeline run (CircleCI UI "Trigger Pipeline", or the API)
+# to build every release target on a branch without publishing; CI is skipped on that run.
+parameters:
+  release-builds:
+    type: boolean
+    default: false
+
 executors:
   rust:
     docker:
@@ -28,7 +35,7 @@ commands:
       - run:
           name: Install bun
           command: |
-            curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.5"
+            curl -fsSL https://bun.sh/install | bash -s "bun-v1.5.0"
             ln -sf "$HOME/.bun/bin/bun" "$HOME/.bun/bin/bunx"
             echo 'export PATH="$HOME/.bun/bin:$PATH"' >> "$BASH_ENV"
   setup-deny:
@@ -110,6 +117,7 @@ jobs:
   reuse:
     docker:
       - image: cimg/python:3.12
+    resource_class: small
     steps:
       - checkout
       - run: pip install --quiet reuse==6.3.0
@@ -151,10 +159,9 @@ jobs:
       - run: rustup component add llvm-tools
       - run: rustup target add wasm32-unknown-unknown
       - run: bun install --frozen-lockfile
-      - run: cargo test --locked
       - run:
-          name: Build the release addon
-          command: bun run build:release
+          name: Build the addon (release build on version tags only)
+          command: if [ -n "${CIRCLE_TAG:-}" ]; then bun run build:release; else bun run build; fi
           no_output_timeout: 45m
       - run: bun run build:wasm
       - run: bun run test:bindings
@@ -230,7 +237,7 @@ jobs:
             curl -fsSL -o rustup-init.exe https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe
             ./rustup-init.exe -y --profile minimal --default-toolchain 1.99.1 --component llvm-tools
             rm rustup-init.exe
-            powershell.exe -NoProfile -Command "\$env:BUN_VERSION='bun-v1.4.5'; irm bun.sh/install.ps1 | iex"
+            powershell.exe -NoProfile -Command "\$env:BUN_VERSION='bun-v1.5.0'; irm bun.sh/install.ps1 | iex"
             echo 'export PATH="$HOME/.cargo/bin:$HOME/.bun/bin:$PATH"' >> "$BASH_ENV"
       - run: bun install --frozen-lockfile
       - run:
@@ -279,6 +286,39 @@ jobs:
       - run: bunx napi artifacts --output-dir addons
       - store_artifacts:
           path: npm
+      - persist_to_workspace:
+          root: .
+          paths:
+            - npm
+
+  publish:
+    executor: rust
+    steps:
+      - checkout
+      - restore-cargo:
+          scope: test
+      - setup-bun
+      - setup-wasm-tools
+      - run: rustup target add wasm32-unknown-unknown
+      - attach_workspace:
+          at: .
+      - run: bun install --frozen-lockfile
+      - run: bun run build:wasm
+      - run:
+          name: Publish to npm
+          command: |
+            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
+            version=$(node -p "require('./package.json').version")
+            published() {
+              [ "$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${1/\//%2f}/$version")" = 200 ]
+            }
+            for dir in npm/*/; do
+              name=$(node -p "require('./${dir}package.json').name")
+              published "$name" || (cd "$dir" && npm publish --access public --tag latest)
+            done
+            bunx napi pre-publish -t npm --skip-optional-publish
+            name=$(node -p "require('./package.json').name")
+            published "$name" || npm publish --ignore-scripts --access public --tag latest
 
   coverage:
     executor: rust
@@ -292,13 +332,23 @@ jobs:
             rustup component add llvm-tools-preview
             curl -fsSL https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.1/cargo-llvm-cov-x86_64-unknown-linux-musl.tar.gz \
               | tar -xz -C "$HOME/.cargo/bin"
-      - run: cargo llvm-cov --locked --summary-only --fail-under-lines 90.000 --fail-under-functions 90.000
+      - run: cargo llvm-cov --locked --lcov --output-path target/lcov.info --fail-under-lines 90.000 --fail-under-functions 90.000
+      - run:
+          name: Upload coverage to Codecov
+          command: |
+            if [ -z "${CODECOV_TOKEN:-}" ]; then echo "CODECOV_TOKEN is not set; skipping the upload."; exit 0; fi
+            curl -fsSL -o codecov https://cli.codecov.io/v11.3.2/linux/codecov
+            echo "8e1bfb71661378530f6ea21e82b414095899e565cbb4cf555c613064be17b973  codecov" | sha256sum -c -
+            chmod +x codecov
+            ./codecov upload-process --fail-on-error --disable-search --git-service github \
+              --slug farhnkrnapratma/pelers --file target/lcov.info
       - save-cargo:
           scope: coverage
 
   secrets:
     docker:
       - image: cimg/python:3.12
+    resource_class: small
     steps:
       - setup-trufflehog
       # CircleCI checks out a blobless clone, so trufflehog scans a full clone instead
@@ -309,7 +359,9 @@ jobs:
             trufflehog git "file://$HOME/scan" --results=verified --fail --no-update
 
   commitlint:
-    executor: rust
+    docker:
+      - image: cimg/node:24.22
+    resource_class: small
     steps:
       - checkout
       - setup-bun
@@ -327,23 +379,28 @@ jobs:
 
 workflows:
   ci:
+    when:
+      not: << pipeline.parameters.release-builds >>
     jobs:
       - reuse
       - biome
       - lint
-      - test
+      - test:
+          filters:
+            tags:
+              only: /^v.*/
       - addon-linux:
           name: addon-linux-arm64-gnu
           platform: rust-arm
-          filters: &release-branches
+          filters: &release-tags
             branches:
-              only:
-                - main
-                - /release\/.*/
+              ignore: /.*/
+            tags:
+              only: /^v.*/
       - addon-linux:
           name: addon-linux-x64-musl
           platform: alpine
-          filters: *release-branches
+          filters: *release-tags
           prepare: &alpine-tools
             - run:
                 name: Install the build tools
@@ -352,14 +409,14 @@ workflows:
       - addon-linux:
           name: addon-linux-arm64-musl
           platform: alpine-arm
-          filters: *release-branches
+          filters: *release-tags
           prepare: *alpine-tools
       - addon-macos:
-          filters: *release-branches
+          filters: *release-tags
       - addon-windows:
-          filters: *release-branches
+          filters: *release-tags
       - addon-cross:
-          filters: *release-branches
+          filters: *release-tags
           matrix:
             parameters:
               target:
@@ -370,7 +427,7 @@ workflows:
                 - aarch64-pc-windows-msvc
                 - i686-pc-windows-msvc
       - package:
-          filters: *release-branches
+          filters: *release-tags
           requires:
             - test
             - addon-linux-arm64-gnu
@@ -379,6 +436,43 @@ workflows:
             - addon-macos
             - addon-windows
             - addon-cross
-      - coverage
+      - publish:
+          context: npm-publish
+          requires:
+            - package
+          filters:
+            tags:
+              only: /^v.*/
+            branches:
+              ignore: /.*/
+      - coverage:
+          context: codecov
       - secrets
       - commitlint
+
+  release-builds:
+    when: << pipeline.parameters.release-builds >>
+    jobs:
+      - addon-linux:
+          name: addon-linux-arm64-gnu
+          platform: rust-arm
+      - addon-linux:
+          name: addon-linux-x64-musl
+          platform: alpine
+          prepare: *alpine-tools
+      - addon-linux:
+          name: addon-linux-arm64-musl
+          platform: alpine-arm
+          prepare: *alpine-tools
+      - addon-macos
+      - addon-windows
+      - addon-cross:
+          matrix:
+            parameters:
+              target:
+                - armv7-unknown-linux-gnueabihf
+                - powerpc64le-unknown-linux-gnu
+                - s390x-unknown-linux-gnu
+                - riscv64gc-unknown-linux-gnu
+                - aarch64-pc-windows-msvc
+                - i686-pc-windows-msvc

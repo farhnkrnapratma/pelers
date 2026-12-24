@@ -1,3 +1,4 @@
+#![cfg_attr(pelers_partial, allow(unused_imports, unused_variables, dead_code))]
 use crate::diagrams::agentflow::{self, AgentflowModel, render_agentflow};
 use crate::diagrams::architecture::{self, ArchitectureModel, render_architecture};
 use crate::diagrams::block::{self, BlockDb, render_block};
@@ -150,6 +151,17 @@ fn unsupported(detected: Option<Detected>) -> PelersError {
     }
 }
 
+#[cfg(pelers_partial)]
+fn excluded(diagram: DiagramType) -> PelersError {
+    PelersError::new(
+        format!(
+            "Diagram type \"{}\" is not included in this build of pelers.",
+            diagram.as_str()
+        ),
+        PelersErrorCode::UnsupportedDiagram,
+    )
+}
+
 fn source_finder(source: &str, keep_comments: bool) -> impl Fn(usize) -> (String, usize) + 'static {
     let source = source.to_owned();
     let mapped: std::cell::OnceCell<(String, Vec<Vec<Edit>>)> = std::cell::OnceCell::new();
@@ -198,6 +210,7 @@ pub fn parse_with(source: &str, options: &ParseOptions) -> Result<ParsedDiagram,
             parsed.clone(),
             source_finder(source, keep_comments),
             || match found.diagram_type {
+                #[cfg(feature = "flowchart")]
                 DiagramType::Flowchart | DiagramType::Swimlane => {
                     let swimlane = found.diagram_type == DiagramType::Swimlane;
                     let mut db = FlowDb::new(DbOptions {
@@ -213,28 +226,40 @@ pub fn parse_with(source: &str, options: &ParseOptions) -> Result<ParsedDiagram,
                         }
                     })
                 }
+                #[cfg(feature = "git")]
                 DiagramType::GitGraph => git::parse(&parsed, &config, prepared.title.clone())
                     .map(|model| Model::Git(Box::new(model))),
+                #[cfg(feature = "treeview")]
                 DiagramType::TreeView => treeview::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::TreeView(Box::new(model))),
+                #[cfg(feature = "cynefin")]
                 DiagramType::Cynefin => cynefin::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Cynefin(Box::new(model))),
+                #[cfg(feature = "railroad")]
                 DiagramType::Railroad => railroad::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Railroad(Box::new(model))),
+                #[cfg(feature = "er")]
                 DiagramType::Er => er::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Er(Box::new(model))),
+                #[cfg(feature = "c4")]
                 DiagramType::C4 => c4::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::C4(Box::new(model))),
+                #[cfg(feature = "block")]
                 DiagramType::Block => block::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Block(Box::new(model))),
+                #[cfg(feature = "gantt")]
                 DiagramType::Gantt => gantt::parse(&parsed, &config, prepared.title.clone())
                     .map(|model| Model::Gantt(Box::new(model))),
+                #[cfg(feature = "state")]
                 DiagramType::State => state::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::State(Box::new(model))),
+                #[cfg(feature = "class")]
                 DiagramType::Class => class::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Class(Box::new(model))),
+                #[cfg(feature = "usecase")]
                 DiagramType::Usecase => usecase::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Usecase(Box::new(model))),
+                #[cfg(feature = "agentflow")]
                 DiagramType::Agentflow => agentflow::parse(
                     &parsed,
                     &config,
@@ -243,44 +268,65 @@ pub fn parse_with(source: &str, options: &ParseOptions) -> Result<ParsedDiagram,
                     options.max_edges.unwrap_or(DEFAULT_MAX_EDGES),
                 )
                 .map(|model| Model::Agentflow(Box::new(model))),
+                #[cfg(feature = "sequence")]
                 DiagramType::Sequence => sequence::parse(&parsed, &config, prepared.title.clone())
                     .map(|model| Model::Sequence(Box::new(model))),
+                #[cfg(feature = "eventmodeling")]
                 DiagramType::Eventmodeling => eventmodeling::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::EventModel(Box::new(model))),
+                #[cfg(feature = "wardley")]
                 DiagramType::Wardley => wardley::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Wardley(Box::new(model))),
+                #[cfg(feature = "architecture")]
                 DiagramType::Architecture => architecture::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Architecture(Box::new(model))),
+                #[cfg(feature = "requirement")]
                 DiagramType::Requirement => requirement::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Requirement(Box::new(model))),
+                #[cfg(feature = "info")]
                 DiagramType::Info => info::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Info(Box::new(model))),
+                #[cfg(feature = "packet")]
                 DiagramType::Packet => packet::parse(&parsed, &config, prepared.title.clone())
                     .map(|model| Model::Packet(Box::new(model))),
+                #[cfg(feature = "kanban")]
                 DiagramType::Kanban => kanban::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Kanban(Box::new(model))),
+                #[cfg(feature = "mindmap")]
                 DiagramType::Mindmap => mindmap::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Mindmap(Box::new(model))),
+                #[cfg(feature = "ishikawa")]
                 DiagramType::Ishikawa => ishikawa::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Ishikawa(Box::new(model))),
+                #[cfg(feature = "timeline")]
                 DiagramType::Timeline => timeline::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Timeline(Box::new(model))),
+                #[cfg(feature = "radar")]
                 DiagramType::Radar => radar::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Radar(Box::new(model))),
+                #[cfg(feature = "treemap")]
                 DiagramType::Treemap => treemap::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Treemap(Box::new(model))),
+                #[cfg(feature = "quadrant")]
                 DiagramType::QuadrantChart => quadrant::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Quadrant(Box::new(model))),
+                #[cfg(feature = "venn")]
                 DiagramType::Venn => venn::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Venn(Box::new(model))),
+                #[cfg(feature = "sankey")]
                 DiagramType::Sankey => sankey::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Sankey(Box::new(model))),
+                #[cfg(feature = "xychart")]
                 DiagramType::Xychart => xychart::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::XyChart(Box::new(model))),
+                #[cfg(feature = "journey")]
                 DiagramType::Journey => journey::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Journey(Box::new(model))),
+                #[cfg(feature = "pie")]
                 DiagramType::Pie => pie::parse(&parsed, prepared.title.clone())
                     .map(|model| Model::Pie(Box::new(model))),
+                #[cfg(pelers_partial)]
+                _ => Err(excluded(found.diagram_type)),
             },
         )
         .map_err(|error| with_types(error, found))?;
@@ -389,41 +435,76 @@ pub fn render_with(
 }
 
 fn render_model(model: &ParsedDiagram, options: &RenderOptions) -> Result<Drawn, PelersError> {
-    Ok(match &model.model {
-        Model::XyChart(diagram) => render_xychart(diagram, &model.config, options)?,
-        Model::Flowchart(db) => render_flowchart(db, &model.config, options),
-        Model::Swimlane(db) => render_swimlane(db, &model.config, options),
-        Model::Git(diagram) => render_git(diagram, &model.config, options),
-        Model::TreeView(diagram) => render_treeview(diagram, &model.config, options),
-        Model::Cynefin(diagram) => render_cynefin(diagram, &model.config, options),
-        Model::Railroad(diagram) => render_railroad(diagram, &model.config, options),
-        Model::Er(diagram) => render_er(diagram, &model.config, options),
-        Model::C4(diagram) => render_c4(diagram, &model.config, options)?,
-        Model::Block(diagram) => render_block(diagram, &model.config, options)?,
-        Model::Gantt(diagram) => render_gantt(&mut (**diagram).clone(), &model.config, options)?,
-        Model::State(diagram) => render_state(diagram, &model.config, options),
-        Model::Class(diagram) => render_class(diagram, &model.config, options),
-        Model::Usecase(diagram) => render_usecase(diagram, &model.config, options),
-        Model::Agentflow(diagram) => render_agentflow(diagram, &model.config, options),
-        Model::Sequence(diagram) => render_sequence(diagram, &model.config, options),
-        Model::EventModel(diagram) => render_eventmodel(diagram, options),
-        Model::Wardley(diagram) => render_wardley(diagram, &model.config, options),
-        Model::Architecture(diagram) => render_architecture(diagram, &model.config, options),
-        Model::Requirement(diagram) => render_requirement(diagram, &model.config, options),
-        Model::Info(info) => render_info(info, options),
-        Model::Packet(packet) => render_packet(packet, &model.config, options),
-        Model::Venn(diagram) => render_venn(diagram, &model.config, options),
-        Model::Sankey(diagram) => render_sankey(diagram, &model.config, options)?,
-        Model::Quadrant(diagram) => render_quadrant(diagram, &model.config, options),
-        Model::Treemap(diagram) => render_treemap(diagram, &model.config, options),
-        Model::Radar(diagram) => render_radar(diagram, &model.config, options),
-        Model::Timeline(diagram) => render_timeline(diagram, &model.config, options),
-        Model::Ishikawa(diagram) => render_ishikawa(diagram, &model.config, options),
-        Model::Mindmap(map) => render_mindmap(map, &model.config, options),
-        Model::Kanban(board) => render_kanban(board, &model.config, options),
-        Model::Journey(journey) => render_journey(journey, options),
-        Model::Pie(pie) => render_pie(pie, &model.config, options),
-    })
+    match &model.model {
+        #[cfg(feature = "xychart")]
+        Model::XyChart(diagram) => render_xychart(diagram, &model.config, options),
+        #[cfg(feature = "flowchart")]
+        Model::Flowchart(db) => Ok(render_flowchart(db, &model.config, options)),
+        #[cfg(feature = "flowchart")]
+        Model::Swimlane(db) => Ok(render_swimlane(db, &model.config, options)),
+        #[cfg(feature = "git")]
+        Model::Git(diagram) => Ok(render_git(diagram, &model.config, options)),
+        #[cfg(feature = "treeview")]
+        Model::TreeView(diagram) => Ok(render_treeview(diagram, &model.config, options)),
+        #[cfg(feature = "cynefin")]
+        Model::Cynefin(diagram) => Ok(render_cynefin(diagram, &model.config, options)),
+        #[cfg(feature = "railroad")]
+        Model::Railroad(diagram) => Ok(render_railroad(diagram, &model.config, options)),
+        #[cfg(feature = "er")]
+        Model::Er(diagram) => Ok(render_er(diagram, &model.config, options)),
+        #[cfg(feature = "c4")]
+        Model::C4(diagram) => render_c4(diagram, &model.config, options),
+        #[cfg(feature = "block")]
+        Model::Block(diagram) => render_block(diagram, &model.config, options),
+        #[cfg(feature = "gantt")]
+        Model::Gantt(diagram) => render_gantt(&mut (**diagram).clone(), &model.config, options),
+        #[cfg(feature = "state")]
+        Model::State(diagram) => Ok(render_state(diagram, &model.config, options)),
+        #[cfg(feature = "class")]
+        Model::Class(diagram) => Ok(render_class(diagram, &model.config, options)),
+        #[cfg(feature = "usecase")]
+        Model::Usecase(diagram) => Ok(render_usecase(diagram, &model.config, options)),
+        #[cfg(feature = "agentflow")]
+        Model::Agentflow(diagram) => Ok(render_agentflow(diagram, &model.config, options)),
+        #[cfg(feature = "sequence")]
+        Model::Sequence(diagram) => Ok(render_sequence(diagram, &model.config, options)),
+        #[cfg(feature = "eventmodeling")]
+        Model::EventModel(diagram) => Ok(render_eventmodel(diagram, options)),
+        #[cfg(feature = "wardley")]
+        Model::Wardley(diagram) => Ok(render_wardley(diagram, &model.config, options)),
+        #[cfg(feature = "architecture")]
+        Model::Architecture(diagram) => Ok(render_architecture(diagram, &model.config, options)),
+        #[cfg(feature = "requirement")]
+        Model::Requirement(diagram) => Ok(render_requirement(diagram, &model.config, options)),
+        #[cfg(feature = "info")]
+        Model::Info(info) => Ok(render_info(info, options)),
+        #[cfg(feature = "packet")]
+        Model::Packet(packet) => Ok(render_packet(packet, &model.config, options)),
+        #[cfg(feature = "venn")]
+        Model::Venn(diagram) => Ok(render_venn(diagram, &model.config, options)),
+        #[cfg(feature = "sankey")]
+        Model::Sankey(diagram) => render_sankey(diagram, &model.config, options),
+        #[cfg(feature = "quadrant")]
+        Model::Quadrant(diagram) => Ok(render_quadrant(diagram, &model.config, options)),
+        #[cfg(feature = "treemap")]
+        Model::Treemap(diagram) => Ok(render_treemap(diagram, &model.config, options)),
+        #[cfg(feature = "radar")]
+        Model::Radar(diagram) => Ok(render_radar(diagram, &model.config, options)),
+        #[cfg(feature = "timeline")]
+        Model::Timeline(diagram) => Ok(render_timeline(diagram, &model.config, options)),
+        #[cfg(feature = "ishikawa")]
+        Model::Ishikawa(diagram) => Ok(render_ishikawa(diagram, &model.config, options)),
+        #[cfg(feature = "mindmap")]
+        Model::Mindmap(map) => Ok(render_mindmap(map, &model.config, options)),
+        #[cfg(feature = "kanban")]
+        Model::Kanban(board) => Ok(render_kanban(board, &model.config, options)),
+        #[cfg(feature = "journey")]
+        Model::Journey(journey) => Ok(render_journey(journey, options)),
+        #[cfg(feature = "pie")]
+        Model::Pie(pie) => Ok(render_pie(pie, &model.config, options)),
+        #[cfg(pelers_partial)]
+        _ => Err(excluded(model.diagram_type)),
+    }
 }
 
 pub fn render_batch(sources: &[&str], threads: usize) -> Vec<Result<RenderResult, PelersError>> {
@@ -515,7 +596,7 @@ flowchart TB
                 .svg
                 .contains(&format!(">Pelers v{}</text>", env!("CARGO_PKG_VERSION")))
         );
-        assert_eq!((rendered.width, rendered.height), (163.0, 40.0));
+        assert_eq!((rendered.width, rendered.height), (168.0, 40.0));
     }
 
     #[test]

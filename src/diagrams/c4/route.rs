@@ -426,11 +426,11 @@ fn path(points: &[f64], start_trim: f64, end_trim: f64) -> String {
     }
     let lx = sign(points[n - 2] - points[n - 4]);
     let ly = sign(points[n - 1] - points[n - 3]);
-    d.push_str(&if lx != 0.0 {
-        format!("H{}", num(points[n - 2] - lx * end_trim))
+    if lx != 0.0 {
+        write!(d, "H{}", num(points[n - 2] - lx * end_trim)).unwrap();
     } else {
-        format!("V{}", num(points[n - 1] - ly * end_trim))
-    });
+        write!(d, "V{}", num(points[n - 1] - ly * end_trim)).unwrap();
+    }
     d
 }
 

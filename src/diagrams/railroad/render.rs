@@ -357,8 +357,7 @@ struct Placer {
 impl Placer {
     fn line(&mut self, x1: f64, y: f64, x2: f64) {
         if x2 > x1 {
-            self.track
-                .push_str(&format!("M{},{}H{}", num(x1), num(y), num(x2)));
+            write!(self.track, "M{},{}H{}", num(x1), num(y), num(x2)).unwrap();
         }
     }
 
@@ -587,18 +586,14 @@ impl Placer {
                         num(y + self.text_shift)
                     );
                     match box_n.kind {
-                        Kind::Terminal => self.nodes.push_str(&format!(
-                            "<g class=\"pelers-node pelers-terminal\">{shape} rx=\"{}\" fill=\"var(--_s)\" stroke=\"var(--_b)\"{}/>{label} font-family=\"{FONT_MONO}\">{}</text></g>",
+                        Kind::Terminal => write!(self.nodes, "<g class=\"pelers-node pelers-terminal\">{shape} rx=\"{}\" fill=\"var(--_s)\" stroke=\"var(--_b)\"{}/>{label} font-family=\"{FONT_MONO}\">{}</text></g>",
                             num(self.box_top),
                             self.stroke,
-                            esc(text)
-                        )),
-                        Kind::NonTerminal => self.nodes.push_str(&format!(
-                            "<g class=\"pelers-node pelers-nonterminal\" data-id=\"{}\">{shape} fill=\"var(--_bg)\" stroke=\"var(--_b)\"{}{ROUNDED}/>{label}>{}</text></g>",
+                            esc(text)).unwrap(),
+                        Kind::NonTerminal => write!(self.nodes, "<g class=\"pelers-node pelers-nonterminal\" data-id=\"{}\">{shape} fill=\"var(--_bg)\" stroke=\"var(--_b)\"{}{ROUNDED}/>{label}>{}</text></g>",
                             esc_text(&box_n.id),
                             self.stroke,
-                            esc(text)
-                        )),
+                            esc(text)).unwrap(),
                         _ => {
                             let inner: String = text
                                 .chars()
