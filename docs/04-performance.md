@@ -9,4 +9,4 @@ Total render time over a 631-diagram corpus, compared with the official `pele` 1
 | Chrome, WebAssembly fast   | 1.0×    | 265×       |
 | Chrome, WebAssembly small  | 0.7×    | 180×       |
 
-Per-diagram numbers and the method are in [`bench/results.md`](../bench/results.md).
+Per-diagram numbers and the method are in [`bench/results.md`](https://github.com/farhnkrnapratma/pelers/blob/main/bench/results.md).

@@ -43,9 +43,11 @@ const { svg, width, height } = render("flowchart LR\n  A[Start] --> B[End]");
 
 ## Documentation
 
-- [Usage](https://github.com/farhnkrnapratma/pelers/blob/main/docs/01-usage.md): Node.js and Bun, browsers, Rust and the command line
-- [Options](https://github.com/farhnkrnapratma/pelers/blob/main/docs/02-options.md), [theming](https://github.com/farhnkrnapratma/pelers/blob/main/docs/03-theming.md) and [performance](https://github.com/farhnkrnapratma/pelers/blob/main/docs/04-performance.md)
-- [Differences from Pele](https://github.com/farhnkrnapratma/pelers/blob/main/docs/05-differences-from-pele.md)
+- [Getting started](https://github.com/farhnkrnapratma/pelers/blob/main/docs/01-getting-started/README.md): installation and a first diagram in Node.js, Bun, browsers, Rust and the command line
+- [Guides](https://github.com/farhnkrnapratma/pelers/blob/main/docs/02-guides/README.md): rendering, browser builds and `mount`, theming, Rust and untrusted input
+- [Diagrams](https://github.com/farhnkrnapratma/pelers/blob/main/docs/03-diagrams/README.md): all 33 types, each with an example
+- [Reference](https://github.com/farhnkrnapratma/pelers/blob/main/docs/06-reference/README.md): the JavaScript API, render options, errors, limits, the command line and the Rust API
+- [Performance](https://github.com/farhnkrnapratma/pelers/blob/main/docs/04-performance.md), [differences from Pele](https://github.com/farhnkrnapratma/pelers/blob/main/docs/05-differences-from-pele.md) and [Mermaid compatibility](https://github.com/farhnkrnapratma/pelers/blob/main/docs/07-topics/01-mermaid-compatibility.md)
 - The website, with a playground: [pelers.fkp.my.id](https://pelers.fkp.my.id)
 
 ## Contributing
