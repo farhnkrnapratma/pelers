@@ -23,12 +23,12 @@
         "test:e2e": "playwright test"
     },
     "dependencies": {
-        "@farhnkrnapratma/docs-ui": "^0.4.0",
-        "@farhnkrnapratma/pelers": "^1.0.0-alpha4",
+        "@farhnkrnapratma/docs-ui": ">=0.1.0-alpha.1 <0.5.0",
+        "@farhnkrnapratma/pelers": "^0.1.0-alpha.1",
         "@lucide/svelte": "^1.94.0",
-        "@mdrs/core": "^1.0.0-alpha6",
-        "@mdrs/dom": "^0.4.0",
-        "@mdrs/editor": "^0.4.0"
+        "@mdrs/core": "^0.1.0-alpha.1",
+        "@mdrs/dom": ">=0.1.0-alpha.1 <0.5.0",
+        "@mdrs/editor": ">=0.1.0-alpha.1 <0.5.0"
     },
     "devDependencies": {
         "@axe-core/playwright": "^4.14.1",
