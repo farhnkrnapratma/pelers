@@ -2,6 +2,8 @@
 
 Points placed in four quadrants by two values between 0 and 1.
 
+**Prerequisites:** pelers [installed](../../01-getting-started/01-installation.md); the example is drawn with `render` ([Render diagrams](../../02-guides/01-rendering.md)).
+
 ```mermaid
 quadrantChart
   title Effort and impact

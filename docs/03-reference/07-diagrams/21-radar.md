@@ -2,6 +2,8 @@
 
 Several series compared across shared axes.
 
+**Prerequisites:** pelers [installed](../../01-getting-started/01-installation.md); the example is drawn with `render` ([Render diagrams](../../02-guides/01-rendering.md)).
+
 ```mermaid
 radar-beta
   axis s["Speed"], z["Size"], c["Coverage"]

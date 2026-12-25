@@ -2,6 +2,8 @@
 
 A flowchart whose subgraphs become lanes, for processes that cross teams.
 
+**Prerequisites:** pelers [installed](../../01-getting-started/01-installation.md); the example is drawn with `render` ([Render diagrams](../../02-guides/01-rendering.md)).
+
 ```mermaid
 swimlane-beta
   subgraph Author

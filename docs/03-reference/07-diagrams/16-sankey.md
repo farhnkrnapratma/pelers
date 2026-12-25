@@ -2,6 +2,8 @@
 
 Flows between nodes, with widths proportional to their values. The data is CSV: source, target, value.
 
+**Prerequisites:** pelers [installed](../../01-getting-started/01-installation.md); the example is drawn with `render` ([Render diagrams](../../02-guides/01-rendering.md)).
+
 ```mermaid
 sankey
 

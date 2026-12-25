@@ -41,7 +41,7 @@ Returns the diagram type that Pelers detects (for example `flowchart` or `pie`),
 
 ### `supports(source: string): boolean`
 
-Returns `true` when `detectType` finds a diagram type. Pelers supports every type it detects; a `false` result means the text is not recognized as Mermaid.
+Returns `true` when `detectType` finds a diagram type and the loaded build can draw it. The main and small builds draw every type they detect; the classic build detects every type but draws only its own, so it returns `false` for the others. `false` also means the text is not recognized as Mermaid.
 
 ### `PelersError`
 
@@ -70,7 +70,7 @@ try {
 - Output: 4,000,000 characters (`outputLimit`).
 - Flowcharts and agentflow diagrams: 5,000 edges (`maxEdges`).
 
-Set them through the options of `parse` and `render`.
+`parse` accepts `limit` and `maxEdges`; `render` accepts all three.
 
 ## Rust
 

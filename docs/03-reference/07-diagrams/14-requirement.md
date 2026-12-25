@@ -2,6 +2,8 @@
 
 Requirements, the elements that satisfy them, and their relationships.
 
+**Prerequisites:** pelers [installed](../../01-getting-started/01-installation.md); the example is drawn with `render` ([Render diagrams](../../02-guides/01-rendering.md)).
+
 ```mermaid
 requirementDiagram
   requirement render_fast {

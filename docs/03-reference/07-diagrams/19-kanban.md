@@ -2,6 +2,8 @@
 
 Columns of cards.
 
+**Prerequisites:** pelers [installed](../../01-getting-started/01-installation.md); the example is drawn with `render` ([Render diagrams](../../02-guides/01-rendering.md)).
+
 ```mermaid
 kanban
   todo[To do]

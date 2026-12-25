@@ -16,12 +16,15 @@ cargo add pelers
 ```rust
 use pelers::{ParseOptions, RenderOptions, parse_with, render_with};
 
-let model = parse_with("flowchart LR\n  A --> B", &ParseOptions::default())?;
-let rendered = render_with(
-    &model,
-    &RenderOptions { font_size: Some(14.0), ..RenderOptions::default() },
-)?;
-println!("{} ({}×{})", rendered.svg, rendered.width, rendered.height);
+fn main() -> Result<(), pelers::PelersError> {
+    let model = parse_with("flowchart LR\n  A --> B", &ParseOptions::default())?;
+    let rendered = render_with(
+        &model,
+        &RenderOptions { font_size: Some(14.0), ..RenderOptions::default() },
+    )?;
+    println!("{} ({}×{})", rendered.svg, rendered.width, rendered.height);
+    Ok(())
+}
 ```
 
 `parse_with` returns a `ParsedDiagram` with `diagram_type`, `mermaid_type` and `title`; `render_with` returns a `RenderResult` with `svg`, `width`, `height`, `links` and `title`. Both return `Result<_, PelersError>`, whose `code` is a `PelersErrorCode` ([Errors](../03-reference/03-errors.md)). The options are the same as in JavaScript, in snake_case and wrapped in `Option` ([Render options](../03-reference/02-render-options.md)).

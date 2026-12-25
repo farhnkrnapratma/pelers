@@ -2,6 +2,8 @@
 
 A fishbone diagram: the effect first, then the categories of causes and their causes, structured by indentation.
 
+**Prerequisites:** pelers [installed](../../01-getting-started/01-installation.md); the example is drawn with `render` ([Render diagrams](../../02-guides/01-rendering.md)).
+
 ```mermaid
 ishikawa-beta
     Slow page

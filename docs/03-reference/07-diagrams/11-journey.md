@@ -2,6 +2,8 @@
 
 The steps of a task with a satisfaction score from 1 to 5 and the people involved.
 
+**Prerequisites:** pelers [installed](../../01-getting-started/01-installation.md); the example is drawn with `render` ([Render diagrams](../../02-guides/01-rendering.md)).
+
 ```mermaid
 journey
   title Publishing a post

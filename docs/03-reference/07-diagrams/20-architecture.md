@@ -2,6 +2,8 @@
 
 Services and groups joined by edges on their sides.
 
+**Prerequisites:** pelers [installed](../../01-getting-started/01-installation.md); the example is drawn with `render` ([Render diagrams](../../02-guides/01-rendering.md)).
+
 ```mermaid
 architecture-beta
   group site(cloud)[Site]
