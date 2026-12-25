@@ -183,6 +183,10 @@ jobs:
           name: Build the addon (release build on version tags only)
           command: if [ -n "${CIRCLE_TAG:-}" ]; then bun run build:release; else bun run build; fi
           no_output_timeout: 45m
+      - run:
+          name: Check that the committed loader matches the build
+          command: git diff --exit-code -- index.native.js index.native.d.ts
+      - run: bun test scripts/
       - run: bun run build:wasm
       - run: bun run test:bindings
       - run: bun run test:dom
@@ -311,6 +315,43 @@ jobs:
           paths:
             - npm
 
+  release-gate:
+    executor: rust
+    resource_class: small
+    steps:
+      - checkout
+      - setup-bun
+      - run: gpg --version
+      - run:
+          name: Fetch every release tag
+          command: git fetch --quiet --force --tags origin
+      - run:
+          name: Check the tag against the release standard
+          command: bun scripts/release-gate.ts "$CIRCLE_TAG" --notes notes.md
+      - persist_to_workspace:
+          root: .
+          paths: [notes.md]
+
+  github-release:
+    executor: rust
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: .
+      - run:
+          name: Create the GitHub release
+          command: |
+            prerelease=false
+            case "$CIRCLE_TAG" in *-*) prerelease=true ;; esac
+            jq -n --arg tag "$CIRCLE_TAG" --rawfile body notes.md --argjson pre "$prerelease" \
+              '{tag_name: $tag, name: $tag, body: $body, prerelease: $pre}' |
+              curl -fsS -X POST \
+                -H "Authorization: Bearer $GITHUB_TOKEN" \
+                -H "Accept: application/vnd.github+json" \
+                -H "X-GitHub-Api-Version: 2022-11-28" \
+                --data @- \
+                "https://api.github.com/repos/$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME/releases" > /dev/null
+
   publish:
     executor: rust
     steps:
@@ -324,6 +365,17 @@ jobs:
           at: .
       - run: bun install --frozen-lockfile
       - run: bun run build:wasm
+      - run:
+          name: Check the tag matches the package and crate versions
+          command: |
+            npm_version=$(node -p "require('./package.json').version")
+            crate_version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
+            for version in "$npm_version" "$crate_version"; do
+              if [ "v$version" != "$CIRCLE_TAG" ]; then
+                echo "package.json is $npm_version and Cargo.toml is $crate_version, the tag is $CIRCLE_TAG"
+                exit 1
+              fi
+            done
       - run:
           name: Publish to npm
           command: |
@@ -559,54 +611,35 @@ workflows:
               ignore: /.*/
             tags:
               only: /^v.*/
-      - addon-linux:
-          name: addon-linux-x64-musl
-          platform: alpine
-          filters: *release-tags
-          prepare: &alpine-tools
-            - run:
-                name: Install the build tools
-                shell: /bin/sh -eo pipefail
-                command: apk add --no-cache bash curl git openssh-client unzip nodejs build-base libstdc++ libgcc
-      - addon-linux:
-          name: addon-linux-arm64-musl
-          platform: alpine-arm
-          filters: *release-tags
-          prepare: *alpine-tools
       - addon-macos:
           filters: *release-tags
       - addon-windows:
           filters: *release-tags
       - addon-cross:
+          name: addon-win32-arm64
+          target: aarch64-pc-windows-msvc
           filters: *release-tags
-          matrix:
-            parameters:
-              target:
-                - armv7-unknown-linux-gnueabihf
-                - powerpc64le-unknown-linux-gnu
-                - s390x-unknown-linux-gnu
-                - riscv64gc-unknown-linux-gnu
-                - aarch64-pc-windows-msvc
-                - i686-pc-windows-msvc
+      - release-gate:
+          filters: *release-tags
       - package:
           filters: *release-tags
           requires:
             - test
             - addon-linux-arm64-gnu
-            - addon-linux-x64-musl
-            - addon-linux-arm64-musl
             - addon-macos
             - addon-windows
-            - addon-cross
+            - addon-win32-arm64
       - publish:
           context: npm-publish
           requires:
+            - release-gate
             - package
-          filters:
-            tags:
-              only: /^v.*/
-            branches:
-              ignore: /.*/
+          filters: *release-tags
+      - github-release:
+          context: github-release
+          requires:
+            - publish
+          filters: *release-tags
       - coverage:
           context: codecov
       - secrets
@@ -631,7 +664,11 @@ workflows:
       - addon-linux:
           name: addon-linux-x64-musl
           platform: alpine
-          prepare: *alpine-tools
+          prepare: &alpine-tools
+            - run:
+                name: Install the build tools
+                shell: /bin/sh -eo pipefail
+                command: apk add --no-cache bash curl git openssh-client unzip nodejs build-base libstdc++ libgcc
       - addon-linux:
           name: addon-linux-arm64-musl
           platform: alpine-arm

@@ -14,6 +14,7 @@
       "!index.native.d.ts",
       "!tests/golden",
       "!tests/fixtures",
+      "!scripts/release-gate*.ts",
       "!bench/*.json",
       "!website",
       "!proofs/lake-manifest.json"

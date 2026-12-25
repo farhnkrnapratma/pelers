@@ -18,9 +18,9 @@ npm install @farhnkrnapratma/pelers   # or: bun add, pnpm add
 
 | OS | Architectures |
 | --- | --- |
-| Linux | x64 and arm64 (glibc and musl), armv7, ppc64le, s390x, riscv64 |
+| Linux (glibc) | x64, arm64 |
 | macOS | arm64, x64 |
-| Windows | x64, arm64, ia32 |
+| Windows | x64, arm64 |
 
 The package includes TypeScript types. It has three WebAssembly builds for browsers, described in [Browsers](../02-guides/02-browsers.md).
 
@@ -62,7 +62,7 @@ pelers is an alpha: the API may change from one release to the next, so pin an e
 | --- | --- |
 | `cargo install pelers` finds nothing | `cargo install` only installs a pre-release when you name the version: `cargo install pelers --version 0.1.0-alpha.1` |
 | `Cannot find module '@farhnkrnapratma/pelers-<platform>'` | Your package manager skipped optional dependencies. Install again without `--no-optional` (npm) or `--omit=optional` |
-| Your platform is not in the table | Use the WebAssembly build from a browser, or the Rust crate |
+| `Cannot find native binding` on a platform that is not in the table, such as Alpine Linux (musl) or 32-bit ARM | There is no native addon for it, and Node.js and Bun do not fall back to WebAssembly. Use the Rust crate or the `pelers` command, which build from source, or render in a browser with the WebAssembly build |
 
 ## Next steps
 

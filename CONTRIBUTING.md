@@ -65,7 +65,15 @@ website/              pelers.fkp.my.id, its own Bun project (see website/README.
 - Keep `cargo test`, clippy, `cargo fmt --check` and `bun run check` passing, and add a regression test with every fix.
 - Do not write comments in code.
 
-CI runs on CircleCI: `reuse lint`, formatting and lint, tests, `cargo deny`, a secret scan and commitlint on every push. On `main` and `release/*` it also builds the native addon for every published platform.
+CI runs on CircleCI: `reuse lint`, formatting and lint, tests, the release gate tests (`bun test scripts/`), `cargo deny`, a secret scan and commitlint on every push. The test job also checks that the committed `index.native.js` and `index.native.d.ts` match what the build generates; when a change to the napi bindings or `@napi-rs/cli` changes them, commit the regenerated files.
+
+## Releasing
+
+Versions follow ZeroVer: the major is always 0, and versions are `0.y.z[-alpha|beta|rc.N]` (`0.y.z-alpha.N` → `-beta.N` → `-rc.N` → `0.y.z`). Each release moves exactly one step. A release tag must fall on a later calendar day (Asia/Jakarta) than the previous one, unless it is a hotfix: the tag message starts with `hotfix:` and the commit comes from a `hotfix/*` branch.
+
+1. On a `release/X.Y.Z` branch, set `version` in `package.json` and `Cargo.toml` to `X.Y.Z`, run `cargo check` and `bun install` to update the lockfiles, regenerate `index.native.js` with `bun run build`, and move the `## [Unreleased]` entries of `CHANGELOG.md` under `## [X.Y.Z] - YYYY-MM-DD`, dated the day you tag. The changelog is written for people who use pelers, not copied from the commits.
+2. Merge it into `main` and push the signed tag: `git tag -s vX.Y.Z -m "chore(release): X.Y.Z"`. `run release vX.Y.Z` runs the same check locally first.
+3. The `release-gate` job checks the tag against these rules and its signature against `KEYS`. CircleCI then builds the native addon for the published platforms (Linux glibc, macOS and Windows, each x64 and arm64), checks that both versions match the tag, publishes the npm packages, and creates the GitHub release with that changelog section as its notes. Versions with a `-` are marked as pre-releases. A manual pipeline with `release-builds` set builds every other target as well, without publishing.
 
 ## Reporting security issues
 

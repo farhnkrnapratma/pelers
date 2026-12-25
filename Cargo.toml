@@ -1,6 +1,6 @@
 [package]
 name = "pelers"
-version = "0.1.0-alpha.5"
+version = "0.1.0-alpha.1"
 authors = ["Farhan Kurnia Pratama <farhnkrnapratma@gmail.com>"]
 edition = "2024"
 description = "Fast Mermaid renderer to themeable SVG, a Rust port of Pele with a CLI and Node.js and WebAssembly bindings"
