@@ -54,7 +54,7 @@ flowchart
 
 ## Versions
 
-pelers is an alpha: the API may change before 1.0, so pin an exact version, such as `0.1.0-alpha.1`.
+pelers is an alpha: the API may change from one release to the next, so pin an exact version, such as `0.1.0-alpha.1`.
 
 ## Troubleshooting
 
