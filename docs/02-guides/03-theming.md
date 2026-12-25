@@ -1,4 +1,10 @@
-# Theming
+# Theme the SVG
+
+This guide makes diagrams match your page: the `--pelers-*` CSS variables, dark mode, fonts and series colours. One SVG follows light and dark mode without being rendered again.
+
+## Prerequisites
+
+- A page that shows pelers SVG, rendered on the server or in the browser.
 
 Every SVG reads its colours, fonts and corner radius from CSS variables, with a light theme as the fallback. Set the variables on the page, on a container, or on the `svg.pelers` element itself; one SVG then follows light and dark mode without being rendered again.
 
@@ -47,3 +53,20 @@ The variables change the font the SVG is drawn with, but the layout was measured
 A diagram's own styles (`style`, `classDef`, Mermaid `themeVariables` in its configuration) take precedence over the variables for the elements they name. A palette set in `themeVariables` becomes that diagram's `--pelers-series-*` values.
 
 Both are checked before they reach the SVG: only presentation properties such as `fill`, `stroke` and `color` are kept, and values that could load or inject anything are dropped ([Untrusted input](05-untrusted-input.md#styles)).
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| Dark mode does not apply | Set the variables on `.pelers` or an ancestor inside your dark-mode selector. Mermaid's `theme: dark` has no effect |
+| Labels overflow after changing `--pelers-font` | Pass the same font stack as the `fontFamily` render option ([Fonts](#fonts)) |
+| A colour in the diagram ignores your variables | The diagram sets it with `style`, `classDef` or `themeVariables`, which take precedence |
+
+## Next steps
+
+- [Render untrusted input](05-untrusted-input.md): which style declarations survive.
+- [Mermaid compatibility](../04-explanation/01-mermaid-compatibility.md#themes-and-looks): why Mermaid themes have no effect.
+
+---
+
+[Index](../README.md) · Previous: [Use pelers in a browser](02-browsers.md) · Next: [Use the Rust crate](04-rust.md)

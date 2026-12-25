@@ -7,7 +7,7 @@ description: Compare syntax, layout, and output with Pele and Mermaid.
 
 # Compatibility
 
-Pelers accepts the Mermaid syntax that Pele 1.13.0 accepts, and it ports Pele's renderer diagram by diagram. Its output is compared with two references: Pele 1.13.0 (byte for byte) and the official Mermaid 12.1.0 (visually).
+Pelers accepts the Mermaid syntax that Pele 1.13.0 accepts, and it ports Pele's renderer diagram by diagram. Its output is compared with two references: Pele 1.13.0 (byte for byte) and the official Mermaid 12.3.0 (visually).
 
 ## Pele 1.13.0
 

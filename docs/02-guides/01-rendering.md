@@ -1,4 +1,11 @@
-# Rendering
+# Render diagrams
+
+This guide renders diagrams on a server or in a build step with `render` and `parse`: what the result holds, how to size the SVG, how fonts affect the layout, and how to put several diagrams on one page.
+
+## Prerequisites
+
+- pelers installed in a Node.js 20+ or Bun 1.5+ project ([Installation](../01-getting-started/01-installation.md)).
+- You have rendered a first diagram, as in the [Quick start](../01-getting-started/02-quick-start.md).
 
 ## `render`
 
@@ -6,6 +13,14 @@
 import { render } from "@farhnkrnapratma/pelers";
 
 const result = render("pie\n  \"Docs\": 60\n  \"Code\": 40", { fontSize: 14 });
+const { svg, ...rest } = result;
+console.log(rest, svg.length);
+```
+
+Output:
+
+```text
+{ width: 337, height: 256, links: [], type: 'pie', mermaidType: 'pie' } 1700
 ```
 
 `render(source, options?)` takes diagram source and returns:
@@ -14,12 +29,12 @@ const result = render("pie\n  \"Docs\": 60\n  \"Code\": 40", { fontSize: 14 });
 | --- | --- |
 | `svg` | The `<svg>` element as a string |
 | `width`, `height` | Its natural size in pixels |
-| `type` | The diagram type, such as `"pie"` ([Diagrams](../03-diagrams/README.md)) |
+| `type` | The diagram type, such as `"pie"` ([Diagrams](../03-reference/07-diagrams/README.md)) |
 | `mermaidType` | The exact Mermaid variant, such as `"flowchart-v2"` or `"railroadEbnf"` |
 | `links` | `[{ id, href, internal }]`, the links the diagram kept |
 | `title` | The diagram title, when it has one |
 
-Invalid source throws a `PelersError` ([Errors](../06-reference/03-errors.md)).
+Invalid source throws a `PelersError` ([Errors](../03-reference/03-errors.md)).
 
 ## Parse once, render many times
 
@@ -37,7 +52,21 @@ const large = render(model, { fontSize: 18, padding: 16 });
 
 ## Detecting diagrams
 
-`detectType(text)` returns the diagram type named by the first line, or `null`. `supports(text)` is `true` when this build can draw that type; it is `false` for unknown text, and in the classic build for types outside it. Use them to decide whether a fenced code block is a diagram before rendering it.
+`detectType(text)` returns the diagram type named by the first line, or `null`. `supports(text)` is `true` when this build can draw that type; it is `false` for unknown text, and in the classic build for types outside it. Use them to decide whether a fenced code block is a diagram before rendering it:
+
+```ts
+import { detectType, supports } from "@farhnkrnapratma/pelers";
+
+console.log(detectType("sequenceDiagram\n  A->>B: hi"), supports("sequenceDiagram"));
+console.log(detectType("hello world"), supports("hello world"));
+```
+
+Output:
+
+```text
+sequence true
+null false
+```
 
 ## Size
 
@@ -69,3 +98,21 @@ The `config` option takes the same configuration a diagram can set in YAML front
 ## Time
 
 Gantt charts draw a marker at today's date. Pass `now` (a timestamp or a `Date`) to fix it, so the output is the same on every run.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| Labels overflow their boxes | Pass the font stack your page uses as `fontFamily`, and set the same stack in `--pelers-font` ([Fonts](#fonts-and-text-measurement)) |
+| Two diagrams on one page share ids | Give each one its own `idPrefix` |
+| The gantt chart changes every day | Pass `now` so the today marker is fixed |
+| `render` throws a `PelersError` | Read its `code`, `line` and `snippet` ([Errors](../03-reference/03-errors.md)) |
+
+## Next steps
+
+- [Theme the SVG](03-theming.md) so diagrams match your page.
+- [Render options](../03-reference/02-render-options.md) lists every option.
+
+---
+
+[Index](../README.md) · Previous: [Guides](README.md) · Next: [Use pelers in a browser](02-browsers.md)
