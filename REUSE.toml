@@ -5,3 +5,9 @@ path = ["**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Farhan Kurnia Pratama"
 SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+precedence = "override"
+SPDX-FileCopyrightText = "2025 Organization for Ethical Source"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
