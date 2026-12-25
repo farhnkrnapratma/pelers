@@ -57,6 +57,7 @@ Open `diagram.svg` in a browser. [Quick start](https://github.com/farhnkrnapratm
 ## Contributing, security and license
 
 - Contributing: [`CONTRIBUTING.md`](https://github.com/farhnkrnapratma/pelers/blob/main/CONTRIBUTING.md) explains how to build, test and submit changes.
+- Code of conduct: everyone taking part in this project follows the [Code of Conduct](https://github.com/farhnkrnapratma/pelers/blob/main/CODE_OF_CONDUCT.md).
 - Security: report vulnerabilities privately as described in [`SECURITY.md`](https://github.com/farhnkrnapratma/pelers/blob/main/SECURITY.md).
 - License: [Apache-2.0](https://github.com/farhnkrnapratma/pelers/blob/main/LICENSE-APACHE) or [MIT](https://github.com/farhnkrnapratma/pelers/blob/main/LICENSE-MIT), at your option. Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this project by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
 

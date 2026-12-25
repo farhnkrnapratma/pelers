@@ -1,5 +1,7 @@
 # Contributing to pelers
 
+Everyone taking part in this project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Setup
 
 You need Rust (stable), [Bun](https://bun.sh) and Node.js 20 or newer. The WebAssembly builds also need the `wasm32-unknown-unknown` target, `wasm-bindgen` 0.2.130 and `wasm-opt`.
