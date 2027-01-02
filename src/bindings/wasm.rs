@@ -1,3 +1,4 @@
+use std::borrow::Borrow;
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -253,11 +254,10 @@ fn result_object(rendered_result: RenderResult, model: &ParsedDiagram) -> JsValu
     )
 }
 
-fn outcome(rendered: Result<RenderResult, PelersError>, model: Option<&ParsedDiagram>) -> JsValue {
-    match (rendered, model) {
-        (Ok(rendered), Some(model)) => result_object(rendered, model),
-        (Err(error), _) => error_object(error),
-        (Ok(_), None) => unreachable!("a rendered diagram has a model"),
+fn outcome<M: Borrow<ParsedDiagram>>(rendered: Result<(RenderResult, M), PelersError>) -> JsValue {
+    match rendered {
+        Ok((rendered, model)) => result_object(rendered, model.borrow()),
+        Err(error) => error_object(error),
     }
 }
 
@@ -399,14 +399,11 @@ pub fn render_source(
     let failed = Failure::default();
     let parse = parse_options(options.as_ref());
     let options = render_options(now, options.as_ref(), icons, math_hook, measurer, &failed);
-    let mut model = None;
     let rendered = with_offsets(offsets_hook(), || {
         let parsed = parse_with(source, &parse)?;
-        let rendered = render_with(&parsed, &options);
-        model = Some(parsed);
-        rendered
+        render_with(&parsed, &options).map(|rendered| (rendered, parsed))
     });
-    finish(&failed, outcome(rendered, model.as_ref()))
+    finish(&failed, outcome(rendered))
 }
 
 #[wasm_bindgen(js_name = "renderParsed")]
@@ -420,8 +417,10 @@ pub fn render_parsed(
 ) -> Result<JsValue, JsValue> {
     let failed = Failure::default();
     let options = render_options(now, options.as_ref(), icons, math_hook, measurer, &failed);
-    let rendered = with_offsets(offsets_hook(), || render_with(&model.inner, &options));
-    finish(&failed, outcome(rendered, Some(&model.inner)))
+    let rendered = with_offsets(offsets_hook(), || {
+        render_with(&model.inner, &options).map(|rendered| (rendered, &model.inner))
+    });
+    finish(&failed, outcome(rendered))
 }
 
 #[wasm_bindgen(js_name = "detectType")]

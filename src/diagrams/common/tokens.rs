@@ -374,15 +374,12 @@ fn single(text: &str) -> String {
 }
 
 pub fn title_value(text: &str) -> String {
-    let at = text.find("title").expect("a TITLE token holds `title`") + 5;
+    let at = text.find("title").map_or(text.len(), |at| at + 5);
     single(&text[at..])
 }
 
 pub fn acc_title_value(text: &str) -> String {
-    let at = text
-        .find("accTitle")
-        .expect("an ACC_TITLE token holds `accTitle`")
-        + 8;
+    let at = text.find("accTitle").map_or(text.len(), |at| at + 8);
     let rest = text[at..].trim_start_matches(['\t', ' ']);
     single(rest.strip_prefix(':').unwrap_or(rest))
 }
@@ -485,17 +482,16 @@ fn squeeze(chars: &[char], set: &[char], with: char) -> Vec<char> {
 }
 
 pub fn acc_descr_value(text: &str) -> String {
-    let at = text
-        .find("accDescr")
-        .expect("an ACC_DESCR token holds `accDescr`")
-        + 8;
+    let at = text.find("accDescr").map_or(text.len(), |at| at + 8);
     let rest = &text[at..];
     let line = rest.trim_start_matches(['\t', ' ']);
     if let Some(inline) = line.strip_prefix(':') {
         return single(&inline[..inline.find(['\n', '\r']).unwrap_or(inline.len())]);
     }
     let open = rest.trim_start_matches(is_js_space);
-    let body = &open[1..open.find('}').expect("a block ends at `}`")];
+    let body = open
+        .get(1..open.find('}').unwrap_or(open.len()))
+        .unwrap_or("");
     let chars: Vec<char> = body.chars().collect();
     let chars = strip_line_tail(&strip_line_indent(&chars));
     let chars = squeeze(&chars, &['\t', ' '], ' ');
@@ -590,6 +586,14 @@ impl<'a> Reader<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn values_without_their_keyword_do_not_panic() {
+        assert_eq!(title_value("no keyword"), "");
+        assert_eq!(acc_title_value("no keyword"), "");
+        assert_eq!(acc_descr_value("no keyword"), "");
+        assert_eq!(acc_descr_value("accDescr {open"), "open");
+    }
 
     const TYPES: [TokenType; 10] = [
         keyword("showInfo"),

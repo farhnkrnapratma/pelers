@@ -91,9 +91,8 @@ fn end_of_line(r: &mut Reader) -> Result<(), PelersError> {
     Ok(())
 }
 
-fn number(text: &str) -> f64 {
-    text.parse::<f64>()
-        .expect("an INT token is a decimal number")
+fn number(r: &Reader<'_>, text: &str) -> Result<f64, PelersError> {
+    text.parse::<f64>().map_err(|_| r.fail("a number"))
 }
 
 pub fn parse_packet(src: &str) -> Result<PacketAst, PelersError> {
@@ -126,11 +125,14 @@ pub fn parse_packet(src: &str) -> Result<PacketAst, PelersError> {
             INT | PLUS => {
                 let mut block = PacketBlockAst::default();
                 if r.accept(PLUS) {
-                    block.bits = Some(number(&r.expect(INT)?));
+                    let bits = r.expect(INT)?;
+                    block.bits = Some(number(&r, &bits)?);
                 } else {
-                    block.start = Some(number(&r.take()));
+                    let start = r.take();
+                    block.start = Some(number(&r, &start)?);
                     if r.accept(DASH) {
-                        block.end = Some(number(&r.expect(INT)?));
+                        let end = r.expect(INT)?;
+                        block.end = Some(number(&r, &end)?);
                     }
                 }
                 r.expect(COLON)?;

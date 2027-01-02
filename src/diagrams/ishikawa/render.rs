@@ -128,8 +128,7 @@ fn arrange<'a>(
                 } else {
                     STUB
                 } - TEXT_GAP;
-        } else {
-            let p = parent.expect("a twig has a level bone");
+        } else if let Some(p) = parent {
             let at = bones[p].at - (bones[p].kids as f64 - bones[k].slot as f64) * TWIG_STEP;
             bones[k].at = at;
             bones[k].text_end = at - TEXT_GAP;

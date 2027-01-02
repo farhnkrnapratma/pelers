@@ -144,6 +144,10 @@ fn get_entry<'a>(map: &'a [(String, String)], key: &str) -> Option<&'a str> {
     map.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str())
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn important_pattern() -> &'static regex::Regex {
     static RE: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
     RE.get_or_init(|| regex::Regex::new(r"(?i)!important").expect("important pattern"))
@@ -207,16 +211,14 @@ pub fn resolve_style(declarations: &[String]) -> ResolvedStyle {
         if css.is_empty() {
             String::new()
         } else {
-            let css = String::from_utf8(css).expect("declarations join UTF-8 strings");
+            let css = String::from_utf8_lossy(&css);
             format!(" style=\"{}\"", crate::svg::builder::esc(&css))
         }
     };
     let weight = get_entry(&text, "font-weight");
     let size = get_entry(&text, "font-size");
     let px = size.and_then(|s| {
-        static RE: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
-        let re = RE.get_or_init(|| regex::Regex::new(r"^[\d.]+(px)?$").expect("size pattern"));
-        if re.is_match(s) {
+        if size_pattern().is_match(s) {
             Some(crate::util::jsnum::js_parse_float(s))
         } else {
             None
@@ -236,18 +238,42 @@ pub fn resolve_style(declarations: &[String]) -> ResolvedStyle {
 }
 
 pub fn class_names(raw: &str) -> String {
-    String::from_utf8(style::class_list(raw.as_bytes())).expect("class bytes are ASCII")
+    String::from_utf8(style::class_list(raw.as_bytes()))
+        .unwrap_or_else(|error| String::from_utf8_lossy(error.as_bytes()).into_owned())
 }
 
 pub fn sets_fill(shape: &str) -> bool {
+    fill_pattern().is_match(shape)
+}
+
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
+fn size_pattern() -> &'static regex::Regex {
+    static RE: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
+    RE.get_or_init(|| regex::Regex::new(r"^[\d.]+(px)?$").expect("size pattern"))
+}
+
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
+fn fill_pattern() -> &'static regex::Regex {
     static RE: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
     RE.get_or_init(|| regex::Regex::new(r#"[";]fill:"#).expect("fill pattern"))
-        .is_match(shape)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        let _ = important_pattern();
+        let _ = size_pattern();
+        let _ = fill_pattern();
+    }
 
     #[test]
     fn accepts_font_lists_and_rejects_declaration_breakers() {

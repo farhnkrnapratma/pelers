@@ -39,6 +39,8 @@ try {
 
 In Rust the same information is in `pelers::PelersError`, with `code: PelersErrorCode` (`UnsupportedDiagram`, `Syntax`, `Semantic`, `Limit`) and `diagram_type`/`mermaid_type` as `Option<String>`.
 
+A parser or diagram database that finds its own state inconsistent returns a `syntax` or `semantic` error instead of panicking.
+
 ## Common problems
 
 | Problem | Cause | Fix |

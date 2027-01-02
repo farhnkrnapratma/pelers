@@ -149,7 +149,7 @@ impl Parser<'_, '_> {
             let arrow_type_start = edge_str_to_edge_start_data(&link);
             let thickness = edge_str_to_thickness(&link);
             let pattern = edge_str_to_pattern(&link);
-            if chain.is_none() {
+            let list = chain.get_or_insert_with(|| {
                 let first_block = Block {
                     id: from.id.clone(),
                     label: from.label.clone(),
@@ -157,13 +157,11 @@ impl Parser<'_, '_> {
                     directions: from.directions.clone(),
                     ..Block::default()
                 };
-                let at = self.db.add_block(first_block);
-                chain = Some(vec![at]);
-            }
-            let list = chain.as_mut().expect("the chain was started above");
-            let last_id = self.db.arena[*list.last().expect("a chain has a block")]
-                .id
-                .clone()
+                vec![self.db.add_block(first_block)]
+            });
+            let last_id = list
+                .last()
+                .and_then(|&at| self.db.arena[at].id.clone())
                 .unwrap_or_default();
             let edge = Block {
                 id: Some(format!("{}-{}", last_id, to.id)),
@@ -259,11 +257,9 @@ pub fn parse_block(src: &str, db: &mut BlockDb) -> Result<(), PelersError> {
                 });
             }
             END_KW => {
-                let frame = open.pop();
-                if frame.is_none() || list.is_empty() {
+                let Some(frame) = open.pop().filter(|_| !list.is_empty()) else {
                     return p.fail(STATEMENT_START);
-                }
-                let frame = frame.expect("checked above");
+                };
                 p.i += 1;
                 let id = p.db.generate_id();
                 let children = close_document(std::mem::take(&mut list));

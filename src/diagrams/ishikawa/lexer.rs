@@ -83,8 +83,8 @@ pub fn tokenize(source: &str) -> Tokens {
                     .map_or(n, |at| i + at);
                 (TEXT, end)
             }
-        } else if last_break.is_some_and(|b| b > i) {
-            (SPACELINE, last_break.unwrap() + 1)
+        } else if let Some(b) = last_break.filter(|&b| b > i) {
+            (SPACELINE, b + 1)
         } else if last_break == Some(i) {
             (NL, i + 1)
         } else {

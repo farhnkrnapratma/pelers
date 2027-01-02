@@ -272,14 +272,39 @@ pub fn render_flowchart(model: &FlowchartModel) -> Rendered {
         let cx = x + NODE_WIDTH / 2;
         let cy = y + NODE_HEIGHT / 2;
         match node.shape {
-            Shape::Rectangle => write!(svg, r#"<rect x="{x}" y="{y}" width="{NODE_WIDTH}" height="{NODE_HEIGHT}" fill="white" stroke="black"{shape_style}/>"#).unwrap(),
-            Shape::Rounded => write!(svg, r#"<rect x="{x}" y="{y}" width="{NODE_WIDTH}" height="{NODE_HEIGHT}" rx="24" fill="white" stroke="black"{shape_style}/>"#).unwrap(),
-            Shape::Diamond => write!(svg, r#"<polygon points="{cx},{y} {},{cy} {cx},{} {},{cy}" fill="white" stroke="black"{shape_style}/>"#,
-                x + NODE_WIDTH,
-                y + NODE_HEIGHT,
-                x).unwrap(),
-            Shape::Circle => write!(svg, r#"<circle cx="{cx}" cy="{cy}" r="24" fill="white" stroke="black"{shape_style}/>"#).unwrap(),
-            Shape::Stadium => write!(svg, r#"<rect x="{x}" y="{y}" width="{NODE_WIDTH}" height="{NODE_HEIGHT}" rx="24" ry="24" fill="white" stroke="black"{shape_style}/>"#).unwrap(),
+            Shape::Rectangle => {
+                let _ = write!(
+                    svg,
+                    r#"<rect x="{x}" y="{y}" width="{NODE_WIDTH}" height="{NODE_HEIGHT}" fill="white" stroke="black"{shape_style}/>"#
+                );
+            }
+            Shape::Rounded => {
+                let _ = write!(
+                    svg,
+                    r#"<rect x="{x}" y="{y}" width="{NODE_WIDTH}" height="{NODE_HEIGHT}" rx="24" fill="white" stroke="black"{shape_style}/>"#
+                );
+            }
+            Shape::Diamond => {
+                let _ = write!(
+                    svg,
+                    r#"<polygon points="{cx},{y} {},{cy} {cx},{} {},{cy}" fill="white" stroke="black"{shape_style}/>"#,
+                    x + NODE_WIDTH,
+                    y + NODE_HEIGHT,
+                    x
+                );
+            }
+            Shape::Circle => {
+                let _ = write!(
+                    svg,
+                    r#"<circle cx="{cx}" cy="{cy}" r="24" fill="white" stroke="black"{shape_style}/>"#
+                );
+            }
+            Shape::Stadium => {
+                let _ = write!(
+                    svg,
+                    r#"<rect x="{x}" y="{y}" width="{NODE_WIDTH}" height="{NODE_HEIGHT}" rx="24" ry="24" fill="white" stroke="black"{shape_style}/>"#
+                );
+            }
             Shape::Cylinder => {
                 let bottom = y + NODE_HEIGHT;
                 let _ = write!(
@@ -290,19 +315,24 @@ pub fn render_flowchart(model: &FlowchartModel) -> Rendered {
                     bottom_minus = bottom - 8,
                 );
             }
-            Shape::Hexagon => write!(svg, r#"<polygon points="{},{} {},{} {},{} {},{} {},{} {},{}" fill="white" stroke="black"{shape_style}/>"#,
-                x + 12,
-                y,
-                x + NODE_WIDTH - 12,
-                y,
-                x + NODE_WIDTH,
-                cy,
-                x + NODE_WIDTH - 12,
-                y + NODE_HEIGHT,
-                x + 12,
-                y + NODE_HEIGHT,
-                x,
-                cy).unwrap(),
+            Shape::Hexagon => {
+                let _ = write!(
+                    svg,
+                    r#"<polygon points="{},{} {},{} {},{} {},{} {},{} {},{}" fill="white" stroke="black"{shape_style}/>"#,
+                    x + 12,
+                    y,
+                    x + NODE_WIDTH - 12,
+                    y,
+                    x + NODE_WIDTH,
+                    cy,
+                    x + NODE_WIDTH - 12,
+                    y + NODE_HEIGHT,
+                    x + 12,
+                    y + NODE_HEIGHT,
+                    x,
+                    cy
+                );
+            }
         }
         let _ = write!(
             svg,

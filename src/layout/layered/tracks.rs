@@ -204,7 +204,9 @@ pub(crate) fn assign_tracks(
                         break;
                     }
                 }
-                let pick = pick.expect("a piece is always left to place");
+                let Some(pick) = pick else {
+                    break;
+                };
                 placed[pick] = true;
                 sequence.push(pick);
                 for &j in &after[pick] {

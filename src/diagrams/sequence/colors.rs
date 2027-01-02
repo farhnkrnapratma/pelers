@@ -40,6 +40,10 @@ enum K {
     None,
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn term_pattern() -> &'static Regex {
     static PATTERN: OnceLock<Regex> = OnceLock::new();
     PATTERN.get_or_init(|| {
@@ -151,4 +155,14 @@ pub fn is_css_color(color: &str) -> bool {
         return is_function(color);
     }
     keywords().contains(color.to_lowercase().as_str())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        let _ = term_pattern();
+    }
 }

@@ -1,3 +1,5 @@
+#![allow(clippy::unwrap_used)]
+
 use std::time::Instant;
 
 fn timed(mut run: impl FnMut()) -> f64 {

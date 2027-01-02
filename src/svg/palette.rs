@@ -61,9 +61,12 @@ fn function_names_allowed(color: &str) -> bool {
     let bytes = color.as_bytes();
     for (open, _) in color.match_indices('(') {
         let mut end = open;
-        while end > 0 && crate::util::chars::is_js_space(color[..end].chars().next_back().unwrap())
+        while let Some(c) = color[..end]
+            .chars()
+            .next_back()
+            .filter(|&c| crate::util::chars::is_js_space(c))
         {
-            end -= color[..end].chars().next_back().unwrap().len_utf8();
+            end -= c.len_utf8();
         }
         let mut start = end;
         while start > 0 && (is_word_byte(bytes[start - 1]) || bytes[start - 1] == b'-') {

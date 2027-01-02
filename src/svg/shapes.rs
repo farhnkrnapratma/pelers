@@ -193,12 +193,16 @@ fn wave(w: f64, h: f64, a: &str) -> String {
     )
 }
 
+fn rect_def() -> Def {
+    Def {
+        span: flat,
+        ..base(box_size, |w, h, a, _| rect(w, h, &rounded(a), ""))
+    }
+}
+
 fn def(shape: &str) -> Option<Def> {
     let d = match shape {
-        "rect" => Def {
-            span: flat,
-            ..base(box_size, |w, h, a, _| rect(w, h, &rounded(a), ""))
-        },
+        "rect" => rect_def(),
         "rounded" => Def {
             span: flat,
             ..base(box_size, |w, h, a, _| {
@@ -1501,12 +1505,12 @@ fn lookup(shape: &str) -> Option<Def> {
 }
 
 pub fn shape_size(shape: &str, tw: f64, th: f64) -> ShapeSize {
-    let d = lookup(shape).unwrap_or_else(|| def("rect").expect("rect is defined"));
+    let d = lookup(shape).unwrap_or_else(rect_def);
     (d.size)(tw, th)
 }
 
 pub fn draw_shape(shape: &str, w: f64, h: f64, a: &str, line: &str) -> String {
-    let d = lookup(shape).unwrap_or_else(|| def("rect").expect("rect is defined"));
+    let d = lookup(shape).unwrap_or_else(rect_def);
     (d.draw)(w, h, a, line)
 }
 

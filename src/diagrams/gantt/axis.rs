@@ -361,6 +361,10 @@ fn js_max1_below(value: f64) -> f64 {
     }
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn interval_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
@@ -608,5 +612,15 @@ fn directive(c: char, d: &JsDate, f: super::jsdate::Fields, p: &str) -> String {
         }
         '%' => "%".to_owned(),
         other => other.to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        let _ = interval_re();
     }
 }

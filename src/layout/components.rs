@@ -77,7 +77,9 @@ pub(crate) fn wrap_components(
     }
     for (ei, e) in edges.iter().enumerate() {
         let r = root(&mut parent, e.src);
-        let slot = index_of[r].expect("every edge end belongs to a part");
+        let Some(slot) = index_of[r] else {
+            continue;
+        };
         parts[slot].edges.push(ei);
         for k in (0..e.route.len()).step_by(3) {
             include(&mut parts[slot], e.route[k], e.route[k + 1], 0.0, 0.0);

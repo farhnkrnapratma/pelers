@@ -1098,7 +1098,9 @@ impl Compound<'_> {
     }
 
     fn far_hint(&self, li: usize, pi: usize) -> f64 {
-        let far = self.far.as_ref().expect("far hint needs the flat layout");
+        let Some(far) = self.far.as_ref() else {
+            return f64::NAN;
+        };
         let port = &self.arena[pi];
         let level = &self.levels[li];
         let le = far.ledge_of[port.e];

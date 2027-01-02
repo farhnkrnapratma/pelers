@@ -253,11 +253,9 @@ fn sweep(g: &mut Graph, nodes: &[LNode], sc: &mut Scratch, down: bool, bias_righ
             sc.moving[movable] = v;
             movable += 1;
         }
-        if let Some(grp) = g.grp.as_ref() {
-            let parent = g
-                .group_parent
-                .as_ref()
-                .expect("groups come with a parent list");
+        if let Some(grp) = g.grp.as_ref()
+            && let Some(parent) = g.group_parent.as_ref()
+        {
             arrange(
                 n,
                 s,
