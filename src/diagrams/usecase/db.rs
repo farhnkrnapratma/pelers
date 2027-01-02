@@ -1301,3 +1301,16 @@ fn missing(id: &str) -> PelersError {
     error.diagram_type = Some("usecase".to_owned());
     error
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn missing_is_a_semantic_usecase_error() {
+        let error = missing("u1");
+        assert_eq!(error.code, PelersErrorCode::Semantic);
+        assert_eq!(error.diagram_type.as_deref(), Some("usecase"));
+        assert!(error.message.contains("u1"));
+    }
+}

@@ -1277,3 +1277,24 @@ fn missing_node(id: &str) -> PelersError {
     error.diagram_type = Some("agentflow".to_owned());
     error
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn json_text_escapes_control_characters() {
+        assert_eq!(
+            json_text(&Value::String("a\u{1}".to_owned())),
+            "\"a\\u0001\""
+        );
+    }
+
+    #[test]
+    fn missing_node_is_a_semantic_agentflow_error() {
+        let error = missing_node("n1");
+        assert_eq!(error.code, PelersErrorCode::Semantic);
+        assert_eq!(error.diagram_type.as_deref(), Some("agentflow"));
+        assert!(error.message.contains("n1"));
+    }
+}

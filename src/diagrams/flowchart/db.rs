@@ -805,3 +805,17 @@ impl FlowDb {
             .map(|&idx| &self.subgraphs[idx])
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_unknown_vertex_is_a_semantic_flowchart_error() {
+        let mut db = FlowDb::new(DbOptions::default());
+        let error = db.vertex("v1").map(|_| ()).unwrap_err();
+        assert_eq!(error.code, PelersErrorCode::Semantic);
+        assert_eq!(error.diagram_type.as_deref(), Some("flowchart"));
+        assert!(error.message.contains("v1"));
+    }
+}

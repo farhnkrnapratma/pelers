@@ -434,3 +434,13 @@ pub fn render_venn(model: &VennDb, _config: &Config, options: &RenderOptions) ->
         links: Vec::new(),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn json_string_escapes_control_characters() {
+        assert_eq!(json_string("a\u{1}"), "\"a\\u0001\"");
+    }
+}
