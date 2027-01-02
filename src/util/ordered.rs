@@ -27,6 +27,19 @@ impl<V> OrderedMap<V> {
         }
     }
 
+    pub fn get_or_insert_with(&mut self, key: &str, make: impl FnOnce() -> V) -> &mut V {
+        let at = match self.index.get(key) {
+            Some(&at) => at,
+            None => {
+                let at = self.entries.len();
+                self.index.insert(key.to_owned(), at);
+                self.entries.push((key.to_owned(), make()));
+                at
+            }
+        };
+        &mut self.entries[at].1
+    }
+
     pub fn contains(&self, key: &str) -> bool {
         self.index.contains_key(key)
     }

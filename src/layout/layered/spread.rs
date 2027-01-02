@@ -472,8 +472,9 @@ pub(crate) fn settle(
                                     > sum[sum.len() - 1] / count[count.len() - 1])
                         {
                             together = false;
-                            let top = sum.pop().unwrap();
-                            let pooled = count.pop().unwrap();
+                            let (Some(top), Some(pooled)) = (sum.pop(), count.pop()) else {
+                                break;
+                            };
                             let last = sum.len() - 1;
                             sum[last] += top;
                             let last = count.len() - 1;

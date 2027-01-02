@@ -205,8 +205,7 @@ impl BlockDb {
             children: Vec::new(),
         }];
         while let Some(top) = stack.len().checked_sub(1) {
-            if stack[top].at == stack[top].list.len() {
-                let finished = stack.pop().expect("the frame is on the stack");
+            if let Some(finished) = stack.pop_if(|frame| frame.at == frame.list.len()) {
                 self.arena[finished.parent].children = finished.children;
                 continue;
             }

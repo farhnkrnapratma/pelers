@@ -14,7 +14,7 @@ Pelers is a Rust rewrite of [Pele](https://github.com/obsidianmd/pele), a Mermai
 Pass Mermaid text, get an SVG string back:
 
 ```ts
-import { render } from "@farhnkrnapratma/pelers";
+import { render } from "@pelers/pelers";
 
 const { svg } = render("flowchart LR\n  A --> B");
 ```
@@ -47,7 +47,7 @@ flowchart TD
 ## Install
 
 ```sh
-npm install @farhnkrnapratma/pelers   # JavaScript / TypeScript (or: bun add, pnpm add)
+npm install @pelers/pelers   # JavaScript / TypeScript (or: bun add, pnpm add)
 cargo add pelers                      # Rust
 ```
 

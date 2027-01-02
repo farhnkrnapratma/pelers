@@ -378,7 +378,7 @@ pub fn parse_ordered_json(
     text: &str,
     position: impl Fn(usize) -> (usize, usize),
 ) -> Result<OrderedJson, PelersError> {
-    if value_of(text).is_none() {
+    let Some(value) = value_of(text) else {
         let (offset, message) = match walk(text) {
             Err(error) => (error.offset, error.message),
             Ok(_) => (0, "Unexpected token".to_owned()),
@@ -389,8 +389,7 @@ pub fn parse_ordered_json(
             line,
             column,
         ));
-    }
-    let value = value_of(text).expect("checked");
+    };
     if !matches!(value, Value::Object(_)) {
         let (line, column) = position(0);
         return Err(json_error(

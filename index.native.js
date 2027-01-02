@@ -104,8 +104,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-android-arm64')
         const bindingPackageVersion = require('@pelers/pelers-android-arm64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -120,8 +120,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-android-arm-eabi')
         const bindingPackageVersion = require('@pelers/pelers-android-arm-eabi/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -141,8 +141,8 @@ function requireNative() {
         try {
           const binding = require('@pelers/pelers-win32-x64-gnu')
           const bindingPackageVersion = require('@pelers/pelers-win32-x64-gnu/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -157,8 +157,8 @@ function requireNative() {
         try {
           const binding = require('@pelers/pelers-win32-x64-msvc')
           const bindingPackageVersion = require('@pelers/pelers-win32-x64-msvc/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -174,8 +174,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-win32-ia32-msvc')
         const bindingPackageVersion = require('@pelers/pelers-win32-ia32-msvc/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -190,8 +190,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-win32-arm64-msvc')
         const bindingPackageVersion = require('@pelers/pelers-win32-arm64-msvc/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -209,8 +209,8 @@ function requireNative() {
     try {
       const binding = require('@pelers/pelers-darwin-universal')
       const bindingPackageVersion = require('@pelers/pelers-darwin-universal/package.json').version
-      if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-        throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+      if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+        throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
       }
       return binding
     } catch (e) {
@@ -225,8 +225,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-darwin-x64')
         const bindingPackageVersion = require('@pelers/pelers-darwin-x64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -241,8 +241,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-darwin-arm64')
         const bindingPackageVersion = require('@pelers/pelers-darwin-arm64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -261,8 +261,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-freebsd-x64')
         const bindingPackageVersion = require('@pelers/pelers-freebsd-x64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -277,8 +277,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-freebsd-arm64')
         const bindingPackageVersion = require('@pelers/pelers-freebsd-arm64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -293,8 +293,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-freebsd-ppc64')
         const bindingPackageVersion = require('@pelers/pelers-freebsd-ppc64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -314,8 +314,8 @@ function requireNative() {
         try {
           const binding = require('@pelers/pelers-linux-x64-musl')
           const bindingPackageVersion = require('@pelers/pelers-linux-x64-musl/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -330,8 +330,8 @@ function requireNative() {
         try {
           const binding = require('@pelers/pelers-linux-x64-gnu')
           const bindingPackageVersion = require('@pelers/pelers-linux-x64-gnu/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -348,8 +348,8 @@ function requireNative() {
         try {
           const binding = require('@pelers/pelers-linux-arm64-musl')
           const bindingPackageVersion = require('@pelers/pelers-linux-arm64-musl/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -364,8 +364,8 @@ function requireNative() {
         try {
           const binding = require('@pelers/pelers-linux-arm64-gnu')
           const bindingPackageVersion = require('@pelers/pelers-linux-arm64-gnu/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -382,8 +382,8 @@ function requireNative() {
         try {
           const binding = require('@pelers/pelers-linux-arm-musleabihf')
           const bindingPackageVersion = require('@pelers/pelers-linux-arm-musleabihf/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -398,8 +398,8 @@ function requireNative() {
         try {
           const binding = require('@pelers/pelers-linux-arm-gnueabihf')
           const bindingPackageVersion = require('@pelers/pelers-linux-arm-gnueabihf/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -416,8 +416,8 @@ function requireNative() {
         try {
           const binding = require('@pelers/pelers-linux-loong64-musl')
           const bindingPackageVersion = require('@pelers/pelers-linux-loong64-musl/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -432,8 +432,8 @@ function requireNative() {
         try {
           const binding = require('@pelers/pelers-linux-loong64-gnu')
           const bindingPackageVersion = require('@pelers/pelers-linux-loong64-gnu/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -450,8 +450,8 @@ function requireNative() {
         try {
           const binding = require('@pelers/pelers-linux-riscv64-musl')
           const bindingPackageVersion = require('@pelers/pelers-linux-riscv64-musl/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -466,8 +466,8 @@ function requireNative() {
         try {
           const binding = require('@pelers/pelers-linux-riscv64-gnu')
           const bindingPackageVersion = require('@pelers/pelers-linux-riscv64-gnu/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -483,8 +483,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-linux-ppc64-gnu')
         const bindingPackageVersion = require('@pelers/pelers-linux-ppc64-gnu/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -499,8 +499,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-linux-s390x-gnu')
         const bindingPackageVersion = require('@pelers/pelers-linux-s390x-gnu/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -519,8 +519,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-openharmony-arm64')
         const bindingPackageVersion = require('@pelers/pelers-openharmony-arm64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -535,8 +535,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-openharmony-x64')
         const bindingPackageVersion = require('@pelers/pelers-openharmony-x64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -551,8 +551,8 @@ function requireNative() {
       try {
         const binding = require('@pelers/pelers-openharmony-arm')
         const bindingPackageVersion = require('@pelers/pelers-openharmony-arm/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -693,8 +693,8 @@ if (!nativeBinding || forceWasi) {
       if (!candidateFailed) {
         if (process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
           const bindingPackageVersion = require('@pelers/pelers-wasm32-wasi/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.1') {
-            throw new Error(`WASI binding package version mismatch, expected 0.1.0-alpha.20270102.1 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.1.0-alpha.20270102.2') {
+            throw new Error(`WASI binding package version mismatch, expected 0.1.0-alpha.20270102.2 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
         }
         wasiBinding = require('@pelers/pelers-wasm32-wasi')

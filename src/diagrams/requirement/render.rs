@@ -355,17 +355,15 @@ fn draw(
             layout_label(Some(&node.id), true, name_size, NAME_WRAP, 0),
             base | BOLD_STYLE,
         );
-        let fields: Vec<(&str, String)> = match requirement {
-            Some(r) => vec![
+        let fields: Vec<(&str, String)> = match (requirement, element) {
+            (Some(r), _) => vec![
                 ("ID", r.requirement_id.clone()),
                 ("Text", r.text.clone()),
                 ("Risk", r.risk.clone()),
                 ("Verification", r.verify_method.clone()),
             ],
-            None => {
-                let e = element.expect("a node is a requirement or an element");
-                vec![("Type", e.type_.clone()), ("Doc Ref", e.doc_ref.clone())]
-            }
+            (None, Some(e)) => vec![("Type", e.type_.clone()), ("Doc Ref", e.doc_ref.clone())],
+            (None, None) => Vec::new(),
         };
         let mut rows: Vec<Row> = Vec::new();
         let mut key_width = 0.0f64;

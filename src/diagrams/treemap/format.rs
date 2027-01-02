@@ -7,12 +7,27 @@ use crate::util::jsnum::{
     js_to_precision_number,
 };
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn spec_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
         Regex::new(r"^(?:[^\n\r\x{2028}\x{2029}]?[<>=^])?([-+( ])?(\$)?0?[0-9]*(,)?(?:\.([0-9]+))?(~)?([a-zA-Z%])?$")
             .expect("format specifier pattern")
     })
+}
+
+#[expect(
+    clippy::expect_used,
+    reason = "the constant pattern matches \",\", see patterns_compile"
+)]
+fn spec_captures(spec: &str) -> regex::Captures<'_> {
+    let re = spec_re();
+    re.captures(spec)
+        .or_else(|| re.captures(","))
+        .expect("the fallback specifier matches")
 }
 
 fn group(digits: &str) -> String {
@@ -52,11 +67,7 @@ pub struct Formatter {
 
 pub fn formatter(spec: &str) -> Formatter {
     let spec = if spec == "$0,0" { "$," } else { spec };
-    let re = spec_re();
-    let caps = re
-        .captures(spec)
-        .or_else(|| re.captures(","))
-        .expect("the fallback specifier matches");
+    let caps = spec_captures(spec);
     Formatter {
         plus: caps.get(1).is_some_and(|m| m.as_str() == "+"),
         comma: caps.get(3).is_some(),
@@ -108,4 +119,15 @@ impl Formatter {
 
 fn js_max_digits(precision: Option<usize>) -> usize {
     precision.unwrap_or(12).max(1)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        let _ = spec_re();
+        assert!(spec_captures("not a specifier").get(3).is_some());
+    }
 }

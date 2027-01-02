@@ -2,12 +2,12 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-import type { NavLink } from '@farhnkrnapratma/docs-ui';
+import type { NavLink } from '@docvelte/docvelte/ui';
 
 export const siteName = 'Pelers';
 export const siteUrl = 'https://pelers.fkp.my.id';
 export const repositoryUrl = 'https://github.com/farhnkrnapratma/pelers';
-export const packageName = '@farhnkrnapratma/pelers';
+export const packageName = '@pelers/pelers';
 
 export const headerLinks: NavLink[] = [
     { href: '/docs/api', label: 'Docs' },

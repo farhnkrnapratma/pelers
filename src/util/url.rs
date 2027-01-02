@@ -15,6 +15,10 @@ struct Res {
     ws_escape: Regex,
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn res() -> &'static Res {
     static RES: OnceLock<Res> = OnceLock::new();
     RES.get_or_init(|| Res {
@@ -174,6 +178,10 @@ pub fn safe_url(url: &str) -> String {
 const LINK_SCHEMES: &[&str] = &["http", "https", "mailto", "tel"];
 const IMAGE_SCHEMES: &[&str] = &["http", "https"];
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn scheme_name(url: &str) -> Option<String> {
     static RE: OnceLock<Regex> = OnceLock::new();
     let re = RE.get_or_init(|| Regex::new(r"(?i)^([a-z][a-z0-9+.-]*):").expect("scheme name"));
@@ -278,4 +286,15 @@ pub fn linked(
         crate::svg::builder::esc(&href),
         rel_attr(options)
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        let _ = res();
+        let _ = scheme_name("https://example.com");
+    }
 }

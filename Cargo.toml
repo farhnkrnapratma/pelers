@@ -1,6 +1,6 @@
 [package]
 name = "pelers"
-version = "0.1.0-alpha.20270102.1"
+version = "0.1.0-alpha.20270102.2"
 authors = ["Farhan Kurnia Pratama <farhnkrnapratma@gmail.com>"]
 edition = "2024"
 description = "Fast Mermaid renderer to themeable SVG, a Rust port of Pele with a CLI and Node.js and WebAssembly bindings"
@@ -129,3 +129,9 @@ codegen-units = 1
 
 [lints.clippy]
 format_push_string = "warn"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"

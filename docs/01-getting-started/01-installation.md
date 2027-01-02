@@ -54,13 +54,13 @@ flowchart
 
 ## Versions
 
-pelers is an alpha: the API may change from one release to the next, so pin an exact version, such as `0.1.0-alpha.20270102.1`.
+pelers is an alpha: the API may change from one release to the next, so pin an exact version, such as `0.1.0-alpha.20270102.2`.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| `cargo install pelers` finds nothing | `cargo install` only installs a pre-release when you name the version: `cargo install pelers --version 0.1.0-alpha.20270102.1` |
+| `cargo install pelers` finds nothing | `cargo install` only installs a pre-release when you name the version: `cargo install pelers --version 0.1.0-alpha.20270102.2` |
 | `Cannot find module '@pelers/pelers-<platform>'` | Your package manager skipped optional dependencies. Install again without `--no-optional` (npm) or `--omit=optional` |
 | `Cannot find native binding` on a platform that is not in the table, such as Alpine Linux (musl) or 32-bit ARM | There is no native addon for it, and Node.js and Bun do not fall back to WebAssembly. Use the Rust crate or the `pelers` command, which build from source, or render in a browser with the WebAssembly build |
 

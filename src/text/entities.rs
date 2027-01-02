@@ -28,12 +28,9 @@ fn named() -> &'static FastMap<&'static str, char> {
     MAP.get_or_init(|| {
         NAMED
             .split(',')
-            .map(|pair| {
-                let (name, code) = pair.split_once(':').expect("name:code pair");
-                (
-                    name,
-                    char::from_u32(code.parse().expect("code point")).expect("scalar value"),
-                )
+            .filter_map(|pair| {
+                let (name, code) = pair.split_once(':')?;
+                Some((name, char::from_u32(code.parse().ok()?)?))
             })
             .collect()
     })
@@ -170,6 +167,11 @@ pub fn decode_entities(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_named_entity_decodes() {
+        assert_eq!(named().len(), NAMED.split(',').count());
+    }
 
     #[test]
     fn decodes_numeric_named_and_hex_entities() {

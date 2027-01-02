@@ -7,7 +7,7 @@ description: Render Mermaid diagrams from JavaScript, TypeScript, or Rust.
 
 # API
 
-Pelers ships as `@farhnkrnapratma/pelers` on npm, with a native addon for Node.js and Bun and a WebAssembly build for browsers, and as the `pelers` crate with the same renderer.
+Pelers ships as `@pelers/pelers` on npm, with a native addon for Node.js and Bun and a WebAssembly build for browsers, and as the `pelers` crate with the same renderer.
 
 ## JavaScript and TypeScript
 
@@ -18,7 +18,7 @@ import {
   PelersError,
   render,
   supports,
-} from "@farhnkrnapratma/pelers";
+} from "@pelers/pelers";
 
 const { svg, width, height } = render(
   'pie title Pets\n  "Dogs": 3\n  "Cats": 1',

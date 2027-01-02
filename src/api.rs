@@ -515,39 +515,35 @@ pub fn render_batch(sources: &[&str], threads: usize) -> Vec<Result<RenderResult
     };
     let workers = threads.clamp(1, sources.len().max(1));
     let next = AtomicUsize::new(0);
-    let mut slots: Vec<Option<Result<RenderResult, PelersError>>> = std::iter::repeat_with(|| None)
-        .take(sources.len())
-        .collect();
-    std::thread::scope(|scope| {
-        let handles: Vec<_> = (0..workers)
-            .map(|_| {
-                let (next, render_one) = (&next, &render_one);
-                scope.spawn(move || {
-                    let mut done = Vec::new();
-                    loop {
-                        let index = next.fetch_add(1, Ordering::Relaxed);
-                        let Some(source) = sources.get(index) else {
-                            break;
-                        };
-                        done.push((index, render_one(source)));
-                    }
-                    done
+    let mut rendered: Vec<(usize, Result<RenderResult, PelersError>)> =
+        std::thread::scope(|scope| {
+            let handles: Vec<_> = (0..workers)
+                .map(|_| {
+                    let (next, render_one) = (&next, &render_one);
+                    scope.spawn(move || {
+                        let mut done = Vec::new();
+                        loop {
+                            let index = next.fetch_add(1, Ordering::Relaxed);
+                            let Some(source) = sources.get(index) else {
+                                break;
+                            };
+                            done.push((index, render_one(source)));
+                        }
+                        done
+                    })
                 })
-            })
-            .collect();
-        for handle in handles {
-            let done = handle
-                .join()
-                .unwrap_or_else(|payload| std::panic::resume_unwind(payload));
-            for (index, result) in done {
-                slots[index] = Some(result);
-            }
-        }
-    });
-    slots
-        .into_iter()
-        .map(|slot| slot.expect("every source is rendered exactly once"))
-        .collect()
+                .collect();
+            handles
+                .into_iter()
+                .flat_map(|handle| {
+                    handle
+                        .join()
+                        .unwrap_or_else(|payload| std::panic::resume_unwind(payload))
+                })
+                .collect()
+        });
+    rendered.sort_unstable_by_key(|(index, _)| *index);
+    rendered.into_iter().map(|(_, result)| result).collect()
 }
 
 #[cfg(test)]

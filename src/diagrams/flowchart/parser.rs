@@ -73,6 +73,10 @@ const TEXT_TOKENS: &str = "'UNICODE_TEXT', 'TEXT', 'TAGSTART'";
 const DIRECTIONS: [&str; 5] = ["TB", "BT", "RL", "LR", "TD"];
 const STATEMENT_START: &str = "'SEMI', 'NEWLINE', 'SPACE', 'EOF', 'subgraph', 'acc_title', 'acc_descr', 'acc_descr_multiline_value', 'STYLE', 'LINKSTYLE', 'CLASSDEF', 'CLASS', 'CLICK', 'NODE_STRING'";
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn brace_trail() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"\}\s*\n").expect("brace trail"))
@@ -855,4 +859,14 @@ pub fn parse_flowchart(source: &str, db: &mut FlowDb) -> Result<(), PelersError>
         return Err(parser.fail(STATEMENT_START));
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        let _ = brace_trail();
+    }
 }

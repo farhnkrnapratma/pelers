@@ -164,7 +164,9 @@ impl Parser<'_, '_> {
     }
 
     fn rel_spec(&mut self) -> Result<RelSpec, PelersError> {
-        let card_b = cardinality(self.ty()).expect("a cardinality starts a relationship");
+        let Some(card_b) = cardinality(self.ty()) else {
+            return self.fail(CARDS);
+        };
         self.i += 1;
         let rel_type = match self.ty() {
             IDENTIFYING => Identification::Identifying,
@@ -352,11 +354,12 @@ pub fn parse_er(src: &str, db: &mut ErDb) -> Result<(), PelersError> {
                     return p.fail(LINE);
                 }
                 p.i += 1;
-                let frame = frames.pop().expect("a nested subgraph frame is open");
+                let Some(frame) = frames.pop() else {
+                    return p.fail(LINE);
+                };
                 let id = p.db.add_sub_graph(&frame.id, &frame.list, &frame.title);
                 nested = frames.len() > 1;
-                if nested {
-                    let parent = frames.last_mut().expect("the parent frame exists");
+                if nested && let Some(parent) = frames.last_mut() {
                     parent.list.push(DocItem::Text(id));
                 }
             }
@@ -409,8 +412,9 @@ pub fn parse_er(src: &str, db: &mut ErDb) -> Result<(), PelersError> {
                 p.i += 1;
                 let value = DIRECTIONS[(t - DIRECTION_TB) as usize].to_owned();
                 if nested {
-                    let frame = frames.last_mut().expect("a nested frame is open");
-                    frame.list.push(DocItem::Dir(value));
+                    if let Some(frame) = frames.last_mut() {
+                        frame.list.push(DocItem::Dir(value));
+                    }
                 } else {
                     p.db.set_direction(&value);
                 }

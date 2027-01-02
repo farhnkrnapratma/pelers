@@ -209,6 +209,17 @@ impl FlowDb {
         self.nodes.get_mut(idx)
     }
 
+    fn vertex(&mut self, id: &str) -> Result<&mut FlowNode, PelersError> {
+        self.node_mut(id).ok_or_else(|| {
+            let mut error = PelersError::new(
+                format!("Vertex {id} is missing."),
+                PelersErrorCode::Semantic,
+            );
+            error.diagram_type = Some("flowchart".to_owned());
+            error
+        })
+    }
+
     fn class_entry(&mut self, id: &str) -> &mut FlowClassDef {
         let idx = match self.class_index.get(id) {
             Some(&idx) => idx,
@@ -321,7 +332,7 @@ impl FlowDb {
             self.node_index.insert(id.to_owned(), self.nodes.len() - 1);
         }
 
-        let vertex = self.node_mut(id).expect("vertex was just ensured");
+        let vertex = self.vertex(id)?;
         if let Some(text) = text_obj {
             vertex.label_type = text.kind;
             vertex.text = Some(unquote(trim_js(&text.text)));
@@ -369,44 +380,44 @@ impl FlowDb {
                 error.diagram_type = Some("flowchart".to_owned());
                 return Err(error);
             }
-            self.node_mut(id).expect("vertex exists").kind = Some(shape);
+            self.vertex(id)?.kind = Some(shape);
         }
 
         let label = doc.get("label").and_then(Value::as_str).map(str::to_owned);
         let label_blank = label.as_deref().is_none_or(|l| trim_js(l).is_empty());
         if let Some(label_value) = doc.get("label").filter(|v| v.is_truthy()) {
-            let vertex = self.node_mut(id).expect("vertex exists");
+            let vertex = self.vertex(id)?;
             vertex.text = Some(label_value.to_js_string());
             vertex.label_type = label_type(doc.get("labelType").and_then(Value::as_str));
         }
         if let Some(icon) = doc.get("icon").filter(|v| v.is_truthy()) {
-            let vertex = self.node_mut(id).expect("vertex exists");
+            let vertex = self.vertex(id)?;
             vertex.icon = Some(icon.to_js_string());
             if label_blank && vertex.text.as_deref() == Some(id) {
                 vertex.text = Some(String::new());
             }
         }
         if let Some(form) = doc.get("form").filter(|v| v.is_truthy()) {
-            self.node_mut(id).expect("vertex exists").form = Some(form.to_js_string());
+            self.vertex(id)?.form = Some(form.to_js_string());
         }
         if let Some(pos) = doc.get("pos").filter(|v| v.is_truthy()) {
-            self.node_mut(id).expect("vertex exists").pos = Some(pos.to_js_string());
+            self.vertex(id)?.pos = Some(pos.to_js_string());
         }
         if let Some(img) = doc.get("img").filter(|v| v.is_truthy()) {
-            let vertex = self.node_mut(id).expect("vertex exists");
+            let vertex = self.vertex(id)?;
             vertex.img = Some(img.to_js_string());
             if label_blank && vertex.text.as_deref() == Some(id) {
                 vertex.text = Some(String::new());
             }
         }
         if let Some(constraint) = doc.get("constraint").filter(|v| v.is_truthy()) {
-            self.node_mut(id).expect("vertex exists").constraint = Some(constraint.to_js_string());
+            self.vertex(id)?.constraint = Some(constraint.to_js_string());
         }
         if let Some(w) = doc.get("w").filter(|v| v.is_truthy()) {
-            self.node_mut(id).expect("vertex exists").asset_width = Some(value_number(w));
+            self.vertex(id)?.asset_width = Some(value_number(w));
         }
         if let Some(h) = doc.get("h").filter(|v| v.is_truthy()) {
-            self.node_mut(id).expect("vertex exists").asset_height = Some(value_number(h));
+            self.vertex(id)?.asset_height = Some(value_number(h));
         }
         Ok(())
     }
@@ -445,16 +456,17 @@ impl FlowDb {
         }
         let pair = format!("{start}\0{end}");
         let count = self.pair_count.get(&pair).copied().unwrap_or(0);
-        match id {
+        let edge_id = match id {
             Some(id) if !id.is_empty() && !self.edge_by_id.contains_key(id) => {
-                edge.id = Some(id.to_owned());
                 edge.is_user_defined_id = true;
+                id.to_owned()
             }
             _ => {
                 let suffix = if count == 0 { 0 } else { count + 1 };
-                edge.id = Some(format!("L_{start}_{end}_{suffix}"));
+                format!("L_{start}_{end}_{suffix}")
             }
-        }
+        };
+        edge.id = Some(edge_id.clone());
 
         if let Some(max) = self.options.max_edges
             && self.edges.len() >= max
@@ -466,7 +478,6 @@ impl FlowDb {
             error.diagram_type = Some("flowchart".to_owned());
             return Err(error);
         }
-        let edge_id = edge.id.clone().expect("edge id is set");
         self.edges.push(edge);
         self.pair_count.insert(pair, count + 1);
         if !self.edge_by_id.contains_key(&edge_id) {
@@ -792,5 +803,19 @@ impl FlowDb {
         self.subgraph_lookup
             .get(id)
             .map(|&idx| &self.subgraphs[idx])
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_unknown_vertex_is_a_semantic_flowchart_error() {
+        let mut db = FlowDb::new(DbOptions::default());
+        let error = db.vertex("v1").map(|_| ()).unwrap_err();
+        assert_eq!(error.code, PelersErrorCode::Semantic);
+        assert_eq!(error.diagram_type.as_deref(), Some("flowchart"));
+        assert!(error.message.contains("v1"));
     }
 }

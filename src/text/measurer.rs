@@ -15,7 +15,7 @@ const SMALLER: f64 = 1.2;
 fn unpack(packed: &str) -> [u16; 95] {
     let mut out = [0; 95];
     for (i, slot) in out.iter_mut().enumerate() {
-        *slot = u16::from_str_radix(&packed[i * 2..i * 2 + 2], 36).expect("base-36 metrics table");
+        *slot = u16::from_str_radix(&packed[i * 2..i * 2 + 2], 36).unwrap_or(0);
     }
     out
 }
@@ -122,6 +122,18 @@ mod tests {
         assert_eq!(width("é", 10.0, 0), 5.8);
         assert_eq!(width("a\u{301}", 10.0, 0), width("a", 10.0, 0));
         assert_eq!(width("中", 10.0, MONO), 12.0);
+    }
+
+    #[test]
+    fn metrics_tables_are_base_36() {
+        for table in [REGULAR, BOLD] {
+            assert_eq!(table.len(), 190);
+            assert!(
+                table
+                    .bytes()
+                    .all(|b| b.is_ascii_digit() || b.is_ascii_lowercase())
+            );
+        }
     }
 
     #[test]

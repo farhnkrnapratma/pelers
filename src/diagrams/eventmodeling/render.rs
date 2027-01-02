@@ -238,10 +238,9 @@ fn horizontal(model: &EventModelingModel, options: &RenderOptions) -> Drawn {
     let mut nodes = String::new();
     for item in placed.iter_mut() {
         let entity = &model.boxes[item.box_index];
-        let band = bands
-            .iter()
-            .find(|b| b.lane == entity.lane)
-            .expect("every box has a band");
+        let Some(band) = bands.iter().find(|b| b.lane == entity.lane) else {
+            continue;
+        };
         item.x += left + label_column;
         item.y = band.y + (band.h - item.h) / 2.0;
         let series = series_of(entity.kind);
@@ -553,7 +552,9 @@ fn vertical(model: &EventModelingModel, options: &RenderOptions) -> Drawn {
     };
 
     for (index, entity) in model.boxes.iter().enumerate() {
-        let lane = model.lane(entity.lane);
+        let Some(lane) = model.lane(entity.lane) else {
+            continue;
+        };
         let lane_room = if passed.contains(&index) {
             text_room - ARROW_ROOM
         } else {

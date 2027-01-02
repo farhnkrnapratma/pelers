@@ -43,7 +43,9 @@ fn json_string(text: &str) -> String {
             '\n' => out.push_str("\\n"),
             '\r' => out.push_str("\\r"),
             '\t' => out.push_str("\\t"),
-            c if (c as u32) < 0x20 => write!(out, "\\u{:04x}", c as u32).unwrap(),
+            c if (c as u32) < 0x20 => {
+                let _ = write!(out, "\\u{:04x}", c as u32);
+            }
             c => out.push(c),
         }
     }
@@ -142,7 +144,13 @@ pub fn render_venn(model: &VennDb, _config: &Config, options: &RenderOptions) ->
     for (key, at) in &stated {
         let subset = &model.subsets[*at];
         let sets = dedup(&subset.sets);
-        let inside: Vec<usize> = sets.iter().map(|id| index(id).unwrap()).collect();
+        let Some(inside) = sets
+            .iter()
+            .map(|id| index(id))
+            .collect::<Option<Vec<usize>>>()
+        else {
+            continue;
+        };
         let mut smallest = inside[0];
         for &i in &inside {
             if circles[i].r < circles[smallest].r {
@@ -424,5 +432,15 @@ pub fn render_venn(model: &VennDb, _config: &Config, options: &RenderOptions) ->
         width,
         height,
         links: Vec::new(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn json_string_escapes_control_characters() {
+        assert_eq!(json_string("a\u{1}"), "\"a\\u0001\"");
     }
 }

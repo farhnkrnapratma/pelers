@@ -338,6 +338,7 @@ fn draw(db: &StateDb, config: &Config, options: &RenderOptions, turned: bool) ->
 
     let mut index: FastMap<&str, usize> = FastMap::default();
     let mut views: Vec<View> = Vec::new();
+    let mut state_nodes: Vec<&StateNode> = Vec::new();
     let mut cnodes: Vec<CNode> = Vec::new();
     for node in &graph.nodes {
         if node.shape.as_deref() == Some("noteGroup") {
@@ -353,6 +354,7 @@ fn draw(db: &StateDb, config: &Config, options: &RenderOptions, turned: bool) ->
             kind_of(node.shape.as_deref())
         };
         index.insert(node.id.as_str(), views.len());
+        state_nodes.push(node);
         views.push(View {
             node: Some(node),
             kind,
@@ -472,8 +474,7 @@ fn draw(db: &StateDb, config: &Config, options: &RenderOptions, turned: bool) ->
         }
     }
 
-    for i in 0..states {
-        let node = views[i].node.expect("state views have nodes");
+    for (i, node) in state_nodes.into_iter().enumerate() {
         let style = resolve_style(&if node.css_styles.is_empty() {
             node.css_compiled_styles.clone()
         } else {

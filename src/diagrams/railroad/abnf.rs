@@ -234,12 +234,14 @@ fn alternation(r: &mut Reader<'_>) -> Result<Alternation, PelersError> {
         };
         loop {
             let depth = frames.len();
-            let top = frames.last_mut().expect("the root frame is never popped");
+            let top = frames
+                .last_mut()
+                .ok_or_else(|| r.fail("a string, a number, a name, or an opening bracket"))?;
             let concatenation = top
                 .alternation
                 .alternatives
                 .last_mut()
-                .expect("a frame always holds one concatenation");
+                .ok_or_else(|| r.fail("a string, a number, a name, or an opening bracket"))?;
             concatenation.elements.push(Element {
                 repeat: repeat.clone(),
                 primary: primary.clone(),
@@ -247,11 +249,13 @@ fn alternation(r: &mut Reader<'_>) -> Result<Alternation, PelersError> {
             let k = r.kind();
             if k == top.close {
                 r.i += 1;
-                let closed = frames.pop().expect("a bracket frame is open");
-                primary = Primary::Bracket(
-                    closed.bracket.expect("only a bracket frame can close"),
-                    closed.alternation,
-                );
+                let closed = frames
+                    .pop()
+                    .ok_or_else(|| r.fail("a string, a number, a name, or an opening bracket"))?;
+                let bracket = closed
+                    .bracket
+                    .ok_or_else(|| r.fail("a string, a number, a name, or an opening bracket"))?;
+                primary = Primary::Bracket(bracket, closed.alternation);
                 repeat = closed.repeat;
                 continue;
             }
@@ -267,7 +271,9 @@ fn alternation(r: &mut Reader<'_>) -> Result<Alternation, PelersError> {
                 && k != kind::EXACT
             {
                 if depth == 1 {
-                    return Ok(frames.pop().expect("root").alternation);
+                    return frames.pop().map(|root| root.alternation).ok_or_else(|| {
+                        r.fail("a string, a number, a name, or an opening bracket")
+                    });
                 }
                 let expected = if top.close == kind::GROUP_END {
                     ")"

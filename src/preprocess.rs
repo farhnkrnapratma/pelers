@@ -414,11 +414,9 @@ pub fn preprocess_steps(source: &str, mut steps: Steps) -> Result<Preprocessed, 
                 if !matches!(config.get("gantt"), Some(Value::Object(_))) {
                     config.set("gantt", Value::Object(Object::new()));
                 }
-                config
-                    .get_mut("gantt")
-                    .and_then(Value::as_object_mut)
-                    .expect("gantt was just set to an object")
-                    .set("displayMode", Value::String(mode.to_js_string()));
+                if let Some(gantt) = config.get_mut("gantt").and_then(Value::as_object_mut) {
+                    gantt.set("displayMode", Value::String(mode.to_js_string()));
+                }
             }
         }
         line_offset = text[..front.length].matches('\n').count();

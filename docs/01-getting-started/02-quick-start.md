@@ -128,7 +128,7 @@ The SVG takes its colors, fonts and corner radius from CSS variables, with a lig
 | --- | --- |
 | `SyntaxError: Cannot use import statement outside a module` | Add `"type": "module"` to `package.json`, or name the file `.mjs` |
 | `fetch failed` in Node.js | You imported `/small`, `/classic` or `/lazy`, which are browser builds. Import `@pelers/pelers` |
-| `pelers: command not found` | Install the command with `cargo install pelers --version 0.1.0-alpha.20270102.1`, and check that `~/.cargo/bin` is on your `PATH` |
+| `pelers: command not found` | Install the command with `cargo install pelers --version 0.1.0-alpha.20270102.2`, and check that `~/.cargo/bin` is on your `PATH` |
 
 ## Next steps
 

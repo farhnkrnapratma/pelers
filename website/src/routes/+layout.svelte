@@ -8,12 +8,12 @@ SPDX-License-Identifier: MIT OR Apache-2.0
     import '../app.css';
     import { page } from '$app/state';
     import { onMount } from 'svelte';
-    import SiteFooter from '@farhnkrnapratma/docs-ui/layout/SiteFooter.svelte';
-    import SiteHeader from '@farhnkrnapratma/docs-ui/layout/SiteHeader.svelte';
-    import SkipLink from '@farhnkrnapratma/docs-ui/components/SkipLink.svelte';
-    import ThemeHead from '@farhnkrnapratma/docs-ui/components/ThemeHead.svelte';
-    import { a11yStore } from '@farhnkrnapratma/docs-ui/stores/a11yStore.svelte.ts';
-    import { themeStore } from '@farhnkrnapratma/docs-ui/stores/themeStore.svelte.ts';
+    import SiteFooter from '@docvelte/docvelte/ui/layout/SiteFooter.svelte';
+    import SiteHeader from '@docvelte/docvelte/ui/layout/SiteHeader.svelte';
+    import SkipLink from '@docvelte/docvelte/ui/components/SkipLink.svelte';
+    import ThemeHead from '@docvelte/docvelte/ui/components/ThemeHead.svelte';
+    import { a11yStore } from '@docvelte/docvelte/ui/stores/a11yStore.svelte.ts';
+    import { themeStore } from '@docvelte/docvelte/ui/stores/themeStore.svelte.ts';
     import Brand from '#lib/Brand.svelte';
     import { footerLinks, headerLinks, siteName } from '#lib/site.ts';
 

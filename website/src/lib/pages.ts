@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-import type { NavLink } from '@farhnkrnapratma/docs-ui';
+import type { NavLink } from '@docvelte/docvelte/ui';
 import type { Page, Site } from '../../scripts/content.ts';
 import generated from './generated/pages.json';
 
