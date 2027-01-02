@@ -89,11 +89,8 @@ pub struct EventModelingModel {
 }
 
 impl EventModelingModel {
-    pub fn lane(&self, id: usize) -> &EmLane {
-        self.lanes
-            .iter()
-            .find(|lane| lane.id == id)
-            .expect("every box's lane is in the lane list")
+    pub fn lane(&self, id: usize) -> Option<&EmLane> {
+        self.lanes.iter().find(|lane| lane.id == id)
     }
 }
 
@@ -363,4 +360,19 @@ fn collapse_indented_lines(text: &str) -> String {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn lane_is_none_for_an_unknown_id() {
+        let model = super::super::parse(
+            "eventmodeling\n\ntf 01 ui CartUI\ntf 02 cmd AddItem\n",
+            None,
+        )
+        .unwrap();
+        let known = model.boxes[0].lane;
+        assert!(model.lane(known).is_some());
+        assert!(model.lane(usize::MAX).is_none());
+    }
 }

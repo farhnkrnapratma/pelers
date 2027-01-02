@@ -427,11 +427,9 @@ fn path(points: &[f64], start_trim: f64, end_trim: f64) -> String {
     let lx = sign(points[n - 2] - points[n - 4]);
     let ly = sign(points[n - 1] - points[n - 3]);
     if lx != 0.0 {
-        write!(d, "H{}", num(points[n - 2] - lx * end_trim))
-            .expect("writing to a String cannot fail");
+        let _ = write!(d, "H{}", num(points[n - 2] - lx * end_trim));
     } else {
-        write!(d, "V{}", num(points[n - 1] - ly * end_trim))
-            .expect("writing to a String cannot fail");
+        let _ = write!(d, "V{}", num(points[n - 1] - ly * end_trim));
     }
     d
 }

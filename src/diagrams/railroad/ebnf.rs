@@ -168,13 +168,6 @@ impl Frame {
             except,
         }
     }
-
-    fn current_sequence(&mut self) -> &mut Sequence {
-        self.choice
-            .alternatives
-            .last_mut()
-            .expect("a frame always holds one sequence")
-    }
 }
 
 fn definition(r: &mut Reader<'_>) -> Result<Choice, PelersError> {
@@ -203,23 +196,33 @@ fn definition(r: &mut Reader<'_>) -> Result<Choice, PelersError> {
         };
         loop {
             let depth = frames.len();
-            let top = frames.last_mut().expect("the root frame is never popped");
-            if except {
-                let (a, e) = top.term.expect("an exception follows a term");
+            let top = frames
+                .last_mut()
+                .ok_or_else(|| r.fail("a terminal, a name, or an opening bracket"))?;
+            let (a, e) = if except {
+                let (a, e) = top
+                    .term
+                    .ok_or_else(|| r.fail("a terminal, a name, or an opening bracket"))?;
                 top.choice.alternatives[a].elements[e]
                     .postfixes
                     .push(Postfix::Except(primary));
                 except = false;
+                (a, e)
             } else {
-                let index = top.current_sequence().elements.len();
                 let alternative = top.choice.alternatives.len() - 1;
-                top.current_sequence().elements.push(Term {
+                let sequence = top
+                    .choice
+                    .alternatives
+                    .last_mut()
+                    .ok_or_else(|| r.fail("a terminal, a name, or an opening bracket"))?;
+                let index = sequence.elements.len();
+                sequence.elements.push(Term {
                     base: primary,
                     postfixes: Vec::new(),
                 });
                 top.term = Some((alternative, index));
-            }
-            let (a, e) = top.term.expect("a term was just recorded");
+                (alternative, index)
+            };
             loop {
                 match r.kind() {
                     kind::QUESTION => {
@@ -246,8 +249,12 @@ fn definition(r: &mut Reader<'_>) -> Result<Choice, PelersError> {
             let k = r.kind();
             if k == top.close {
                 r.i += 1;
-                let closed = frames.pop().expect("a bracket frame is open");
-                let bracket = closed.bracket.expect("only a bracket frame can close");
+                let closed = frames
+                    .pop()
+                    .ok_or_else(|| r.fail("a terminal, a name, or an opening bracket"))?;
+                let bracket = closed
+                    .bracket
+                    .ok_or_else(|| r.fail("a terminal, a name, or an opening bracket"))?;
                 except = closed.except;
                 primary = Primary::Bracket(bracket, closed.choice);
                 continue;
@@ -268,7 +275,10 @@ fn definition(r: &mut Reader<'_>) -> Result<Choice, PelersError> {
                 && k != kind::REPEAT
             {
                 if depth == 1 {
-                    return Ok(frames.pop().expect("root").choice);
+                    return frames
+                        .pop()
+                        .map(|root| root.choice)
+                        .ok_or_else(|| r.fail("a terminal, a name, or an opening bracket"));
                 }
                 let expected = match top.close {
                     kind::GROUP_END => ")",

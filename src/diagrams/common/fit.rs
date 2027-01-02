@@ -8,6 +8,10 @@ use crate::util::chars::{is_js_space, trim, utf16_len};
 
 const JS_WS: &str = "\\t\\n\\x{b}\\x{c}\\r \\x{a0}\\x{1680}\\x{2000}-\\x{200a}\\x{2028}\\x{2029}\\x{202f}\\x{205f}\\x{3000}\\x{feff}";
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn unit_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
@@ -79,4 +83,14 @@ pub fn fit_label(raw: Option<&str>, size: f64, max: f64, base: u32) -> Label {
         out.push_str(unit);
     }
     plain_label(Some(&out), size, max, base)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        let _ = unit_re();
+    }
 }

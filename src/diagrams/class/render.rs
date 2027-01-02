@@ -1161,14 +1161,15 @@ fn draw(
                 " class=\"pelers-cardinality\"",
                 icons,
             )),
-            None => write!(
-                cards_out,
-                "<text class=\"pelers-cardinality\" x=\"{}\" y=\"{}\" text-anchor=\"middle\">{}</text>",
-                num(item.x + ox),
-                num(item.y + oy + tiny * 0.35),
-                esc(&item.text)
-            )
-            .expect("writing to a String cannot fail"),
+            None => {
+                let _ = write!(
+                    cards_out,
+                    "<text class=\"pelers-cardinality\" x=\"{}\" y=\"{}\" text-anchor=\"middle\">{}</text>",
+                    num(item.x + ox),
+                    num(item.y + oy + tiny * 0.35),
+                    esc(&item.text)
+                );
+            }
         }
     }
 

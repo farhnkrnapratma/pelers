@@ -545,23 +545,12 @@ impl Resolver<'_> {
                 type_,
                 icon: state.icon.clone().filter(|icon| !icon.is_empty()),
                 business: state.business.unwrap_or(false),
-                stereotype: None,
-                parent_id: None,
+                stereotype: state.stereotype.clone(),
+                parent_id: state.parent.as_ref().map(|parent| parent.id.clone()),
                 classes: state.classes.clone(),
                 styles,
             };
             self.model.actors.set(&state.id, actor);
-            let element = self
-                .model
-                .actors
-                .get_mut(&state.id)
-                .expect("actor just set");
-            if let Some(stereotype) = &state.stereotype {
-                element.stereotype = Some(stereotype.clone());
-            }
-            if let Some(parent) = &state.parent {
-                element.parent_id = Some(parent.id.clone());
-            }
         } else {
             self.model.actors.remove(&state.id);
             let styles = self
@@ -576,23 +565,12 @@ impl Resolver<'_> {
                 label_type: state.label.type_,
                 shape: state.shape.unwrap_or(UseCaseShape::Ellipse),
                 business: state.business.unwrap_or(false),
-                stereotype: None,
-                parent_id: None,
+                stereotype: state.stereotype.clone(),
+                parent_id: state.parent.as_ref().map(|parent| parent.id.clone()),
                 classes: state.classes.clone(),
                 styles,
             };
             self.model.use_cases.set(&state.id, element);
-            let element = self
-                .model
-                .use_cases
-                .get_mut(&state.id)
-                .expect("use case just set");
-            if let Some(stereotype) = &state.stereotype {
-                element.stereotype = Some(stereotype.clone());
-            }
-            if let Some(parent) = &state.parent {
-                element.parent_id = Some(parent.id.clone());
-            }
         }
     }
 
@@ -907,7 +885,11 @@ pub fn resolve_usecase(
         ids
     };
     for id in element_ids(&resolver) {
-        let state = resolver.elements.get(&id).cloned().expect("element exists");
+        let state = resolver
+            .elements
+            .get(&id)
+            .cloned()
+            .ok_or_else(|| missing(&id))?;
         resolver.publish(&state);
     }
     let mut boundary_ids: Vec<String> = resolver
@@ -921,7 +903,7 @@ pub fn resolve_usecase(
             .boundaries
             .get(id)
             .cloned()
-            .expect("boundary exists");
+            .ok_or_else(|| missing(id))?;
         resolver.model.system_boundaries.set(
             id,
             SystemBoundary {
@@ -1076,7 +1058,11 @@ pub fn resolve_usecase(
         } else if let Some(use_case) = declared_use_cases.get(&id) {
             resolver.model.use_cases.set(&id, use_case.clone());
         } else {
-            let state = resolver.elements.get(&id).cloned().expect("element exists");
+            let state = resolver
+                .elements
+                .get(&id)
+                .cloned()
+                .ok_or_else(|| missing(&id))?;
             resolver.publish(&state);
         }
     }
@@ -1099,7 +1085,7 @@ pub fn resolve_usecase(
                 .elements
                 .get(&draft.target)
                 .cloned()
-                .expect("element exists");
+                .ok_or_else(|| missing(&draft.target))?;
             resolver.element_metadata(&mut state, &draft.properties, true)?;
             resolver.elements.set(&draft.target, state);
         } else if kind == SymbolKind::Edge {
@@ -1161,7 +1147,11 @@ pub fn resolve_usecase(
     }
 
     for id in element_ids(&resolver) {
-        let state = resolver.elements.get(&id).cloned().expect("element exists");
+        let state = resolver
+            .elements
+            .get(&id)
+            .cloned()
+            .ok_or_else(|| missing(&id))?;
         if state.kind == SymbolKind::Actor {
             if let Some(actor_type) = state.actor_type
                 && state.has_icon()
@@ -1219,7 +1209,7 @@ pub fn resolve_usecase(
             .boundaries
             .get(&id)
             .cloned()
-            .expect("boundary exists");
+            .ok_or_else(|| missing(&id))?;
         if let Some(boundary) = resolver.model.system_boundaries.get_mut(&id) {
             boundary.type_ = state.type_.unwrap_or(BoundaryType::Rect);
             boundary.members = state.members.clone();
@@ -1301,4 +1291,13 @@ fn boundary_ids_all(resolver: &Resolver) -> Vec<String> {
         .collect();
     ids.sort_by_key(|id| resolver.order_of(id));
     ids
+}
+
+fn missing(id: &str) -> PelersError {
+    let mut error = PelersError::new(
+        format!("Element {id} is missing."),
+        PelersErrorCode::Semantic,
+    );
+    error.diagram_type = Some("usecase".to_owned());
+    error
 }

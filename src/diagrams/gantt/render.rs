@@ -27,6 +27,10 @@ const MIN_PLOT: f64 = 240.0;
 const LABEL_GAP: f64 = 8.0;
 const WS: &str = "\\t\\n\\x0b\\x0c\\r \\x{a0}\\x{1680}\\x{2000}-\\x{200a}\\x{2028}\\x{2029}\\x{202f}\\x{205f}\\x{3000}\\x{feff}";
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn break_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(&format!(r"(?i)<br[{WS}]*/?>")).expect("pattern"))
@@ -859,4 +863,14 @@ fn flush_excluded(
     }
     *from = None;
     *to = None;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        let _ = break_re();
+    }
 }

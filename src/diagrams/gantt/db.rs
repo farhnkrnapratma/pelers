@@ -78,11 +78,19 @@ impl Default for GanttDb {
     }
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn duration_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"^([0-9]+(?:\.[0-9]+)?)(M|d|h|m|s|w|y|ms)$").expect("pattern"))
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn tag_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
@@ -93,26 +101,46 @@ fn tag_re() -> &'static Regex {
     })
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn after_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"^after[ \t\n\r\x0b\x0c\x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}\x{2029}\x{202f}\x{205f}\x{3000}\x{feff}]+([0-9A-Za-z_ -]+)").expect("pattern"))
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn until_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"^until[ \t\n\r\x0b\x0c\x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}\x{2029}\x{202f}\x{205f}\x{3000}\x{feff}]+([0-9A-Za-z_ -]+)").expect("pattern"))
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn numeric_format_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"^[YMDHhmsSZXx\-/.:, T]*$").expect("pattern"))
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn digits_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"^[0-9]+$").expect("pattern"))
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn token_split_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(&format!(r"[{WS},]+")).expect("pattern"))
@@ -597,11 +625,11 @@ impl GanttDb {
         }
         let start = self.tasks[at]
             .start_time
-            .expect("a scheduled task has a start");
+            .ok_or_else(|| semantic(format!("Task {at} has no start time.")))?;
         let mut cursor = add_days(&start, 1.0);
         let mut end_time = self.tasks[at]
             .end_time
-            .expect("a scheduled task has an end");
+            .ok_or_else(|| semantic(format!("Task {at} has no end time.")))?;
         let max_end_time = add_days(&end_time, 10000.0).time();
         let mut invalid = false;
         let mut render_end_time: Option<f64> = None;
@@ -627,5 +655,21 @@ impl GanttDb {
         self.tasks[at].end_time = Some(end_time);
         self.tasks[at].render_end_time = render_end_time.map(JsDate::from_ms);
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        let _ = duration_re();
+        let _ = tag_re();
+        let _ = after_re();
+        let _ = until_re();
+        let _ = numeric_format_re();
+        let _ = digits_re();
+        let _ = token_split_re();
     }
 }

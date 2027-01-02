@@ -144,12 +144,14 @@ fn definition(r: &mut Reader<'_>) -> Result<Choice, PelersError> {
                 _ => None,
             };
             let depth = frames.len();
-            let top = frames.last_mut().expect("the root frame is never popped");
+            let top = frames
+                .last_mut()
+                .ok_or_else(|| r.fail("a literal, a name, a dot, or an opening parenthesis"))?;
             let sequence = top
                 .choice
                 .alternatives
                 .last_mut()
-                .expect("a frame always holds one sequence");
+                .ok_or_else(|| r.fail("a literal, a name, a dot, or an opening parenthesis"))?;
             sequence.elements.push(Prefix {
                 operator: operator.clone(),
                 suffix: Suffix {
@@ -160,7 +162,9 @@ fn definition(r: &mut Reader<'_>) -> Result<Choice, PelersError> {
             let k = r.kind();
             if k == kind::GROUP_END && depth > 1 {
                 r.i += 1;
-                let closed = frames.pop().expect("a group frame is open");
+                let closed = frames
+                    .pop()
+                    .ok_or_else(|| r.fail("a literal, a name, a dot, or an opening parenthesis"))?;
                 primary = Primary::Group(closed.choice);
                 operator = closed.operator;
                 continue;
@@ -176,7 +180,9 @@ fn definition(r: &mut Reader<'_>) -> Result<Choice, PelersError> {
                 && k != kind::GROUP
             {
                 if depth == 1 {
-                    return Ok(frames.pop().expect("root").choice);
+                    return frames.pop().map(|root| root.choice).ok_or_else(|| {
+                        r.fail("a literal, a name, a dot, or an opening parenthesis")
+                    });
                 }
                 return Err(r.fail("token of type ')'"));
             }

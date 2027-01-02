@@ -191,6 +191,10 @@ fn iso_week(date: &JsDate) -> i64 {
     (whole + 1.0) as i64
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn advanced_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
@@ -198,6 +202,10 @@ fn advanced_re() -> &'static Regex {
     })
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn format_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
@@ -481,6 +489,10 @@ enum Step {
     Token(Reader, &'static Regex),
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn token_re(pattern: &str) -> &'static Regex {
     thread_local! {
         static CACHE: RefCell<FastMap<String, &'static Regex>> = RefCell::new(FastMap::default());
@@ -692,4 +704,24 @@ pub fn parse_strict(input: &str, template: &str, now: &JsDate) -> Option<JsDate>
 #[allow(dead_code)]
 fn ws_class() -> &'static str {
     WS
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        let _ = advanced_re();
+        format_re();
+        let _ = tokens_of("YYYY-MM-DD");
+        for token in [
+            "A", "a", "Q", "S", "SS", "SSS", "s", "m", "H", "D", "DD", "Do", "w", "ww", "M", "MM",
+            "MMM", "MMMM", "Y", "YY", "YYYY", "Z",
+        ] {
+            assert!(reader_for(token).is_some());
+        }
+        let _ = token_re(r"[0-9]+");
+        let _ = token_re(r"\[[^\]]+\]");
+    }
 }

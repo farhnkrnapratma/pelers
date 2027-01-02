@@ -47,8 +47,8 @@ pub fn esc(text: &str) -> Cow<'_, str> {
         return Cow::Borrowed(text);
     }
     Cow::Owned(
-        String::from_utf8(crate::kernel::style::escape_attribute(text.as_bytes()))
-            .expect("the escape drops whole characters only"),
+        String::from_utf8_lossy(&crate::kernel::style::escape_attribute(text.as_bytes()))
+            .into_owned(),
     )
 }
 
@@ -77,7 +77,7 @@ impl std::ops::Deref for Num {
     type Target = str;
 
     fn deref(&self) -> &str {
-        std::str::from_utf8(&self.bytes[self.start..]).expect("ascii number")
+        std::str::from_utf8(&self.bytes[self.start..]).unwrap_or_default()
     }
 }
 
@@ -274,8 +274,9 @@ pub fn push_label_with(
                     let look = math.get_or_insert_with(|| math_look(given));
                     match &look.halo {
                         None => extra.push_str(&math_svg(markup, &box_, label.size, &look.attrs)),
-                        Some(halo) => write!(extra, "<rect {box_} rx=\"2\" fill=\"{halo}\"/>")
-                            .expect("writing to a String cannot fail"),
+                        Some(halo) => {
+                            let _ = write!(extra, "<rect {box_} rx=\"2\" fill=\"{halo}\"/>");
+                        }
                     }
                 } else if let Some(icon) = &span.icon {
                     let side = label.size * 1.1;

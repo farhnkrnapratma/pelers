@@ -357,17 +357,13 @@ struct Placer {
 impl Placer {
     fn line(&mut self, x1: f64, y: f64, x2: f64) {
         if x2 > x1 {
-            write!(self.track, "M{},{}H{}", num(x1), num(y), num(x2))
-                .expect("writing to a String cannot fail");
+            let _ = write!(self.track, "M{},{}H{}", num(x1), num(y), num(x2));
         }
     }
 
     fn place(&mut self, root: &BoxN, left: f64, baseline: f64) {
-        let mut boxes: Vec<BoxN> = vec![root.clone()];
-        let mut at: Vec<f64> = vec![left, baseline];
-        while let Some(box_n) = boxes.pop() {
-            let y = at.pop().expect("a y is pushed with every box");
-            let x = at.pop().expect("an x is pushed with every box");
+        let mut boxes: Vec<(BoxN, f64, f64)> = vec![(root.clone(), left, baseline)];
+        while let Some((box_n, x, y)) = boxes.pop() {
             let right = x + box_n.width;
             let arc = self.arc;
             let gap = self.m.gap;
@@ -377,9 +373,7 @@ impl Placer {
                     let mut kx = right;
                     for i in (0..kids.len()).rev() {
                         kx -= kids[i].width;
-                        boxes.push(kids[i].clone());
-                        at.push(kx);
-                        at.push(y);
+                        boxes.push((kids[i].clone(), kx, y));
                         if i > 0 {
                             self.line(kx - gap, y, kx);
                         }
@@ -395,9 +389,7 @@ impl Placer {
                     for i in 0..kids.len() {
                         let kid = &kids[i];
                         let ky = y + offset;
-                        boxes.push(kid.clone());
-                        at.push(ky);
-                        at.push(start);
+                        boxes.push((kid.clone(), start, ky));
                         if i + 1 < kids.len() {
                             let next = &kids[i + 1];
                             let next_offset =
@@ -438,7 +430,6 @@ impl Placer {
                         }
                     }
                     reverse(&mut boxes[from..], 0);
-                    reverse(&mut at, 2 * from);
                 }
                 Kind::Choice => {
                     let kids = box_n.kids.clone();
@@ -494,12 +485,9 @@ impl Placer {
                             );
                             self.track.push_str(&piece);
                         }
-                        boxes.push(kid.clone());
-                        at.push(ky);
-                        at.push(kx);
+                        boxes.push((kid.clone(), kx, ky));
                     }
                     reverse(&mut boxes[from..], 0);
-                    reverse(&mut at, 2 * from);
                 }
                 Kind::Bypass => {
                     let kid = box_n.kids[0].clone();
@@ -519,9 +507,7 @@ impl Placer {
                         num(y - arc),
                         self.turn_south_east
                     );
-                    boxes.push(kid);
-                    at.push(kx);
-                    at.push(y);
+                    boxes.push((kid, kx, y));
                 }
                 Kind::Loop => {
                     let kid = box_n.kids[0].clone();
@@ -562,9 +548,7 @@ impl Placer {
                             esc(&box_n.text)
                         );
                     }
-                    boxes.push(kid);
-                    at.push(kx);
-                    at.push(y);
+                    boxes.push((kid, kx, y));
                 }
                 _ => {
                     let text = &box_n.text;
@@ -587,14 +571,24 @@ impl Placer {
                         num(y + self.text_shift)
                     );
                     match box_n.kind {
-                        Kind::Terminal => write!(self.nodes, "<g class=\"pelers-node pelers-terminal\">{shape} rx=\"{}\" fill=\"var(--_s)\" stroke=\"var(--_b)\"{}/>{label} font-family=\"{FONT_MONO}\">{}</text></g>",
-                            num(self.box_top),
-                            self.stroke,
-                            esc(text)).expect("writing to a String cannot fail"),
-                        Kind::NonTerminal => write!(self.nodes, "<g class=\"pelers-node pelers-nonterminal\" data-id=\"{}\">{shape} fill=\"var(--_bg)\" stroke=\"var(--_b)\"{}{ROUNDED}/>{label}>{}</text></g>",
-                            esc_text(&box_n.id),
-                            self.stroke,
-                            esc(text)).expect("writing to a String cannot fail"),
+                        Kind::Terminal => {
+                            let _ = write!(
+                                self.nodes,
+                                "<g class=\"pelers-node pelers-terminal\">{shape} rx=\"{}\" fill=\"var(--_s)\" stroke=\"var(--_b)\"{}/>{label} font-family=\"{FONT_MONO}\">{}</text></g>",
+                                num(self.box_top),
+                                self.stroke,
+                                esc(text)
+                            );
+                        }
+                        Kind::NonTerminal => {
+                            let _ = write!(
+                                self.nodes,
+                                "<g class=\"pelers-node pelers-nonterminal\" data-id=\"{}\">{shape} fill=\"var(--_bg)\" stroke=\"var(--_b)\"{}{ROUNDED}/>{label}>{}</text></g>",
+                                esc_text(&box_n.id),
+                                self.stroke,
+                                esc(text)
+                            );
+                        }
                         _ => {
                             let inner: String = text
                                 .chars()

@@ -101,19 +101,19 @@ enum Pending {
     Open(Open),
 }
 
-fn finish(opened: Open) -> Expr {
-    match opened {
+fn finish(opened: Open) -> Option<Expr> {
+    Some(match opened {
         Open::Sequence(items) => Expr::Sequence(items),
         Open::Choice(items) => Expr::Choice(items),
         Open::Wrapper(wrap, element) => {
-            let element = element.expect("a wrapper always holds its element");
+            let element = element?;
             match wrap {
                 Wrap::Optional => Expr::Optional(element),
                 Wrap::OneOrMore => Expr::OneOrMore(element),
                 Wrap::ZeroOrMore => Expr::ZeroOrMore(element),
             }
         }
-    }
+    })
 }
 
 fn expression(r: &mut Reader<'_>) -> Result<Expr, PelersError> {
@@ -155,8 +155,10 @@ fn expression(r: &mut Reader<'_>) -> Result<Expr, PelersError> {
                 }
             }
             r.expect(kind::CLOSE)?;
-            let closed = open.pop().expect("a parent exists");
-            value = finish(closed);
+            value = open
+                .pop()
+                .and_then(finish)
+                .ok_or_else(|| r.fail("an expression"))?;
         }
     }
 }

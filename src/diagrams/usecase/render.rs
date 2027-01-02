@@ -77,7 +77,7 @@ fn literal(text: &str) -> String {
     for c in text.chars() {
         match c {
             '&' | '<' | '>' | '\\' => {
-                write!(out, "&#{};", c as u32).expect("writing to a String cannot fail")
+                let _ = write!(out, "&#{};", c as u32);
             }
             other => out.push(other),
         }

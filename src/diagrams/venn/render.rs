@@ -44,7 +44,7 @@ fn json_string(text: &str) -> String {
             '\r' => out.push_str("\\r"),
             '\t' => out.push_str("\\t"),
             c if (c as u32) < 0x20 => {
-                write!(out, "\\u{:04x}", c as u32).expect("writing to a String cannot fail")
+                let _ = write!(out, "\\u{:04x}", c as u32);
             }
             c => out.push(c),
         }
@@ -144,12 +144,13 @@ pub fn render_venn(model: &VennDb, _config: &Config, options: &RenderOptions) ->
     for (key, at) in &stated {
         let subset = &model.subsets[*at];
         let sets = dedup(&subset.sets);
-        let inside: Vec<usize> = sets
+        let Some(inside) = sets
             .iter()
-            .map(|id| {
-                index(id).expect("layout_circles makes a circle for every set a subset names")
-            })
-            .collect();
+            .map(|id| index(id))
+            .collect::<Option<Vec<usize>>>()
+        else {
+            continue;
+        };
         let mut smallest = inside[0];
         for &i in &inside {
             if circles[i].r < circles[smallest].r {

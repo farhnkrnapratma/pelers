@@ -1,3 +1,4 @@
+use std::borrow::Borrow;
 use std::cell::RefCell;
 use std::mem::ManuallyDrop;
 use std::rc::Rc;
@@ -308,13 +309,12 @@ fn offsets_hook() -> Option<Hook<OffsetFn>> {
 
 type Outcome<T> = Either<T, NativeError>;
 
-fn outcome(
-    rendered: Core<crate::RenderResult>,
-    model: Option<&ParsedDiagram>,
+fn outcome<M: Borrow<ParsedDiagram>>(
+    rendered: Core<(crate::RenderResult, M)>,
 ) -> Outcome<NativeResult> {
     match rendered {
-        Ok(rendered) => {
-            let model = model.expect("a rendered diagram has a model");
+        Ok((rendered, model)) => {
+            let model = model.borrow();
             Either::A(NativeResult {
                 svg: rendered.svg,
                 width: rendered.width,
@@ -347,9 +347,10 @@ fn number(value: f64) -> String {
     }
 }
 
-fn rendered(result: Core<crate::RenderResult>, model: Option<&ParsedDiagram>) -> Rendered {
-    match (result, model) {
-        (Ok(result), Some(model)) if result.title.is_none() && result.links.is_empty() => {
+fn rendered<M: Borrow<ParsedDiagram>>(result: Core<(crate::RenderResult, M)>) -> Rendered {
+    match result {
+        Ok((result, model)) if result.title.is_none() && result.links.is_empty() => {
+            let model = model.borrow();
             let head = format!(
                 "{} {} {} {}\n",
                 number(result.width),
@@ -366,7 +367,7 @@ fn rendered(result: Core<crate::RenderResult>, model: Option<&ParsedDiagram>) ->
                 Either3::B(text.into_bytes().into())
             }
         }
-        (result, model) => Either3::C(outcome(result, model)),
+        result => Either3::C(outcome(result)),
     }
 }
 
@@ -416,16 +417,13 @@ pub fn render_source(
         },
         &failed,
     )?;
-    let mut model = None;
     let result = with_offsets(offsets_hook(), || {
         catching_panics(|| {
             let parsed = parse_with(&source, &parse)?;
-            let rendered = render_with(&parsed, &options);
-            model = Some(parsed);
-            rendered
+            render_with(&parsed, &options).map(|rendered| (rendered, parsed))
         })
     });
-    finish(&failed, rendered(result, model.as_ref()))
+    finish(&failed, rendered(result))
 }
 
 #[napi(js_name = "renderParsed")]
@@ -451,9 +449,11 @@ pub fn render_parsed(
         &failed,
     )?;
     let result = with_offsets(offsets_hook(), || {
-        catching_panics(|| render_with(&model.inner, &options))
+        catching_panics(|| {
+            render_with(&model.inner, &options).map(|rendered| (rendered, &model.inner))
+        })
     });
-    finish(&failed, rendered(result, Some(&model.inner)))
+    finish(&failed, rendered(result))
 }
 
 #[napi(js_name = "detectType")]

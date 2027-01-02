@@ -60,10 +60,18 @@ struct Res {
     br: Regex,
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn anchored(pattern: &str) -> Regex {
     Regex::new(&format!("^(?:{pattern})")).expect("flowchart lexer pattern")
 }
 
+#[expect(
+    clippy::expect_used,
+    reason = "constant pattern, compiled by the patterns_compile test"
+)]
 fn res() -> &'static Res {
     static RES: OnceLock<Res> = OnceLock::new();
     RES.get_or_init(|| Res {
@@ -1149,4 +1157,14 @@ pub fn tokenize(src: &str) -> Tokens {
     lx.at_next = lx.index_of("@", 0);
     lx.lex();
     lx.out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn patterns_compile() {
+        let _ = res();
+    }
 }

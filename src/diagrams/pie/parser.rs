@@ -122,7 +122,7 @@ pub fn parse_pie(src: &str) -> Result<PieAst, PelersError> {
                 let value = r
                     .expect(NUMBER)?
                     .parse::<f64>()
-                    .expect("a NUMBER_PIE token is a decimal number");
+                    .map_err(|_| r.fail("a number"))?;
                 ast.sections.push((label, value));
                 end_of_line(&mut r)?;
             }

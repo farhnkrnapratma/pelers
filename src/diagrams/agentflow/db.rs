@@ -111,7 +111,7 @@ fn json_text(value: &Value) -> String {
                     '\r' => out.push_str("\\r"),
                     '\t' => out.push_str("\\t"),
                     c if (c as u32) < 0x20 => {
-                        write!(out, "\\u{:04x}", c as u32).expect("writing to a String cannot fail")
+                        let _ = write!(out, "\\u{:04x}", c as u32);
                     }
                     c => out.push(c),
                 }
@@ -472,7 +472,7 @@ impl AgentflowDb {
         if self.connectors.contains(id)
             && let Some(value) = &truthy_doc
         {
-            let node = self.nodes.get_mut(id).expect("connector node");
+            let node = self.nodes.get_mut(id).ok_or_else(|| missing_node(id))?;
             node.metadata = Some(merge(node.metadata.take(), value));
             return Ok(());
         }
@@ -504,25 +504,19 @@ impl AgentflowDb {
             return Ok(());
         }
 
-        if self.nodes.get(id).is_none() {
-            self.nodes.set(
-                id,
-                AgentNode {
-                    id: id.to_owned(),
-                    text: None,
-                    label_type: LabelType::Text,
-                    shape: None,
-                    styles: Vec::new(),
-                    classes: Vec::new(),
-                    dir: None,
-                    link: None,
-                    link_target: None,
-                    metadata: None,
-                    is_connector: false,
-                },
-            );
-        }
-        let vertex = self.nodes.get_mut(id).expect("vertex node");
+        let vertex = self.nodes.get_or_insert_with(id, || AgentNode {
+            id: id.to_owned(),
+            text: None,
+            label_type: LabelType::Text,
+            shape: None,
+            styles: Vec::new(),
+            classes: Vec::new(),
+            dir: None,
+            link: None,
+            link_target: None,
+            metadata: None,
+            is_connector: false,
+        });
         if let Some(text) = &text {
             vertex.label_type = text.kind;
             vertex.text = Some(unquote(trim(&text.text)));
@@ -573,11 +567,11 @@ impl AgentflowDb {
             if !is_valid_shape(shape_name) {
                 return Err(self.shape_error(format!("No such shape: {shape_name}."), metadata_loc));
             }
-            let vertex = self.nodes.get_mut(id).expect("vertex node");
+            let vertex = self.nodes.get_mut(id).ok_or_else(|| missing_node(id))?;
             vertex.shape = Some(shape_name.clone());
         }
         if let Some(label) = fields.get("label").filter(|v| v.is_truthy()).cloned() {
-            let vertex = self.nodes.get_mut(id).expect("vertex node");
+            let vertex = self.nodes.get_mut(id).ok_or_else(|| missing_node(id))?;
             vertex.text = Some(label.to_js_string());
             vertex.label_type = label_type_of(fields.get("labelType"));
         }
@@ -739,17 +733,11 @@ impl AgentflowDb {
         let joined = joined.replace(',', ";").replace("\u{a7}\u{a7}\u{a7}", ",");
         let style: Vec<&str> = joined.split(';').collect();
         for id in ids.split(',') {
-            if !self.classes.contains(id) {
-                self.classes.set(
-                    id,
-                    AgentClassDef {
-                        id: id.to_owned(),
-                        styles: Vec::new(),
-                        text_styles: Vec::new(),
-                    },
-                );
-            }
-            let class = self.classes.get_mut(id).expect("class");
+            let class = self.classes.get_or_insert_with(id, || AgentClassDef {
+                id: id.to_owned(),
+                styles: Vec::new(),
+                text_styles: Vec::new(),
+            });
             for s in &style {
                 if s.contains("color") {
                     class.text_styles.push(s.replacen("fill", "bgFill", 1));
@@ -1282,4 +1270,10 @@ pub fn is_tool_definition(vertex: &AgentNode) -> bool {
         .shape
         .as_deref()
         .is_some_and(|shape| TOOL_SHAPES.contains(&shape))
+}
+
+fn missing_node(id: &str) -> PelersError {
+    let mut error = PelersError::new(format!("Node {id} is missing."), PelersErrorCode::Semantic);
+    error.diagram_type = Some("agentflow".to_owned());
+    error
 }

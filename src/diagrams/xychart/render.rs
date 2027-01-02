@@ -233,7 +233,11 @@ pub fn render_xychart(
         XAxis::Linear { min, max, .. } => (finite(Some(*min)), finite(Some(*max))),
         XAxis::Band { .. } => (None, None),
     };
-    let ranged = matches!((x0, x1), (Some(a), Some(b)) if a != b);
+    let range = match (x0, x1) {
+        (Some(a), Some(b)) if a != b => Some((a, b)),
+        _ => None,
+    };
+    let ranged = range.is_some();
     let place = |i: usize, n: usize| -> f64 {
         if is_band {
             (i as f64 + 0.5) * slot
@@ -319,10 +323,13 @@ pub fn render_xychart(
 
     let category_marks = |length: f64| -> Vec<Mark> {
         let mut marks = Vec::new();
-        match x {
-            XAxis::Band {
-                categories: all, ..
-            } => {
+        match (x, range) {
+            (
+                XAxis::Band {
+                    categories: all, ..
+                },
+                _,
+            ) => {
                 let need = if categories.is_empty() {
                     8.0
                 } else if horizontal {
@@ -343,11 +350,7 @@ pub fn render_xychart(
                     i += every;
                 }
             }
-            XAxis::Linear { .. } if ranged => {
-                let (a, b) = (
-                    x0.expect("ranged means both bounds are set"),
-                    x1.expect("ranged means both bounds are set"),
-                );
+            (XAxis::Linear { .. }, Some((a, b))) => {
                 let step = tick_step(
                     (b - a).abs(),
                     js_max(
@@ -365,7 +368,7 @@ pub fn render_xychart(
                     });
                 }
             }
-            XAxis::Linear { .. } => {
+            (XAxis::Linear { .. }, None) => {
                 if let Some(a) = x0 {
                     marks.push(Mark {
                         at: 0.5,
