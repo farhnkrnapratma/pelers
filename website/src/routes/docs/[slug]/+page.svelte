@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 -->
 
 <script lang="ts">
-    import DocsLayout from '@farhnkrnapratma/docs-ui/layout/DocsLayout.svelte';
+    import DocsLayout from '@docvelte/docvelte/ui/layout/DocsLayout.svelte';
     import Article from '#lib/Article.svelte';
     import { docsNav } from '#lib/pages.ts';
     import { pageTitle, siteUrl } from '#lib/site.ts';

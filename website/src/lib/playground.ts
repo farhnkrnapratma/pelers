@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-import { isSafeSvg } from '@mdrs/dom/svgSafety.ts';
+import { isSafeSvg } from '@docvelte/docvelte/dom/svgSafety.ts';
 
 export interface RenderOptions {
     fontSize: number;

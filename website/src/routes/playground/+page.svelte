@@ -5,14 +5,14 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 -->
 
 <script lang="ts">
-    import Checkbox from '@farhnkrnapratma/docs-ui/components/Checkbox.svelte';
-    import Dropdown from '@farhnkrnapratma/docs-ui/components/Dropdown.svelte';
-    import IconButton from '@farhnkrnapratma/docs-ui/components/IconButton.svelte';
-    import Input from '@farhnkrnapratma/docs-ui/components/Input.svelte';
-    import PlaygroundShell from '@farhnkrnapratma/docs-ui/layout/PlaygroundShell.svelte';
+    import Checkbox from '@docvelte/docvelte/ui/components/Checkbox.svelte';
+    import Dropdown from '@docvelte/docvelte/ui/components/Dropdown.svelte';
+    import IconButton from '@docvelte/docvelte/ui/components/IconButton.svelte';
+    import Input from '@docvelte/docvelte/ui/components/Input.svelte';
+    import PlaygroundShell from '@docvelte/docvelte/ui/layout/PlaygroundShell.svelte';
     import { Copy, Download, Link } from '@lucide/svelte';
     import { replaceState } from '$app/navigation';
-    import CodeEditor from '@mdrs/editor/CodeEditor.svelte';
+    import CodeEditor from '@docvelte/editor/CodeEditor.svelte';
     import { onMount } from 'svelte';
     import Brand from '#lib/Brand.svelte';
     import { encodeSource, type Failure, type Rendered, runRender, sharedSource } from '#lib/playground.ts';
@@ -43,7 +43,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
         } catch {
             notice = 'The shared link could not be read.';
         }
-        import('@farhnkrnapratma/pelers/lazy')
+        import('@pelers/pelers/lazy')
             .then(async lib => {
                 await lib.load();
                 engine = lib as unknown as Engine;
