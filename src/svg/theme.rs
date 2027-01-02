@@ -238,7 +238,8 @@ pub fn resolve_style(declarations: &[String]) -> ResolvedStyle {
 }
 
 pub fn class_names(raw: &str) -> String {
-    String::from_utf8_lossy(&style::class_list(raw.as_bytes())).into_owned()
+    String::from_utf8(style::class_list(raw.as_bytes()))
+        .unwrap_or_else(|error| String::from_utf8_lossy(error.as_bytes()).into_owned())
 }
 
 pub fn sets_fill(shape: &str) -> bool {

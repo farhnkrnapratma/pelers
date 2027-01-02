@@ -47,8 +47,8 @@ pub fn esc(text: &str) -> Cow<'_, str> {
         return Cow::Borrowed(text);
     }
     Cow::Owned(
-        String::from_utf8_lossy(&crate::kernel::style::escape_attribute(text.as_bytes()))
-            .into_owned(),
+        String::from_utf8(crate::kernel::style::escape_attribute(text.as_bytes()))
+            .unwrap_or_else(|error| String::from_utf8_lossy(error.as_bytes()).into_owned()),
     )
 }
 
