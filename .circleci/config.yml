@@ -350,7 +350,7 @@ jobs:
                 -H "Accept: application/vnd.github+json" \
                 -H "X-GitHub-Api-Version: 2022-11-28" \
                 --data @- \
-                "https://api.github.com/repos/$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME/releases" > /dev/null
+                "https://api.github.com/repos/farhnkrnapratma/pelers/releases" > /dev/null
 
   publish:
     executor: rust

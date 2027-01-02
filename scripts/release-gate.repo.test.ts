@@ -9,6 +9,9 @@ import { join } from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test";
 import { main } from "./release-gate.ts";
 
+// The gate falls back to $CIRCLE_TAG when no tag is given; a tag pipeline sets it, so clear it for these tests.
+delete process.env.CIRCLE_TAG;
+
 const saved = {
   cwd: process.cwd(),
   GNUPGHOME: process.env.GNUPGHOME,
