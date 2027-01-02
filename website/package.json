@@ -23,10 +23,10 @@
         "test:e2e": "playwright test"
     },
     "dependencies": {
-        "@docvelte/docvelte": "^0.1.0-alpha.20270102.1",
-        "@docvelte/editor": "^0.1.0-alpha.20270102.1",
+        "@docvelte/docvelte": "^0.1.0-alpha.20270103.1",
+        "@docvelte/editor": "^0.1.0-alpha.20270103.1",
         "@lucide/svelte": "^1.94.0",
-        "@mdrs/mdrs": "^0.1.0-alpha.20270102.1",
+        "@mdrs/mdrs": "^0.1.0-alpha.20270103.1",
         "@pelers/pelers": "^0.1.0-alpha.20270102.1"
     },
     "devDependencies": {
