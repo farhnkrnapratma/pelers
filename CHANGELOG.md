@@ -4,6 +4,8 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.1.0-alpha.20270102.2] - 2027-01-02
+
 ### Added
 
 - `util::ordered::OrderedMap::get_or_insert_with`, which returns the value for a key and inserts one first when the key is missing.
@@ -30,5 +32,6 @@ The first release of pelers: a Mermaid renderer that turns diagram source into t
 - Protection for untrusted input: link and image URLs are checked against allow-lists, styles are filtered, and input size, output size and edge count are capped. Errors carry a code, line and column.
 - Documentation: installation, a quick start, guides for rendering, browsers, theming, Rust and untrusted input, a reference for the JavaScript and Rust APIs, options, errors, limits, the command line and every diagram type, and notes on Mermaid compatibility and performance.
 
-[Unreleased]: https://github.com/farhnkrnapratma/pelers/compare/v0.1.0-alpha.20270102.1...develop
+[Unreleased]: https://github.com/farhnkrnapratma/pelers/compare/v0.1.0-alpha.20270102.2...develop
+[0.1.0-alpha.20270102.2]: https://github.com/farhnkrnapratma/pelers/compare/v0.1.0-alpha.20270102.1...v0.1.0-alpha.20270102.2
 [0.1.0-alpha.20270102.1]: https://github.com/farhnkrnapratma/pelers/releases/tag/v0.1.0-alpha.20270102.1
