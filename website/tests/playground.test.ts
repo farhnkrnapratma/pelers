@@ -49,7 +49,7 @@ describe('runRender', () => {
             options,
             clock()
         );
-        expect(outcome).toEqual({ ok: true, svg, summary: 'flowchart · 100 × 40 · 2,500 µs' });
+        expect(outcome).toEqual({ ok: true, svg, summary: 'flowchart · 100 × 40 · 2.5 ms' });
     });
 
     test('refuses SVG that fails the safety check', () => {

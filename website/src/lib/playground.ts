@@ -69,7 +69,7 @@ export function runRender(
         return {
             ok: true,
             svg: result.svg,
-            summary: `${result.type} · ${Math.round(result.width)} × ${Math.round(result.height)} · ${Math.round(elapsed * 1000).toLocaleString('en-US')} µs`
+            summary: `${result.type} · ${Math.round(result.width)} × ${Math.round(result.height)} · ${elapsed.toFixed(1)} ms`
         };
     } catch (error) {
         const { message, line, column, snippet } = error as Failure;
