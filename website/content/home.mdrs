@@ -46,10 +46,33 @@ flowchart TD
 
 ## Install
 
+:::snippets key="pm"
+::tab label="bun"
 ```sh
-npm install @pelers/pelers   # JavaScript / TypeScript (or: bun add, pnpm add)
-cargo add pelers                      # Rust
+bun add @pelers/pelers
 ```
+::
+::tab label="npm"
+```sh
+npm install @pelers/pelers
+```
+::
+::tab label="pnpm"
+```sh
+pnpm add @pelers/pelers
+```
+::
+::tab label="yarn"
+```sh
+yarn add @pelers/pelers
+```
+::
+::tab label="Cargo"
+```sh
+cargo add pelers
+```
+::
+:::
 
 ## Status
 
