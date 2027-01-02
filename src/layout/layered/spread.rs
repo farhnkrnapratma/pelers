@@ -472,8 +472,10 @@ pub(crate) fn settle(
                                     > sum[sum.len() - 1] / count[count.len() - 1])
                         {
                             together = false;
-                            let top = sum.pop().unwrap();
-                            let pooled = count.pop().unwrap();
+                            let top = sum
+                                .pop()
+                                .expect("the loop runs only while sum has two entries");
+                            let pooled = count.pop().expect("count grows in step with sum");
                             let last = sum.len() - 1;
                             sum[last] += top;
                             let last = count.len() - 1;

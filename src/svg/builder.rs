@@ -274,9 +274,8 @@ pub fn push_label_with(
                     let look = math.get_or_insert_with(|| math_look(given));
                     match &look.halo {
                         None => extra.push_str(&math_svg(markup, &box_, label.size, &look.attrs)),
-                        Some(halo) => {
-                            write!(extra, "<rect {box_} rx=\"2\" fill=\"{halo}\"/>").unwrap()
-                        }
+                        Some(halo) => write!(extra, "<rect {box_} rx=\"2\" fill=\"{halo}\"/>")
+                            .expect("writing to a String cannot fail"),
                     }
                 } else if let Some(icon) = &span.icon {
                     let side = label.size * 1.1;

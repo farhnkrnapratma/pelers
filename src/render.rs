@@ -272,14 +272,14 @@ pub fn render_flowchart(model: &FlowchartModel) -> Rendered {
         let cx = x + NODE_WIDTH / 2;
         let cy = y + NODE_HEIGHT / 2;
         match node.shape {
-            Shape::Rectangle => write!(svg, r#"<rect x="{x}" y="{y}" width="{NODE_WIDTH}" height="{NODE_HEIGHT}" fill="white" stroke="black"{shape_style}/>"#).unwrap(),
-            Shape::Rounded => write!(svg, r#"<rect x="{x}" y="{y}" width="{NODE_WIDTH}" height="{NODE_HEIGHT}" rx="24" fill="white" stroke="black"{shape_style}/>"#).unwrap(),
+            Shape::Rectangle => write!(svg, r#"<rect x="{x}" y="{y}" width="{NODE_WIDTH}" height="{NODE_HEIGHT}" fill="white" stroke="black"{shape_style}/>"#).expect("writing to a String cannot fail"),
+            Shape::Rounded => write!(svg, r#"<rect x="{x}" y="{y}" width="{NODE_WIDTH}" height="{NODE_HEIGHT}" rx="24" fill="white" stroke="black"{shape_style}/>"#).expect("writing to a String cannot fail"),
             Shape::Diamond => write!(svg, r#"<polygon points="{cx},{y} {},{cy} {cx},{} {},{cy}" fill="white" stroke="black"{shape_style}/>"#,
                 x + NODE_WIDTH,
                 y + NODE_HEIGHT,
-                x).unwrap(),
-            Shape::Circle => write!(svg, r#"<circle cx="{cx}" cy="{cy}" r="24" fill="white" stroke="black"{shape_style}/>"#).unwrap(),
-            Shape::Stadium => write!(svg, r#"<rect x="{x}" y="{y}" width="{NODE_WIDTH}" height="{NODE_HEIGHT}" rx="24" ry="24" fill="white" stroke="black"{shape_style}/>"#).unwrap(),
+                x).expect("writing to a String cannot fail"),
+            Shape::Circle => write!(svg, r#"<circle cx="{cx}" cy="{cy}" r="24" fill="white" stroke="black"{shape_style}/>"#).expect("writing to a String cannot fail"),
+            Shape::Stadium => write!(svg, r#"<rect x="{x}" y="{y}" width="{NODE_WIDTH}" height="{NODE_HEIGHT}" rx="24" ry="24" fill="white" stroke="black"{shape_style}/>"#).expect("writing to a String cannot fail"),
             Shape::Cylinder => {
                 let bottom = y + NODE_HEIGHT;
                 let _ = write!(
@@ -302,7 +302,7 @@ pub fn render_flowchart(model: &FlowchartModel) -> Rendered {
                 x + 12,
                 y + NODE_HEIGHT,
                 x,
-                cy).unwrap(),
+                cy).expect("writing to a String cannot fail"),
         }
         let _ = write!(
             svg,

@@ -1168,7 +1168,7 @@ fn draw(
                 num(item.y + oy + tiny * 0.35),
                 esc(&item.text)
             )
-            .unwrap(),
+            .expect("writing to a String cannot fail"),
         }
     }
 

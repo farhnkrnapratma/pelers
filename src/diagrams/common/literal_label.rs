@@ -117,19 +117,13 @@ pub fn break_label(label: &Label, room: f64) -> Label {
                 let plain =
                     |s: &Span| s.icon.is_none() && s.math.is_none() && s.style == span.style;
                 let mut last = current.len().checked_sub(1).filter(|&k| plain(&current[k]));
-                let joined = last.is_some();
                 let mut piece = String::new();
                 if let Some(k) = last {
                     piece.push_str(&current[k].text);
                 }
                 piece.push(ch);
                 let next_width = width(&piece, label.size, span.style);
-                let mut added = next_width
-                    - if joined {
-                        current[last.unwrap()].width
-                    } else {
-                        0.0
-                    };
+                let mut added = next_width - last.map_or(0.0, |k| current[k].width);
                 if !current.is_empty() && at + added > room {
                     lines.push(std::mem::take(&mut current));
                     widths.push(at);

@@ -357,7 +357,8 @@ struct Placer {
 impl Placer {
     fn line(&mut self, x1: f64, y: f64, x2: f64) {
         if x2 > x1 {
-            write!(self.track, "M{},{}H{}", num(x1), num(y), num(x2)).unwrap();
+            write!(self.track, "M{},{}H{}", num(x1), num(y), num(x2))
+                .expect("writing to a String cannot fail");
         }
     }
 
@@ -589,11 +590,11 @@ impl Placer {
                         Kind::Terminal => write!(self.nodes, "<g class=\"pelers-node pelers-terminal\">{shape} rx=\"{}\" fill=\"var(--_s)\" stroke=\"var(--_b)\"{}/>{label} font-family=\"{FONT_MONO}\">{}</text></g>",
                             num(self.box_top),
                             self.stroke,
-                            esc(text)).unwrap(),
+                            esc(text)).expect("writing to a String cannot fail"),
                         Kind::NonTerminal => write!(self.nodes, "<g class=\"pelers-node pelers-nonterminal\" data-id=\"{}\">{shape} fill=\"var(--_bg)\" stroke=\"var(--_b)\"{}{ROUNDED}/>{label}>{}</text></g>",
                             esc_text(&box_n.id),
                             self.stroke,
-                            esc(text)).unwrap(),
+                            esc(text)).expect("writing to a String cannot fail"),
                         _ => {
                             let inner: String = text
                                 .chars()

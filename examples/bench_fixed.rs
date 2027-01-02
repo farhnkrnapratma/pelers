@@ -1,3 +1,5 @@
+#![allow(clippy::unwrap_used)]
+
 use std::time::Instant;
 
 fn time(label: &str, mut f: impl FnMut()) {

@@ -110,7 +110,9 @@ fn json_text(value: &Value) -> String {
                     '\n' => out.push_str("\\n"),
                     '\r' => out.push_str("\\r"),
                     '\t' => out.push_str("\\t"),
-                    c if (c as u32) < 0x20 => write!(out, "\\u{:04x}", c as u32).unwrap(),
+                    c if (c as u32) < 0x20 => {
+                        write!(out, "\\u{:04x}", c as u32).expect("writing to a String cannot fail")
+                    }
                     c => out.push(c),
                 }
             }

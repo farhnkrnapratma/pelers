@@ -245,7 +245,10 @@ fn color(raw: &str) -> Option<(f64, f64)> {
             hex.to_owned()
         };
         let channel = |i: usize| {
-            f64::from(u8::from_str_radix(&digits[2 * i..2 * i + 2], 16).unwrap()) / 255.0
+            f64::from(
+                u8::from_str_radix(&digits[2 * i..2 * i + 2], 16)
+                    .expect("is_hex checked that every digit is hexadecimal"),
+            ) / 255.0
         };
         let alpha = if digits.len() == 8 { channel(3) } else { 1.0 };
         return Some((luminance(channel(0), channel(1), channel(2)), alpha));

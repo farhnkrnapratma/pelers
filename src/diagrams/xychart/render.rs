@@ -344,7 +344,10 @@ pub fn render_xychart(
                 }
             }
             XAxis::Linear { .. } if ranged => {
-                let (a, b) = (x0.unwrap(), x1.unwrap());
+                let (a, b) = (
+                    x0.expect("ranged means both bounds are set"),
+                    x1.expect("ranged means both bounds are set"),
+                );
                 let step = tick_step(
                     (b - a).abs(),
                     js_max(
