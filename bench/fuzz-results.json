@@ -1,0 +1,11 @@
+{
+  "oracle": "pele@1.13.0 npm under bun",
+  "seed": 20260513,
+  "perSource": 30,
+  "total": 19003,
+  "identical": 11529,
+  "bothFailed": 7474,
+  "mismatches": 0,
+  "byType": {},
+  "samples": []
+}

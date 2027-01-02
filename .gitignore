@@ -1,0 +1,42 @@
+node_modules/
+dist/
+
+# Local state
+.wrangler/
+
+# Build output
+*.node
+artifacts/
+npm/
+wasm/
+
+# System
+.DS_Store
+*.log
+
+# AI
+.claude/settings.local.json
+graphify-out/
+.cursor/
+.codex/
+.claude/skills/
+.agents/skills/
+
+# Added by cargo
+
+/target
+
+# Claude Code only: other coding agents' configuration is never kept.
+AGENTS.md
+GEMINI.md
+.codex/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.gemini/
+.opencode/
+.roo/
+.clinerules
+.kiro/
+.github/copilot-instructions.md

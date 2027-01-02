@@ -1,0 +1,35 @@
+[dev]
+default = "bun run dev"
+preview = "bun run preview"
+
+[build]
+default = "bun run build"
+generate = "bun run generate"
+
+[check]
+default = "bun run check"
+types = "bun run typecheck"
+
+[lint]
+default = "bun run lint"
+
+[fmt]
+default = "bun run format"
+check = "bunx biome format"
+
+[test]
+default = "bun run test"
+coverage = "bun run coverage"
+e2e = "bun run test:e2e"
+
+[deploy]
+default = "bun run deploy"
+
+[verify]
+default = ["check", "test.coverage"]
+
+[install]
+default = "bun install"
+
+[graph]
+default = "graphify update ."

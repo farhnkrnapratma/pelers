@@ -1,0 +1,56 @@
+name: Accessibility barrier
+description: Something cannot be used with a keyboard, screen reader, zoom or other assistive technology.
+title: "a11y: "
+labels: ["accessibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting this. You do not need to share any personal or medical information. See [ACCESSIBILITY.md](../blob/main/ACCESSIBILITY.md) for how reports are handled.
+  - type: textarea
+    id: task
+    attributes:
+      label: What were you trying to do
+      description: The task, and the page URL or component where it happened.
+    validations:
+      required: true
+  - type: textarea
+    id: barrier
+    attributes:
+      label: What happened instead
+      description: Expected behavior and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, browser and assistive technology, with versions if you know them.
+      placeholder: "Windows 11, Firefox 134, NVDA 2024.4"
+    validations:
+      required: false
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Impact
+      description: Your best guess. Maintainers confirm it during triage.
+      options:
+        - Critical - I cannot complete the task at all
+        - Serious - I can complete it only with great difficulty
+        - Moderate - it is frustrating but I can complete it
+        - Minor - an inconvenience
+    validations:
+      required: true
+  - type: textarea
+    id: recording
+    attributes:
+      label: Screenshot or recording
+      description: Optional. Drag files here.
+    validations:
+      required: false

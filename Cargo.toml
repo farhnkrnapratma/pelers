@@ -1,0 +1,131 @@
+[package]
+name = "pelers"
+version = "0.1.0-alpha.20270104.1"
+authors = ["Farhan Kurnia Pratama <farhnkrnapratma@gmail.com>"]
+edition = "2024"
+description = "Fast Mermaid renderer to themeable SVG, a Rust port of Pele with a CLI and Node.js and WebAssembly bindings"
+readme = "README.md"
+documentation = "https://docs.rs/pelers"
+repository = "https://github.com/farhnkrnapratma/pelers"
+license = "MIT OR Apache-2.0"
+keywords = ["mermaid", "diagram", "diagrams", "svg", "renderer"]
+categories = ["rendering", "visualization", "command-line-utilities", "wasm"]
+include = [
+  "/build.rs",
+  "/src/**/*.rs",
+  "/README.md",
+  "/NOTICE",
+  "/LICENSE-MIT",
+  "/LICENSE-APACHE",
+]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["all-diagrams"]
+all-diagrams = [
+  "agentflow",
+  "architecture",
+  "block",
+  "c4",
+  "class",
+  "cynefin",
+  "er",
+  "eventmodeling",
+  "flowchart",
+  "gantt",
+  "git",
+  "info",
+  "ishikawa",
+  "journey",
+  "kanban",
+  "mindmap",
+  "packet",
+  "pie",
+  "quadrant",
+  "radar",
+  "railroad",
+  "requirement",
+  "sankey",
+  "sequence",
+  "state",
+  "timeline",
+  "treemap",
+  "treeview",
+  "usecase",
+  "venn",
+  "wardley",
+  "xychart",
+]
+classic = ["class", "er", "flowchart", "gantt", "mindmap", "pie", "sequence", "state"]
+agentflow = []
+architecture = []
+block = []
+c4 = []
+class = []
+cynefin = []
+er = []
+eventmodeling = []
+flowchart = []
+gantt = []
+git = []
+info = []
+ishikawa = []
+journey = []
+kanban = []
+mindmap = []
+packet = []
+pie = []
+quadrant = []
+radar = []
+railroad = []
+requirement = []
+sankey = []
+sequence = []
+state = []
+timeline = []
+treemap = []
+treeview = []
+usecase = []
+venn = []
+wardley = []
+xychart = []
+napi = ["dep:napi", "dep:napi-derive", "dep:napi-build"]
+wasm = []
+regex-perf = ["regex/perf"]
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+napi = { version = "3", optional = true }
+napi-derive = { version = "3", optional = true }
+
+[target.'cfg(not(any(target_arch = "wasm32", target_env = "musl")))'.dependencies]
+mimalloc = "0.1.52"
+
+[target.'cfg(not(all(target_arch = "wasm32", target_os = "unknown")))'.dependencies]
+jiff = "1.0.1"
+regex = { version = "1.13.1", default-features = false, features = ["perf"] }
+url = "2.5.8"
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+jiff = { version = "1.0.1", default-features = false, features = ["std", "tz-system"] }
+js-sys = "0.3.107"
+wasm-bindgen = "=0.2.130"
+
+[dev-dependencies]
+flate2 = "1.1.11"
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+sha2 = "0.11.1"
+
+[build-dependencies]
+napi-build = { version = "2", optional = true }
+
+[dependencies]
+regex = { version = "1.13.1", default-features = false, features = ["std", "unicode-case", "unicode-perl"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+
+[lints.clippy]
+format_push_string = "warn"
