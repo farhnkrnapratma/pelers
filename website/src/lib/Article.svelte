@@ -5,8 +5,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 -->
 
 <script lang="ts">
-    import MdrsHtml from '@mdrs/dom/MdrsHtml.svelte';
-    import { enhanceHeadingAnchors, enhanceMarkdownContent } from '@mdrs/dom';
+    import MdrsHtml from '@docvelte/docvelte/dom/MdrsHtml.svelte';
+    import { enhanceHeadingAnchors, enhanceMarkdownContent } from '@docvelte/docvelte/dom';
 
     let { html }: { html: string } = $props();
 

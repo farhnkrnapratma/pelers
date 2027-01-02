@@ -9,7 +9,7 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-    optimizeDeps: { exclude: ['@farhnkrnapratma/docs-ui', '@mdrs/dom', '@mdrs/editor'] },
+    optimizeDeps: { exclude: ['@docvelte/docvelte', '@docvelte/editor'] },
     plugins: [
         tailwindcss(),
         sveltekit({

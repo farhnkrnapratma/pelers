@@ -64,11 +64,10 @@ describe('site', () => {
         writeFileSync(join(project, 'content/docs/a.mdrs'), '---\ntitle: A\n---\nA\n');
         writeFileSync(join(project, 'content/docs/notes.txt'), 'skip');
         writeFileSync(join(project, 'package.json'), '{}');
-        cpSync(
-            join(root, 'node_modules/@farhnkrnapratma'),
-            join(project, 'node_modules/@farhnkrnapratma'),
-            { recursive: true, dereference: true }
-        );
+        cpSync(join(root, 'node_modules/@docvelte'), join(project, 'node_modules/@docvelte'), {
+            recursive: true,
+            dereference: true
+        });
         const site = writeSite(project, origin);
         expect(site.docs.map(page => page.slug)).toEqual(['a', 'b']);
         const written = JSON.parse(
