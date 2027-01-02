@@ -38,7 +38,7 @@ Each diagram type is a Cargo feature named after its module in `src/diagrams` (`
 To build only some types and save compile time and binary size, turn off the defaults:
 
 ```toml
-pelers = { version = "0.1.0-alpha.20270104.1", default-features = false, features = ["flowchart", "sequence"] }
+pelers = { version = "0.1.0-alpha.20270102.1", default-features = false, features = ["flowchart", "sequence"] }
 ```
 
 A type that is detected but not compiled in fails with `PelersErrorCode::UnsupportedDiagram`.
@@ -55,7 +55,7 @@ The crate uses the 2024 edition (Rust 1.85 or newer) and declares no `rust-versi
 
 | Problem | Fix |
 | --- | --- |
-| `cargo add pelers` picks an old version | Name the version: `cargo add pelers@0.1.0-alpha.20270104.1` |
+| `cargo add pelers` picks an old version | Name the version: `cargo add pelers@0.1.0-alpha.20270102.1` |
 | `PelersErrorCode::UnsupportedDiagram` for a valid diagram | The type's Cargo feature is off. Add it to `features` |
 | Long compile times | Turn off the default features and enable only the types you draw |
 
